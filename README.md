@@ -1,8 +1,10 @@
+![craft-motion-patterns](assets/cover.svg)
+
 # craft-motion-patterns
 
-An agent skill with a curated catalog of high-craft, non-AI-slop web interaction patterns and copy-paste GPU-composited CSS references.
+An agent skill for high-craft, non-AI-slop web motion and layout patterns, paired with copy-paste GPU-composited CSS references.
 
-Built for **Antigravity, Claude Code, Cursor, Codex, and Gemini CLI**.
+Works with **Antigravity, Claude Code, Cursor, Codex, and Gemini CLI**.
 
 ## Install
 
@@ -10,16 +12,18 @@ Built for **Antigravity, Claude Code, Cursor, Codex, and Gemini CLI**.
 npx skills add rakhaviantoni/craft-motion-patterns
 ```
 
-## What's Inside
+## Included
 
-- **`skills/craft-motion-patterns/SKILL.md`**:
-  - When-to-use / when-not-to-use guardrails
-  - GPU-composited engineering rules (`transform`, `opacity`, `clip-path`, custom easing curves, sticky/fixed safety, reduced motion)
-  - Anti-AI-slop typography and layout rules
-  - 11-category pattern catalog (Page Transitions, Navigations, Hero Reveals, Buttons, Services/Features, How It Works, Scroll Animations, Image Sections, Testimonials/Comparisons, Preloaders, Footers)
+- **[skills/craft-motion-patterns/SKILL.md](skills/craft-motion-patterns/SKILL.md)**
+  - When-to-use and when-to-skip triggers
+  - GPU-composited rules (`transform`, `opacity`, `clip-path`, no `transition: all`)
+  - Custom easing curves (`--ease-out`, `--ease-in-out`, `--ease-drawer`)
+  - Sticky and fixed overlay safety rules (portal modals out of `backdrop-filter` headers)
+  - Anti-slop typography, layout, and copy guardrails
+  - 11-category pattern catalog (page transitions, navigations, hero reveals, buttons, features, how-it-works, scroll animations, image sections, comparisons, preloaders, footers)
   - Pre-ship verification checklist
-- **`skills/craft-motion-patterns/references/motion.css`**:
-  - Production-tested CSS keyframes, rollover buttons, arrow shifts, CSS Grid accordions, scroll reveals, image zoom/swap, hover sweep underlines, pause-on-hover marquees, and `prefers-reduced-motion` fallbacks.
+- **[skills/craft-motion-patterns/references/motion.css](skills/craft-motion-patterns/references/motion.css)**
+  - Copy-paste keyframes, dual-layer rollover buttons, arrow shifts, CSS Grid accordions (`0fr -> 1fr`), scroll reveals, image zoom/swap, hover sweep underlines, pause-on-hover marquees, and `prefers-reduced-motion` fallbacks
 
 ## License
 
