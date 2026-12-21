@@ -1,0 +1,358 @@
+/* craft-motion-patterns — GPU-Composited CSS Reference */
+
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+/* 1. Preloader: Sliced Letters + Curtain Lift */
+@keyframes slice-rise {
+  from {
+    opacity: 0;
+    transform: translateY(115%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.preloader-curtain {
+  transition:
+    clip-path 780ms var(--ease-in-out),
+    opacity 320ms ease;
+  clip-path: inset(0 0 0 0);
+}
+
+.preloader-curtain[data-phase="lifting"] {
+  clip-path: inset(0 0 100% 0);
+}
+
+.preloader-char {
+  display: inline-block;
+  animation: slice-rise 520ms var(--ease-out) both;
+}
+
+/* 2. Hero Masked Line Reveal & Media Unfold */
+@keyframes hero-reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(105%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-media-unfold {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.98);
+    clip-path: inset(3% 2% 3% 2% round 20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    clip-path: inset(0 0 0 0 round 20px);
+  }
+}
+
+.reveal-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+
+.reveal-line {
+  display: inline-block;
+  animation: hero-reveal-up 680ms var(--ease-out) both;
+}
+
+.reveal-delay-1 {
+  animation-delay: 70ms;
+}
+
+.reveal-delay-2 {
+  animation-delay: 140ms;
+}
+
+.hero-media-reveal {
+  animation: hero-media-unfold 820ms var(--ease-out) 180ms both;
+}
+
+/* 3. Premium Button: Dual Rollover Text + Arrow Shift */
+.btn-premium {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    transform 160ms var(--ease-out),
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease;
+}
+
+.btn-premium:active {
+  transform: scale(0.97);
+}
+
+.btn-premium .roll-mask {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  line-height: 1.25;
+}
+
+.btn-premium .roll-a,
+.btn-premium .roll-b {
+  display: block;
+  transition: transform 300ms var(--ease-out);
+}
+
+.btn-premium .roll-b {
+  position: absolute;
+  inset: 0;
+  transform: translateY(115%);
+}
+
+.btn-premium:hover .roll-a {
+  transform: translateY(-115%);
+}
+
+.btn-premium:hover .roll-b {
+  transform: translateY(0);
+}
+
+.btn-premium .arrow-box {
+  position: relative;
+  display: inline-flex;
+  width: 14px;
+  height: 14px;
+  overflow: hidden;
+}
+
+.btn-premium .arrow-a,
+.btn-premium .arrow-b {
+  position: absolute;
+  inset: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 300ms var(--ease-out);
+}
+
+.btn-premium .arrow-b {
+  transform: translateX(-130%);
+}
+
+.btn-premium:hover .arrow-a {
+  transform: translateX(130%);
+}
+
+.btn-premium:hover .arrow-b {
+  transform: translateX(0);
+}
+
+/* 4. Page Entry (No transform so position:sticky descendants keep working) */
+@keyframes page-clip-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.page-clip-enter {
+  animation: page-clip-in 360ms var(--ease-out) both;
+}
+
+/* 5. Scroll Reveals (Up, Clip, Diagonal Clip) */
+.scroll-reveal {
+  transition:
+    opacity 620ms var(--ease-out),
+    transform 680ms var(--ease-out),
+    clip-path 760ms var(--ease-in-out);
+}
+
+.scroll-reveal[data-reveal="up"][data-shown="false"] {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+.scroll-reveal[data-reveal="up"][data-shown="true"] {
+  opacity: 1;
+  transform: none;
+}
+
+.scroll-reveal[data-reveal="clip"][data-shown="false"] {
+  opacity: 0;
+  transform: translateY(18px);
+  clip-path: inset(0 0 18% 0 round 16px);
+}
+
+.scroll-reveal[data-reveal="clip"][data-shown="true"] {
+  opacity: 1;
+  transform: none;
+  clip-path: none;
+}
+
+.scroll-reveal[data-reveal="diagonal"][data-shown="false"] {
+  opacity: 0;
+  transform: translateY(16px);
+  clip-path: polygon(0 0, 100% 0, 100% 82%, 0 100%);
+}
+
+.scroll-reveal[data-reveal="diagonal"][data-shown="true"] {
+  opacity: 1;
+  transform: none;
+  clip-path: none;
+}
+
+/* 6. Smooth CSS Grid Accordion (Zero JS height measurement) */
+.fold-content {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 340ms var(--ease-out),
+    opacity 260ms ease;
+}
+
+.fold-content[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.fold-inner {
+  overflow: hidden;
+}
+
+/* 7. Image Zoom & Crossfade Swap */
+.editorial-image {
+  transition: transform 650ms var(--ease-out);
+}
+
+.group:hover .editorial-image {
+  transform: scale(1.035);
+}
+
+@keyframes image-swap-in {
+  from {
+    opacity: 0.25;
+    transform: scale(1.04);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.image-swap-enter {
+  animation: image-swap-in 480ms var(--ease-out) both;
+}
+
+/* 8. Two-in-One Comparison Panel Reveal */
+@keyframes panel-item-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.985);
+    filter: blur(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+.panel-item-enter {
+  animation: panel-item-in 380ms var(--ease-out) both;
+}
+
+/* 9. Editorial Link Hover Sweep Underline */
+.editorial-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.editorial-link::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -2px;
+  left: 0;
+  height: 1.5px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  opacity: 0;
+  transition:
+    transform 260ms var(--ease-out),
+    opacity 200ms ease;
+}
+
+.editorial-link:hover::after,
+.editorial-link[data-active="true"]::after {
+  transform: scaleX(1);
+  opacity: 1;
+}
+
+/* 10. Pause-on-Hover Marquee */
+@keyframes marquee-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* 11. Reduced Motion Safety Net */
+@media (prefers-reduced-motion: reduce) {
+  .preloader-char,
+  .reveal-line,
+  .hero-media-reveal,
+  .page-clip-enter,
+  .panel-item-enter,
+  .image-swap-enter {
+    animation: none;
+    opacity: 1;
+    transform: none;
+    clip-path: none;
+    filter: none;
+  }
+  .scroll-reveal,
+  .fold-content,
+  .editorial-link::after,
+  .btn-premium .roll-a,
+  .btn-premium .roll-b,
+  .btn-premium .arrow-a,
+  .btn-premium .arrow-b,
+  .editorial-image {
+    transition: none;
+    opacity: 1;
+    transform: none;
+    clip-path: none;
+  }
+}
