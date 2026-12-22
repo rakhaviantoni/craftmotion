@@ -9,11 +9,13 @@ export function BrandMark({ size = 24 }: { size?: number }) {
       className="shrink-0"
     >
       <rect width="64" height="64" rx="16" fill="#ff5941" />
-      <path d="M16 46C22 46 25 18 48 18" stroke="#ffffff" strokeWidth="5.5" strokeLinecap="round" />
-      <path d="M16 46H26" stroke="#ffffff" strokeOpacity="0.45" strokeWidth="2.5" strokeLinecap="round" />
-      <path d="M38 18H48" stroke="#ffffff" strokeOpacity="0.45" strokeWidth="2.5" strokeLinecap="round" />
-      <circle cx="16" cy="46" r="4" fill="#ffffff" />
-      <circle cx="48" cy="18" r="4" fill="#09090b" stroke="#ffffff" strokeWidth="2.5" />
+      <path
+        d="M44 21C35.5 14 21 16 17 28C13.5 38.5 21 48 33 48C40 48 45.5 44.5 48 39"
+        stroke="#ffffff"
+        strokeWidth="7.5"
+        strokeLinecap="round"
+      />
+      <circle cx="47" cy="21" r="5" fill="#09090b" />
     </svg>
   );
 }

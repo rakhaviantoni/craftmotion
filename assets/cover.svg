@@ -1,14 +1,20 @@
 <svg width="1280" height="420" viewBox="0 0 1280 420" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <rect width="1280" height="420" fill="#0A0A0B"/>
+  <rect width="1280" height="420" fill="#09090B"/>
   <line x1="0" y1="1" x2="1280" y2="1" stroke="#F4F3EE" stroke-opacity="0.08"/>
   <line x1="0" y1="419" x2="1280" y2="419" stroke="#F4F3EE" stroke-opacity="0.08"/>
 
-  <!-- Subtle easing curve background motif -->
-  <path d="M 760 330 C 890 92, 950 92, 1210 92" stroke="#FF5941" stroke-opacity="0.28" stroke-width="3" stroke-linecap="round" fill="none"/>
-  <circle cx="760" cy="330" r="5" fill="#F4F3EE" fill-opacity="0.35"/>
-  <circle cx="1210" cy="92" r="5" fill="#FF5941" fill-opacity="0.7"/>
+  <!-- Subtle kinetic background motif -->
+  <path d="M 880 340 C 980 86, 1050 86, 1230 86" stroke="#FF5941" stroke-opacity="0.22" stroke-width="4" stroke-linecap="round" fill="none"/>
+  <circle cx="1230" cy="86" r="6" fill="#FF5941" fill-opacity="0.65"/>
+
+  <!-- Iconic craftmotion brand mark -->
+  <g transform="translate(88, 134) scale(1.75)">
+    <rect width="64" height="64" rx="16" fill="#FF5941" />
+    <path d="M44 21C35.5 14 21 16 17 28C13.5 38.5 21 48 33 48C40 48 45.5 44.5 48 39" stroke="#FFFFFF" stroke-width="7.5" stroke-linecap="round" />
+    <circle cx="47" cy="21" r="5" fill="#09090B" />
+  </g>
 
   <!-- Clean wordmark -->
-  <text x="88" y="218" fill="#F4F3EE" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="96" font-weight="700" letter-spacing="-4.2">craft<tspan fill="#FF5941">motion</tspan></text>
-  <text x="92" y="274" fill="#9E9D96" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="20" font-weight="400" letter-spacing="-0.2">motion &amp; layout craft for AI coding agents</text>
+  <text x="234" y="206" fill="#F4F3EE" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="92" font-weight="800" letter-spacing="-4">craft<tspan fill="#FF5941">motion</tspan></text>
+  <text x="238" y="254" fill="#9E9D96" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="20" font-weight="400" letter-spacing="-0.2">motion &amp; layout craft for AI coding agents</text>
 </svg>
