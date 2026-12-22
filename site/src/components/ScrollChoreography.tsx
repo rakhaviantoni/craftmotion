@@ -1,6 +1,5 @@
 import { ArrowUpRight, Check, Code, Copy, FileCode, GitBranch } from '@phosphor-icons/react';
 import { useEffect, useRef, useState } from 'react';
-import { CompareCurtain } from './CompareCurtain';
 
 const SCROLL_SNIPPET = `// One-way scroll expand: rounded square -> full-bleed (reverses only when scrolling back up)
 const t = clamp((vh * 0.85 - rect.top) / (vh * 0.55), 0, 1);
@@ -125,7 +124,7 @@ export function ScrollChoreography() {
               Scroll-driven UI scenarios
             </h2>
             <p className="mt-2 max-w-xl text-sm text-[var(--ink-muted)]">
-              Scroll to expand a centered frame into a full-screen canvas, then drag left and right below to compare flat vs layered scrolling.
+              Scroll to expand a centered frame into a full-screen canvas, then scroll inside the two glass panes below to feel flat vs layered stacking.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
@@ -209,66 +208,96 @@ export function ScrollChoreography() {
         </div>
       </div>
 
-      {/* 2. Draggable Left / Right comparison for scroll behavior */}
+      {/* 2. Side-by-side interactive scrollable glass panes (feel flat vs sticky stack directly) */}
       <div className="relative z-10 mx-auto max-w-[1220px] px-5 pt-14 pb-20 sm:border-x sm:border-[var(--border)] sm:px-10 lg:px-14">
         <div className="mb-4 flex flex-wrap items-end justify-between gap-2">
           <h3 className="font-display text-2xl font-bold">
             Compare scroll behavior
           </h3>
           <span className="font-mono text-[11px] text-[var(--ink-faint)]">
-            Drag left and right to compare
+            Scroll inside each pane to feel the difference
           </span>
         </div>
 
-        <CompareCurtain
-          heightClass="h-[300px] sm:h-[320px]"
-          beforeLabel="Before (Flat)"
-          afterLabel="After (Layered)"
-          ariaLabel="Drag to compare flat static scroll against layered parallax scroll"
-          before={
-            <div className="flex h-full items-center bg-[var(--surface)]/75 px-6 pt-10 pb-6 backdrop-blur-md sm:px-10">
-              <div className="w-[46%] min-w-[200px] space-y-2.5">
-                <div className="rounded-2xl border border-red-500/30 bg-[var(--bg)]/85 p-4">
-                  <p className="font-mono text-[10px] font-semibold text-red-500">FLAT BLOCK</p>
-                  <p className="font-display mt-1 text-base font-bold text-[var(--ink)] sm:text-lg">
-                    Scrolls away abruptly
-                  </p>
-                </div>
-                <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg)]/75 p-4">
-                  <p className="text-xs leading-relaxed text-[var(--ink-muted)]">
-                    No overlap, no depth, hard horizontal break between sections.
-                  </p>
-                </div>
+        <div className="grid gap-5 lg:grid-cols-2">
+          {/* BEFORE: Flat scroll pane */}
+          <div className="flex flex-col overflow-hidden rounded-2xl border border-red-500/30 bg-[var(--surface)]/75 backdrop-blur-md">
+            <div className="flex items-center justify-between border-b border-[var(--border)] px-5 py-3">
+              <span className="inline-flex rounded-full bg-red-500/15 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-red-600 dark:text-red-400">
+                Before (Flat)
+              </span>
+              <span className="font-mono text-[10px] text-[var(--ink-faint)]">Scroll down ↓</span>
+            </div>
+            <div className="h-[260px] space-y-4 overflow-y-auto p-5">
+              <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg)]/85 p-5">
+                <p className="font-mono text-[10px] font-semibold text-red-500">SECTION 01</p>
+                <p className="font-display mt-1 text-lg font-bold text-[var(--ink)]">
+                  Build pipeline scrolls straight away
+                </p>
+                <p className="mt-1.5 text-xs text-[var(--ink-muted)]">
+                  No pinning, no depth, and abrupt hard breaks between bands.
+                </p>
+              </div>
+              <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg)]/85 p-5">
+                <p className="font-mono text-[10px] text-[var(--ink-faint)]">SECTION 02</p>
+                <p className="font-display mt-1 text-lg font-bold text-[var(--ink)]">
+                  Release v2.4.0 live
+                </p>
+                <p className="mt-1.5 text-xs text-[var(--ink-muted)]">
+                  Pushes Section 01 off screen with no visual continuity.
+                </p>
+              </div>
+              <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg)]/85 p-5">
+                <p className="font-mono text-[10px] text-[var(--ink-faint)]">SECTION 03</p>
+                <p className="font-display mt-1 text-base font-bold text-[var(--ink)]">
+                  Edge monitoring healthy
+                </p>
+                <p className="mt-1 text-xs text-[var(--ink-muted)]">
+                  Keep scrolling to see how flat stacking feels.
+                </p>
               </div>
             </div>
-          }
-          after={
-            <div className="flex h-full items-center justify-end bg-[#0f0f11]/76 px-6 pt-10 pb-6 text-[#f4f3ee] backdrop-blur-md sm:px-10">
-              <div className="w-[46%] min-w-[200px]">
-                <div className="translate-y-2 scale-[0.95] rounded-2xl border border-white/12 bg-white/[0.06] p-3.5 opacity-65">
-                  <p className="font-mono text-[10px] text-[#a1a09a]">PINNED BASE</p>
-                  <p className="font-display mt-0.5 text-sm font-bold">Build pipeline</p>
-                </div>
-                <div className="relative z-10 -mt-4 rounded-2xl border border-[#ff5941]/50 bg-[#17171b]/95 p-4 shadow-2xl">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-[10px] font-semibold text-[#ff5941]">
-                      SLIDES OVER
-                    </span>
-                    <span className="rounded-full bg-emerald-500/15 px-2 py-0.5 font-mono text-[9px] text-emerald-400">
-                      Live
-                    </span>
-                  </div>
-                  <p className="font-display mt-1 text-base font-extrabold sm:text-lg">
-                    Release v2.4.0
-                  </p>
-                  <p className="mt-0.5 text-[11px] text-[#a1a09a]">
-                    Glides cleanly over the receding base.
-                  </p>
-                </div>
+          </div>
+
+          {/* AFTER: Real sticky overlap scroll pane */}
+          <div className="flex flex-col overflow-hidden rounded-2xl border border-[var(--accent)]/45 bg-[#0f0f11]/78 text-[#f4f3ee] backdrop-blur-md">
+            <div className="flex items-center justify-between border-b border-white/10 px-5 py-3">
+              <span className="inline-flex rounded-full bg-emerald-500/15 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-emerald-400">
+                After (Sticky stack)
+              </span>
+              <span className="font-mono text-[10px] text-[#a1a09a]">Scroll down ↓</span>
+            </div>
+            <div className="h-[260px] space-y-5 overflow-y-auto p-5">
+              <div className="sticky top-0 z-10 rounded-2xl border border-white/12 bg-[#16161a] p-5 shadow-md">
+                <p className="font-mono text-[10px] font-semibold text-[#ff5941]">SECTION 01 (PINNED)</p>
+                <p className="font-display mt-1 text-lg font-bold">
+                  Build pipeline stays pinned
+                </p>
+                <p className="mt-1.5 text-xs text-[#a1a09a]">
+                  No transformed ancestor, so position: sticky locks smoothly.
+                </p>
+              </div>
+              <div className="sticky top-4 z-20 rounded-2xl border border-[#ff5941]/45 bg-[#1d1c20] p-5 shadow-2xl">
+                <p className="font-mono text-[10px] font-semibold text-emerald-400">SECTION 02 (SLIDES OVER)</p>
+                <p className="font-display mt-1 text-lg font-bold">
+                  Release v2.4.0 live
+                </p>
+                <p className="mt-1.5 text-xs text-[#a1a09a]">
+                  Glides directly up over Section 01 with crisp elevation.
+                </p>
+              </div>
+              <div className="sticky top-8 z-30 rounded-2xl border border-white/20 bg-[#232227] p-5 shadow-2xl">
+                <p className="font-mono text-[10px] font-semibold text-[#f4f3ee]">SECTION 03 (TOP SHEET)</p>
+                <p className="font-display mt-1 text-base font-bold">
+                  Edge monitoring healthy
+                </p>
+                <p className="mt-1 text-xs text-[#a1a09a]">
+                  Three crisp layers stacked cleanly as you scroll.
+                </p>
               </div>
             </div>
-          }
-        />
+          </div>
+        </div>
       </div>
     </section>
   );
