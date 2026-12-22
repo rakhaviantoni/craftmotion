@@ -1574,17 +1574,94 @@
         let beforeDemo = '';
         let afterDemo = '';
         if (cur.id === 'motion') {
-          beforeDemo = `<div style="display:flex;align-items:center;justify-content:space-between;padding:16px;border-radius:12px;border:1px solid var(--border);background:var(--surface-subtle)"><span style="font-size:13px;color:var(--ink-muted)">Hover card</span><button type="button" style="padding:8px 14px;border-radius:8px;border:1px solid var(--border-strong);background:var(--surface);color:var(--ink);transition:all 0.35s ease;cursor:pointer" onmouseenter="this.style.padding='10px 22px';this.style.letterSpacing='0.06em'" onmouseleave="this.style.padding='8px 14px';this.style.letterSpacing='0'">Janky layout shift</button></div>`;
-          afterDemo = `<div style="display:flex;align-items:center;justify-content:space-between;padding:16px;border-radius:12px;border:1px solid var(--accent);background:var(--accent-soft)"><span style="font-size:13px;color:var(--ink)">Hover card</span><button type="button" class="btn-premium accent" style="height:36px;padding:0 16px"><span class="roll-mask"><span class="roll-a">Smooth GPU</span><span class="roll-b" aria-hidden="true">Smooth GPU</span></span></button></div>`;
+          beforeDemo = `
+            <div style="border:1px solid var(--border);border-radius:14px;background:var(--surface-subtle);padding:18px">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+                <div><strong style="font-size:14px">Pro Plan</strong><p style="margin:2px 0 0;font-size:11px;color:var(--ink-muted)">For active studios</p></div>
+                <span class="font-display" style="font-size:22px;font-weight:800">$15<span style="font-size:11px;font-weight:400;color:var(--ink-muted)">/mo</span></span>
+              </div>
+              <button type="button" style="width:100%;padding:10px 14px;border-radius:8px;border:1px solid var(--border-strong);background:var(--surface);color:var(--ink);font-size:12px;font-weight:600;cursor:pointer;transition:all 0.35s ease" onmouseenter="this.style.padding='14px 20px';this.style.letterSpacing='0.06em';this.style.borderWidth='2px'" onmouseleave="this.style.padding='10px 14px';this.style.letterSpacing='0';this.style.borderWidth='1px'">Start free trial (hover to see shift)</button>
+            </div>`;
+          afterDemo = `
+            <div style="border:1px solid var(--accent);border-radius:14px;background:var(--bg);padding:18px">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+                <div><strong style="font-size:14px">Pro Plan</strong><p style="margin:2px 0 0;font-size:11px;color:var(--ink-muted)">For active studios</p></div>
+                <span class="font-display" style="font-size:22px;font-weight:800;color:var(--accent)">$15<span style="font-size:11px;font-weight:400;color:var(--ink-muted)">/mo</span></span>
+              </div>
+              <button type="button" class="btn-premium accent" style="width:100%;height:40px"><span class="roll-mask"><span class="roll-a">Start free trial</span><span class="roll-b" aria-hidden="true">Start free trial</span></span></button>
+            </div>`;
         } else if (cur.id === 'overlay') {
-          beforeDemo = `<div class="clip-box"><button type="button" class="chip-btn">Plan: Pro</button><div class="sample-menu"><div>Pro ($15/mo)</div><div>Agency ($39/mo)</div><div>Free ($0)</div></div></div>`;
-          afterDemo = `<div class="clip-box" style="overflow:visible;display:flex;align-items:center"><button type="button" class="chip-btn on" id="livePortalCompare">Plan: Pro (click to test)</button></div>`;
+          beforeDemo = `
+            <div style="overflow-x:auto;overflow-y:hidden;border:1px solid var(--border);border-radius:14px;background:var(--surface-subtle)">
+              <table style="width:100%;border-collapse:collapse;font-size:12px">
+                <thead><tr style="border-bottom:1px solid var(--border);text-align:left;color:var(--ink-faint);font-size:10px" class="font-mono"><th style="padding:10px 14px">WORKSPACE</th><th style="padding:10px 14px">PLAN</th></tr></thead>
+                <tbody>
+                  <tr>
+                    <td style="padding:12px 14px;font-weight:600">Northlight Studio</td>
+                    <td style="padding:10px 14px;position:relative">
+                      <button type="button" class="chip-btn" style="font-size:11px">Pro</button>
+                      <div class="sample-menu" style="top:38px;left:14px;width:140px"><div>Free</div><div>Pro</div><div>Agency</div></div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>`;
+          afterDemo = `
+            <div style="overflow-x:auto;border:1px solid var(--accent);border-radius:14px;background:var(--bg)">
+              <table style="width:100%;border-collapse:collapse;font-size:12px">
+                <thead><tr style="border-bottom:1px solid var(--border);text-align:left;color:var(--ink-faint);font-size:10px" class="font-mono"><th style="padding:10px 14px">WORKSPACE</th><th style="padding:10px 14px">PLAN</th></tr></thead>
+                <tbody>
+                  <tr>
+                    <td style="padding:12px 14px;font-weight:600">Northlight Studio</td>
+                    <td style="padding:10px 14px">
+                      <button type="button" class="chip-btn on" id="livePortalCompare" style="font-size:11px">Pro (click me)</button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>`;
         } else if (cur.id === 'sticky') {
-          beforeDemo = `<div style="height:112px;overflow-y:auto;border-radius:12px;border:1px solid var(--border);background:var(--surface-subtle);padding:12px"><div style="transform:translateZ(0);display:grid;grid-template-columns:80px 1fr;gap:10px;height:240px"><div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:8px;font-size:11px;height:40px">Not sticky</div><div style="font-size:11px;color:var(--ink-muted);line-height:1.9">Scroll down inside this box.<br/>Transformed parent breaks sticky.<br/>The left label scrolls away.<br/>Keep scrolling to see it gone.</div></div></div>`;
-          afterDemo = `<div style="height:112px;overflow-y:auto;border-radius:12px;border:1px solid var(--accent);background:var(--bg);padding:12px"><div style="display:grid;grid-template-columns:80px 1fr;gap:10px;height:240px"><div style="position:sticky;top:0;background:var(--accent-soft);border:1px solid var(--accent);border-radius:8px;padding:8px;font-size:11px;font-weight:600;height:40px">Locked</div><div style="font-size:11px;color:var(--ink-muted);line-height:1.9">Scroll down inside this box.<br/>Opacity-only wrapper stays safe.<br/>The left label stays locked.<br/>Smooth through the full range.</div></div></div>`;
+          beforeDemo = `
+            <div style="height:152px;overflow-y:auto;border:1px solid var(--border);border-radius:14px;background:var(--surface-subtle);padding:16px">
+              <div style="transform:translateZ(0);display:grid;grid-template-columns:120px 1fr;gap:14px">
+                <div style="height:fit-content">
+                  <strong style="font-size:13px">How it works</strong>
+                  <p style="margin:4px 0 0;font-size:11px;color:var(--ink-muted)">Broken by transform ancestor</p>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:10px">
+                  <div style="padding:12px;border-radius:10px;border:1px solid var(--border);background:var(--surface);font-size:11.5px"><strong>Step 1:</strong> Upload deliverables</div>
+                  <div style="padding:12px;border-radius:10px;border:1px solid var(--border);background:var(--surface);font-size:11.5px"><strong>Step 2:</strong> Share one link</div>
+                  <div style="padding:12px;border-radius:10px;border:1px solid var(--border);background:var(--surface);font-size:11.5px"><strong>Step 3:</strong> Collect approvals</div>
+                  <div style="padding:12px;border-radius:10px;border:1px solid var(--border);background:var(--surface);font-size:11.5px"><strong>Step 4:</strong> Unlock final files</div>
+                </div>
+              </div>
+            </div>`;
+          afterDemo = `
+            <div style="height:152px;overflow-y:auto;border:1px solid var(--accent);border-radius:14px;background:var(--bg);padding:16px">
+              <div style="display:grid;grid-template-columns:120px 1fr;gap:14px">
+                <div style="position:sticky;top:0;height:fit-content;padding:10px;border-radius:10px;background:var(--accent-soft);border:1px solid var(--accent)">
+                  <strong style="font-size:13px">How it works</strong>
+                  <p style="margin:4px 0 0;font-size:11px;color:var(--ink-muted)">Stays locked on scroll</p>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:10px">
+                  <div style="padding:12px;border-radius:10px;border:1px solid var(--border);background:var(--surface);font-size:11.5px"><strong>Step 1:</strong> Upload deliverables</div>
+                  <div style="padding:12px;border-radius:10px;border:1px solid var(--border);background:var(--surface);font-size:11.5px"><strong>Step 2:</strong> Share one link</div>
+                  <div style="padding:12px;border-radius:10px;border:1px solid var(--border);background:var(--surface);font-size:11.5px"><strong>Step 3:</strong> Collect approvals</div>
+                  <div style="padding:12px;border-radius:10px;border:1px solid var(--border);background:var(--surface);font-size:11.5px"><strong>Step 4:</strong> Unlock final files</div>
+                </div>
+              </div>
+            </div>`;
         } else {
-          beforeDemo = `<div style="display:flex;align-items:center;justify-content:space-between;padding:16px;border-radius:12px;border:1px solid var(--border);background:var(--surface-subtle)"><span style="font-size:13px;color:var(--ink-muted)">Native blocking dialog</span><button type="button" class="chip-btn" id="badConfirmDemo">Revoke link</button></div>`;
-          afterDemo = `<div style="display:flex;align-items:center;justify-content:space-between;padding:16px;border-radius:12px;border:1px solid var(--accent);background:var(--accent-soft)"><span style="font-size:13px;color:var(--ink)">Custom alertdialog</span><button type="button" class="btn-premium accent" style="height:34px;padding:0 16px;font-size:12px" id="goodConfirmDemo">Revoke link</button></div>`;
+          beforeDemo = `
+            <div style="border:1px solid var(--border);border-radius:14px;background:var(--surface-subtle);padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px">
+              <div><strong style="font-size:13px">Client review link</strong><p style="margin:2px 0 0;font-size:11px;color:var(--ink-muted)">Active, PIN protected</p></div>
+              <button type="button" class="chip-btn" id="badConfirmDemo">Revoke link</button>
+            </div>`;
+          afterDemo = `
+            <div style="border:1px solid var(--accent);border-radius:14px;background:var(--bg);padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px">
+              <div><strong style="font-size:13px">Client review link</strong><p style="margin:2px 0 0;font-size:11px;color:var(--ink-muted)">Active, PIN protected</p></div>
+              <button type="button" class="btn-premium accent" style="height:34px;padding:0 16px;font-size:12px" id="goodConfirmDemo">Revoke link</button>
+            </div>`;
         }
 
         pillarPanel.innerHTML = `
