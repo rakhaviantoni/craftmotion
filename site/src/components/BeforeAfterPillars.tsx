@@ -15,7 +15,7 @@ const PILLARS: Array<{ id: PillarId; name: string; sub: string }> = [
 export function BeforeAfterPillars() {
   const [active, setActive] = useState<PillarId>('motion');
   const [view, setView] = useState<'split' | 'curtain'>('split');
-  const [plan, setPlan] = useState('Pro ($15/mo)');
+  const [plan, setPlan] = useState('Pro ($20/mo)');
   const [confirmOpen, setConfirmOpen] = useState(false);
 
   const beforeCard = (
@@ -28,9 +28,9 @@ export function BeforeAfterPillars() {
           <div className="mb-3 flex items-center justify-between">
             <div>
               <p className="text-sm font-bold">Pro Plan</p>
-              <p className="text-[11px] text-[var(--ink-muted)]">For active studios</p>
+              <p className="text-[11px] text-[var(--ink-muted)]">For growing teams</p>
             </div>
-            <p className="font-display text-2xl font-extrabold">$15/mo</p>
+            <p className="font-display text-2xl font-extrabold">$20/mo</p>
           </div>
           <button
             type="button"
@@ -60,15 +60,15 @@ export function BeforeAfterPillars() {
             </thead>
             <tbody>
               <tr>
-                <td className="px-4 py-3 font-semibold">Northlight Studio</td>
+                <td className="px-4 py-3 font-semibold">Acme Cloud</td>
                 <td className="relative px-4 py-3">
                   <span className="inline-flex rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-3 py-1.5 text-xs">
                     {plan}
                   </span>
                   <div className="absolute top-11 left-4 w-36 rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] p-1 shadow-lg">
-                    <div className="rounded bg-[var(--accent-soft)] px-2 py-1">Free</div>
+                    <div className="rounded bg-[var(--accent-soft)] px-2 py-1">Starter</div>
                     <div className="px-2 py-1">Pro</div>
-                    <div className="px-2 py-1">Agency</div>
+                    <div className="px-2 py-1">Scale</div>
                   </div>
                 </td>
               </tr>
@@ -95,15 +95,15 @@ export function BeforeAfterPillars() {
       {active === 'confirm' && (
         <div className="mt-4 flex items-center justify-between gap-3 rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)] p-4">
           <div>
-            <p className="text-sm font-semibold">Client review link</p>
-            <p className="text-xs text-[var(--ink-muted)]">Active, PIN protected</p>
+            <p className="text-sm font-semibold">Production API key</p>
+            <p className="text-xs text-[var(--ink-muted)]">Read and write access</p>
           </div>
           <button
             type="button"
-            onClick={() => window.confirm('Revoke client portal link?')}
+            onClick={() => window.confirm('Revoke production API key?')}
             className="cursor-pointer rounded-full border border-[var(--border-strong)] bg-[var(--surface)] px-3.5 py-1.5 text-xs font-medium"
           >
-            Revoke link
+            Revoke key
           </button>
         </div>
       )}
@@ -120,9 +120,9 @@ export function BeforeAfterPillars() {
           <div className="mb-3 flex items-center justify-between">
             <div>
               <p className="text-sm font-bold">Pro Plan</p>
-              <p className="text-[11px] text-[var(--ink-muted)]">For active studios</p>
+              <p className="text-[11px] text-[var(--ink-muted)]">For growing teams</p>
             </div>
-            <p className="font-display text-2xl font-extrabold text-[var(--accent)]">$15/mo</p>
+            <p className="font-display text-2xl font-extrabold text-[var(--accent)]">$20/mo</p>
           </div>
           <button
             type="button"
@@ -146,13 +146,13 @@ export function BeforeAfterPillars() {
             </thead>
             <tbody>
               <tr>
-                <td className="px-4 py-3 font-semibold">Northlight Studio</td>
+                <td className="px-4 py-3 font-semibold">Acme Cloud</td>
                 <td className="w-44 px-4 py-2.5">
                   <SelectDropdown
                     ariaLabel="Select workspace plan"
                     value={plan}
                     onChange={setPlan}
-                    options={['Free ($0)', 'Pro ($15/mo)', 'Agency ($39/mo)']}
+                    options={['Starter ($0)', 'Pro ($20/mo)', 'Scale ($49/mo)']}
                   />
                 </td>
               </tr>
@@ -179,15 +179,15 @@ export function BeforeAfterPillars() {
       {active === 'confirm' && (
         <div className="mt-4 flex items-center justify-between gap-3 rounded-xl border border-[var(--accent)]/40 bg-[var(--bg)] p-4">
           <div>
-            <p className="text-sm font-semibold">Client review link</p>
-            <p className="text-xs text-[var(--ink-muted)]">Active, PIN protected</p>
+            <p className="text-sm font-semibold">Production API key</p>
+            <p className="text-xs text-[var(--ink-muted)]">Read and write access</p>
           </div>
           <button
             type="button"
             onClick={() => setConfirmOpen(true)}
             className="btn-roll h-9 rounded-full bg-[var(--accent)] px-4 text-xs font-semibold text-white hover:bg-[var(--accent-hover)]"
           >
-            Revoke link
+            Revoke key
           </button>
         </div>
       )}
@@ -281,9 +281,9 @@ export function BeforeAfterPillars() {
               aria-modal="true"
               className="w-full max-w-md rounded-2xl border border-[var(--border-strong)] bg-[var(--surface)] p-6 shadow-2xl"
             >
-              <h3 className="font-display text-lg font-bold">Revoke client portal link?</h3>
+              <h3 className="font-display text-lg font-bold">Revoke production API key?</h3>
               <p className="mt-2 text-xs leading-relaxed text-[var(--ink-muted)]">
-                Anyone using this link will lose access immediately. You can generate a new one anytime.
+                Services using this key will lose access immediately. Generate a new key anytime in settings.
               </p>
               <div className="mt-6 flex justify-end gap-2">
                 <button
@@ -298,7 +298,7 @@ export function BeforeAfterPillars() {
                   onClick={() => setConfirmOpen(false)}
                   className="cursor-pointer rounded-full bg-red-600 px-4 py-1.5 text-xs font-semibold text-white"
                 >
-                  Revoke link
+                  Revoke key
                 </button>
               </div>
             </div>

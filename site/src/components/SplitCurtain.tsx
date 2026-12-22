@@ -85,7 +85,7 @@ export function SplitCurtain() {
           after={
             <div className="flex h-full flex-col justify-between bg-[#0f0f11] p-7 text-[#f4f3ee] sm:p-10">
               <div className="flex items-center justify-between border-b border-white/10 pt-6 pb-3 sm:pt-0">
-                <span className="font-display text-base font-extrabold">Handoffly</span>
+                <span className="font-display text-base font-extrabold">Relay</span>
                 <div className="hidden items-center gap-4 text-[11px] text-[#a1a09a] sm:flex">
                   <span>Workflow</span>
                   <span>Pricing</span>
@@ -94,10 +94,10 @@ export function SplitCurtain() {
               </div>
               <div className="max-w-lg">
                 <h2 className="font-display text-2xl leading-[1.02] font-extrabold sm:text-4xl">
-                  One link for clients. One workspace for agencies.
+                  Ship background jobs without managing queues.
                 </h2>
                 <p className="mt-3 text-xs leading-relaxed text-[#a1a09a] sm:text-sm">
-                  Version-locked approvals, direct uploads, and payment-gated handoffs without forcing client logins.
+                  Typed retries, instant webhook logs, and clear failure alerts built for small engineering teams.
                 </p>
               </div>
               <div className="flex items-center gap-2.5">
@@ -254,9 +254,9 @@ export function SplitCurtain() {
               <div className="mx-auto w-full max-w-2xl space-y-3">
                 <div className="grid grid-cols-3 gap-2.5">
                   {[
-                    { k: 'Active projects', v: '6' },
-                    { k: 'Awaiting review', v: '2' },
-                    { k: 'Approved & paid', v: '4' },
+                    { k: 'Deployments', v: '14' },
+                    { k: 'Running', v: '2' },
+                    { k: 'Succeeded', v: '12' },
                   ].map((m) => (
                     <div
                       key={m.k}
@@ -271,23 +271,23 @@ export function SplitCurtain() {
                 </div>
                 <div className="rounded-xl border border-white/10 bg-[#151518] p-4">
                   <div className="flex items-center justify-between text-[11px]">
-                    <span className="font-semibold text-[#f4f3ee]">Project stages</span>
-                    <span className="font-mono text-[#a1a09a] tabular-nums">6 total</span>
+                    <span className="font-semibold text-[#f4f3ee]">Release status</span>
+                    <span className="font-mono text-[#a1a09a] tabular-nums">14 total</span>
                   </div>
                   <div className="mt-3 flex h-2.5 overflow-hidden rounded-full bg-white/10">
-                    <div className="w-[33%] bg-amber-400" />
-                    <div className="w-[17%] bg-[#ff5941]" />
-                    <div className="w-[50%] bg-emerald-400" />
+                    <div className="w-[14%] bg-amber-400" />
+                    <div className="w-[7%] bg-[#ff5941]" />
+                    <div className="w-[79%] bg-emerald-400" />
                   </div>
                   <div className="mt-3 flex flex-wrap gap-4 text-[10px] text-[#a1a09a]">
                     <span className="flex items-center gap-1.5">
-                      <span className="h-2 w-2 rounded-full bg-amber-400" /> In review (2)
+                      <span className="h-2 w-2 rounded-full bg-amber-400" /> Building (2)
                     </span>
                     <span className="flex items-center gap-1.5">
-                      <span className="h-2 w-2 rounded-full bg-[#ff5941]" /> Revision (1)
+                      <span className="h-2 w-2 rounded-full bg-[#ff5941]" /> Rolled back (1)
                     </span>
                     <span className="flex items-center gap-1.5">
-                      <span className="h-2 w-2 rounded-full bg-emerald-400" /> Approved (3)
+                      <span className="h-2 w-2 rounded-full bg-emerald-400" /> Healthy (11)
                     </span>
                   </div>
                 </div>
@@ -339,7 +339,7 @@ export function SplitCurtain() {
                   <div>
                     <p className="mb-1 text-[11px] font-medium text-[#d4d3cd]">Work email</p>
                     <div className="rounded-lg border border-white/20 bg-[#0f0f11] px-3 py-2 text-xs text-[#f4f3ee]">
-                      alex@northlight.co
+                      alex@relay.dev
                     </div>
                   </div>
                   <div>

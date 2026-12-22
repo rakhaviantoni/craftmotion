@@ -86,12 +86,12 @@ export function ShowcaseGallery() {
               }
               after={
                 <div className="flex h-full flex-col items-center justify-center bg-[#0f0f11] p-6 text-center text-[#f4f3ee]">
-                  <p className="font-display text-base font-bold">No client projects yet</p>
+                  <p className="font-display text-base font-bold">No environments yet</p>
                   <p className="mt-1 max-w-xs text-xs text-[#a1a09a]">
-                    Paste a raw brief or create a project to generate your first review link.
+                    Connect a repository or import a config file to trigger your first preview build.
                   </p>
                   <span className="mt-3.5 inline-flex items-center gap-1.5 rounded-full bg-[#ff5941] px-3.5 py-1.5 text-[11px] font-semibold text-white">
-                    Create project <ArrowRight size={12} weight="bold" />
+                    Create environment <ArrowRight size={12} weight="bold" />
                   </span>
                 </div>
               }
@@ -127,10 +127,10 @@ export function ShowcaseGallery() {
                   <div className="w-full max-w-sm rounded-xl border border-amber-400/35 bg-[#161513] p-4 text-[#f4f3ee]">
                     <div className="flex items-center gap-2 text-xs font-semibold text-amber-400">
                       <WarningCircle size={15} weight="bold" />
-                      Link expired
+                      Payment method expired
                     </div>
                     <p className="mt-1 text-[11px] text-[#a1a09a]">
-                      Ask your agency for a fresh review link, or open the latest email invite.
+                      Update your card in Billing settings to keep automated backups running without interruption.
                     </p>
                   </div>
                 </div>
@@ -170,13 +170,13 @@ export function ShowcaseGallery() {
                     <div className="flex items-center justify-between">
                       <span className="flex items-center gap-1.5 text-xs font-semibold text-emerald-400">
                         <CheckCircle size={15} weight="fill" />
-                        Approved
+                        Deployed
                       </span>
-                      <span className="font-mono text-[10px] text-[#a1a09a]">v3 final</span>
+                      <span className="font-mono text-[10px] text-[#a1a09a]">v2.4.0</span>
                     </div>
-                    <p className="font-display mt-2 text-sm font-bold">Homepage hero deck</p>
+                    <p className="font-display mt-2 text-sm font-bold">Production web app</p>
                     <p className="mt-1 text-[11px] text-[#a1a09a]">
-                      Signed off by Daniel on Dec 22, 11:40 AM
+                      Verified healthy across edge regions on Dec 22, 11:40 AM
                     </p>
                   </div>
                 </div>

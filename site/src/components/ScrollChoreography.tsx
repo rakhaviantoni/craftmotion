@@ -1,13 +1,12 @@
-import { Check, Code, Copy, DownloadSimple, FileText, FolderSimple } from '@phosphor-icons/react';
+import { ArrowUpRight, Check, Code, Copy, FileCode, GitBranch } from '@phosphor-icons/react';
 import { useEffect, useRef, useState } from 'react';
 
-const SCROLL_SNIPPET = `// Zero React re-renders: mutate transform/clipPath directly in one rAF loop
+const SCROLL_SNIPPET = `// Zero React re-renders: mutate transform, clipPath & strokeDashoffset directly
 let current = 0;
 function tick() {
-  const target = clamp((vh - rect.top) / (vh + rect.height * 0.4), 0, 1);
-  current += (target - current) * 0.14; // subtle easing inertia
-  frameEl.style.transform = \`scale(\${(0.9 + current * 0.1).toFixed(4)})\`;
-  frameEl.style.clipPath = \`inset(\${((1 - current) * 4).toFixed(2)}% round 24px)\`;
+  const target = clamp((vh - rect.top) / (vh + rect.height * 0.5), 0, 1);
+  current += (target - current) * 0.14; // smooth inertia
+  strokePath.style.strokeDashoffset = String(pathLen * (1 - current));
   rafId = requestAnimationFrame(tick);
 }`;
 
@@ -16,6 +15,7 @@ function clamp(n: number, min: number, max: number) {
 }
 
 export function ScrollChoreography() {
+  const sectionRef = useRef<HTMLElement | null>(null);
   const expandRef = useRef<HTMLDivElement | null>(null);
   const expandCardRef = useRef<HTMLDivElement | null>(null);
   const stackWrapRef = useRef<HTMLDivElement | null>(null);
@@ -32,18 +32,24 @@ export function ScrollChoreography() {
 
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const pathLen = 560;
+    const pathEl = strokePathRef.current;
+    const pathLen = pathEl ? pathEl.getTotalLength() : 1400;
+
+    if (pathEl) {
+      pathEl.style.strokeDasharray = `${pathLen}`;
+      pathEl.style.strokeDashoffset = `${pathLen}`;
+    }
 
     if (mq.matches) {
       if (expandCardRef.current) {
         expandCardRef.current.style.transform = 'scale(1)';
         expandCardRef.current.style.clipPath = 'inset(0% round 24px)';
       }
-      if (strokePathRef.current) {
-        strokePathRef.current.style.strokeDashoffset = '0';
+      if (pathEl) {
+        pathEl.style.strokeDashoffset = '0';
       }
       if (strokeLabelRef.current) {
-        strokeLabelRef.current.textContent = '100% complete';
+        strokeLabelRef.current.textContent = '100% drawn';
       }
       return;
     }
@@ -58,7 +64,7 @@ export function ScrollChoreography() {
       if (!running) return;
       const vh = window.innerHeight || 1;
 
-      // 1. Expanding real UI card (lerped GPU scale + clip-path, zero React rerenders)
+      // 1. Expanding real UI card (lerped GPU scale + clip-path, zero rerenders)
       if (expandRef.current && expandCardRef.current) {
         const r = expandRef.current.getBoundingClientRect();
         const raw = clamp((vh * 0.92 - r.top) / (vh * 0.55), 0, 1);
@@ -85,17 +91,20 @@ export function ScrollChoreography() {
         }
       }
 
-      // 3. SVG stroke path draw along real delivery milestones
-      if (strokeWrapRef.current && strokePathRef.current) {
-        const r = strokeWrapRef.current.getBoundingClientRect();
-        const raw = clamp((vh * 0.88 - r.top) / (vh * 0.55), 0, 1);
+      // 3. Full edge-to-edge SVG stroke path driven from start of #scroll to end of stroke band
+      if (sectionRef.current && strokeWrapRef.current && pathEl) {
+        const startTop = sectionRef.current.getBoundingClientRect().top;
+        const endBottom = strokeWrapRef.current.getBoundingClientRect().bottom;
+        const span = Math.max(1, endBottom - startTop);
+        const traveled = vh * 0.78 - startTop;
+        const raw = clamp(traveled / span, 0, 1);
         curStroke += (raw - curStroke) * 0.12;
         const dash = pathLen * (1 - curStroke);
-        strokePathRef.current.style.strokeDashoffset = dash.toFixed(1);
+        pathEl.style.strokeDashoffset = dash.toFixed(1);
         if (strokeLabelRef.current) {
-          strokeLabelRef.current.textContent = `${Math.round(curStroke * 100)}% complete`;
+          strokeLabelRef.current.textContent = `${Math.round(curStroke * 100)}% drawn`;
         }
-        const thresholds = [0.05, 0.5, 0.9];
+        const thresholds = [0.06, 0.5, 0.92];
         thresholds.forEach((t, i) => {
           const active = curStroke >= t;
           const node = nodeRefs.current[i];
@@ -116,7 +125,11 @@ export function ScrollChoreography() {
   }, [brokenStack]);
 
   return (
-    <section id="scroll" className="border-b border-[var(--border)] bg-[var(--surface)]">
+    <section
+      id="scroll"
+      ref={sectionRef}
+      className="border-b border-[var(--border)] bg-[var(--surface)]"
+    >
       <div className="mx-auto max-w-[1220px] px-5 py-20 sm:border-x sm:border-[var(--border)] sm:px-10 lg:px-14">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
@@ -160,7 +173,7 @@ export function ScrollChoreography() {
           </div>
         )}
 
-        {/* 1. REAL UI: Expanding Client Portal Frame (Before vs After) */}
+        {/* 1. REAL UI: Expanding Design System Release Frame (Before vs After) */}
         <div ref={expandRef} className="mt-10 grid gap-5 lg:grid-cols-[0.72fr_1.28fr] lg:items-stretch">
           <div className="flex flex-col justify-between rounded-3xl border border-[var(--border)] bg-[var(--bg)] p-6 sm:p-7">
             <div>
@@ -187,44 +200,44 @@ export function ScrollChoreography() {
             <div className="flex items-center justify-between border-b border-white/10 pb-4">
               <div className="flex items-center gap-2.5">
                 <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-[#ff5941] text-white">
-                  <FolderSimple size={14} weight="fill" />
+                  <GitBranch size={14} weight="bold" />
                 </span>
                 <div>
-                  <p className="font-display text-sm font-bold">Northlight Rebrand</p>
-                  <p className="text-[11px] text-[#a1a09a]">Client portal / Final review</p>
+                  <p className="font-display text-sm font-bold">Design System v2.4</p>
+                  <p className="text-[11px] text-[#a1a09a]">main / Release notes</p>
                 </div>
               </div>
               <span className="rounded-full bg-emerald-500/15 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-emerald-400">
-                Approved
+                Published
               </span>
             </div>
 
             <div className="my-5 space-y-2.5">
               {[
-                { name: 'Brand Guidelines.pdf', ver: 'v3 final', size: '18.4 MB' },
-                { name: 'Homepage Hero Deck.fig', ver: 'v2 final', size: 'Figma link' },
+                { name: 'tokens.css', ver: '+12 tokens', meta: '2.1 KB' },
+                { name: 'Dialog.tsx', ver: 'Portal fix', meta: '4.8 KB' },
               ].map((file) => (
                 <div
                   key={file.name}
                   className="flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3"
                 >
                   <div className="flex items-center gap-2.5">
-                    <FileText size={15} className="text-[#ff5941]" />
-                    <span className="text-xs font-medium">{file.name}</span>
+                    <FileCode size={15} className="text-[#ff5941]" />
+                    <span className="font-mono text-xs">{file.name}</span>
                   </div>
                   <div className="flex items-center gap-3 font-mono text-[10px] text-[#a1a09a]">
                     <span>{file.ver}</span>
-                    <span className="hidden sm:inline">{file.size}</span>
+                    <span className="hidden sm:inline">{file.meta}</span>
                   </div>
                 </div>
               ))}
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <span className="text-xs text-[#a1a09a]">Signed off by Daniel on Dec 22</span>
+              <span className="text-xs text-[#a1a09a]">Released Dec 22, 2026</span>
               <span className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#ff5941] px-4 text-xs font-semibold text-white">
-                <DownloadSimple size={14} weight="bold" />
-                Download package
+                View changelog
+                <ArrowUpRight size={13} weight="bold" />
               </span>
             </div>
           </div>
@@ -234,7 +247,7 @@ export function ScrollChoreography() {
         <div className="mt-14">
           <div className="mb-3.5 flex flex-wrap items-center justify-between gap-3">
             <span className="text-xs font-medium text-[var(--ink-muted)]">
-              Scroll to watch the client handoff sheet glide over the pinned agency workspace:
+              Scroll to watch the production release card glide over the pinned pipeline view:
             </span>
             <div className="inline-flex rounded-full border border-[var(--border)] bg-[var(--surface-subtle)] p-1">
               <button
@@ -263,7 +276,7 @@ export function ScrollChoreography() {
             style={brokenStack ? { transform: 'translateZ(0)' } : undefined}
             className="space-y-6 pb-4"
           >
-            {/* Base sticky screen: Agency workspace */}
+            {/* Base sticky screen: Build pipeline */}
             <div
               ref={stackBaseRef}
               style={{ transformOrigin: 'top center' }}
@@ -276,22 +289,22 @@ export function ScrollChoreography() {
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-4">
                 <div>
                   <span className={`font-mono text-[10px] font-semibold ${brokenStack ? 'text-red-500' : 'text-[var(--accent)]'}`}>
-                    {brokenStack ? 'BROKEN: ANCESTOR HAS TRANSFORM' : 'AGENCY WORKSPACE (PINNED)'}
+                    {brokenStack ? 'BROKEN: ANCESTOR HAS TRANSFORM' : 'BUILD PIPELINE (PINNED)'}
                   </span>
-                  <h3 className="font-display mt-1 text-2xl font-extrabold">Active client projects</h3>
+                  <h3 className="font-display mt-1 text-2xl font-extrabold">Services queued for release</h3>
                 </div>
                 <span className="rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1 font-mono text-[10px] text-[var(--ink-muted)]">
-                  3 active
+                  3 services
                 </span>
               </div>
               <div className="mt-4 divide-y divide-[var(--border)]">
                 {[
-                  { name: 'Tax Lawyers Australia', stage: 'In review', dot: 'bg-amber-400' },
-                  { name: 'Northlight Studio', stage: 'Approved', dot: 'bg-emerald-400' },
-                  { name: 'Kopi Senja Launch', stage: 'Revision', dot: 'bg-[#ff5941]' },
+                  { name: 'auth-api', stage: 'Testing', dot: 'bg-amber-400' },
+                  { name: 'web-app', stage: 'Ready', dot: 'bg-emerald-400' },
+                  { name: 'docs-site', stage: 'Building', dot: 'bg-[#ff5941]' },
                 ].map((row) => (
                   <div key={row.name} className="flex items-center justify-between py-3.5 text-sm">
-                    <span className="font-semibold text-[var(--ink)]">{row.name}</span>
+                    <span className="font-mono font-semibold text-[var(--ink)]">{row.name}</span>
                     <span className="inline-flex items-center gap-2 text-xs text-[var(--ink-muted)]">
                       <span className={`h-2 w-2 rounded-full ${row.dot}`} />
                       {row.stage}
@@ -301,24 +314,24 @@ export function ScrollChoreography() {
               </div>
             </div>
 
-            {/* Sliding top sheet: Final payment handoff */}
+            {/* Sliding top sheet: Production live */}
             <div className="relative z-20 rounded-3xl border border-[var(--accent)]/50 bg-[#0f0f11] p-6 text-[#f4f3ee] shadow-2xl sm:p-9">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-4">
                 <div>
                   <span className="font-mono text-[10px] font-semibold text-[#ff5941]">
-                    CLIENT PORTAL (SLIDES OVER)
+                    PRODUCTION (SLIDES OVER)
                   </span>
-                  <h3 className="font-display mt-1 text-2xl font-extrabold">Final handoff unlocked</h3>
+                  <h3 className="font-display mt-1 text-2xl font-extrabold">Release v2.4.0 live</h3>
                 </div>
                 <span className="rounded-full bg-emerald-500/15 px-3 py-1 font-mono text-[10px] font-semibold text-emerald-400">
-                  Paid via Stripe
+                  Healthy
                 </span>
               </div>
               <div className="mt-5 grid gap-3 sm:grid-cols-3">
                 {[
-                  { label: 'Approved assets', val: '12 files' },
-                  { label: 'Invoice status', val: 'Settled' },
-                  { label: 'Share access', val: 'PIN active' },
+                  { label: 'Checks passed', val: '18 / 18' },
+                  { label: 'Region status', val: 'Global edge' },
+                  { label: 'Rollback', val: 'One click' },
                 ].map((item) => (
                   <div key={item.label} className="rounded-2xl border border-white/10 bg-white/[0.04] p-4">
                     <p className="text-[11px] text-[#a1a09a]">{item.label}</p>
@@ -329,55 +342,64 @@ export function ScrollChoreography() {
             </div>
           </div>
         </div>
+      </div>
 
-        {/* 3. REAL UI: Scroll-Drawn Studio Delivery Flow */}
-        <div
-          ref={strokeWrapRef}
-          className="mt-12 rounded-3xl border border-[var(--border)] bg-[var(--bg)] p-6 sm:p-9"
-        >
+      {/* 3. FULL EDGE-TO-EDGE SCROLL STROKE PATH (left edge of viewport to right edge) */}
+      <div
+        ref={strokeWrapRef}
+        className="border-t border-[var(--border)] bg-[var(--bg)] py-14"
+      >
+        <div className="mx-auto max-w-[1220px] px-5 sm:border-x sm:border-[var(--border)] sm:px-10 lg:px-14">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <span className="inline-flex rounded-full bg-emerald-500/15 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-emerald-600 dark:text-emerald-400">
-                After (Scroll-drawn flow)
+                After (Full-width scroll stroke)
               </span>
-              <h3 className="font-display mt-2 text-2xl font-bold">From raw brief to paid handoff</h3>
+              <h3 className="font-display mt-2 text-2xl font-bold">From first scroll to ship</h3>
             </div>
             <span
               ref={strokeLabelRef}
               className="font-mono text-[11px] text-[var(--ink-muted)] tabular-nums"
             >
-              0% complete
+              0% drawn
             </span>
           </div>
+        </div>
 
-          <div className="mt-5 overflow-hidden">
-            <svg viewBox="0 0 600 84" fill="none" className="h-18 w-full sm:h-22" aria-hidden="true">
-              <path
-                d="M16 66 C 120 66, 150 18, 290 18 C 420 18, 460 66, 584 20"
-                stroke="var(--border-strong)"
-                strokeWidth="4"
-                strokeLinecap="round"
-              />
-              <path
-                ref={strokePathRef}
-                d="M16 66 C 120 66, 150 18, 290 18 C 420 18, 460 66, 584 20"
-                stroke="#ff5941"
-                strokeWidth="4.5"
-                strokeLinecap="round"
-                strokeDasharray="560"
-                strokeDashoffset="560"
-              />
-              <circle ref={(el) => { nodeRefs.current[0] = el; }} cx="16" cy="66" r="6" fill="var(--border-strong)" />
-              <circle ref={(el) => { nodeRefs.current[1] = el; }} cx="290" cy="18" r="6" fill="var(--border-strong)" />
-              <circle ref={(el) => { nodeRefs.current[2] = el; }} cx="584" cy="20" r="6" fill="var(--border-strong)" />
-            </svg>
-          </div>
+        {/* Truly spans edge-to-edge across the entire viewport width */}
+        <div className="my-6 w-full overflow-hidden">
+          <svg
+            viewBox="0 0 1200 92"
+            preserveAspectRatio="none"
+            fill="none"
+            className="block h-16 w-full sm:h-22"
+            aria-hidden="true"
+          >
+            <path
+              d="M0 70 C 220 70, 320 18, 600 18 C 880 18, 980 70, 1200 22"
+              stroke="var(--border-strong)"
+              strokeWidth="4"
+              strokeLinecap="round"
+            />
+            <path
+              ref={strokePathRef}
+              d="M0 70 C 220 70, 320 18, 600 18 C 880 18, 980 70, 1200 22"
+              stroke="#ff5941"
+              strokeWidth="4.5"
+              strokeLinecap="round"
+            />
+            <circle ref={(el) => { nodeRefs.current[0] = el; }} cx="8" cy="70" r="6" fill="var(--border-strong)" />
+            <circle ref={(el) => { nodeRefs.current[1] = el; }} cx="600" cy="18" r="6" fill="var(--border-strong)" />
+            <circle ref={(el) => { nodeRefs.current[2] = el; }} cx="1192" cy="22" r="6" fill="var(--border-strong)" />
+          </svg>
+        </div>
 
-          <div className="mt-4 grid gap-3 sm:grid-cols-3">
+        <div className="mx-auto max-w-[1220px] px-5 sm:border-x sm:border-[var(--border)] sm:px-10 lg:px-14">
+          <div className="grid gap-3 sm:grid-cols-3">
             {[
-              { title: '01 Paste brief', note: 'Turn rough messages into structured deliverables.' },
-              { title: '02 Client reviews', note: 'Version-locked approvals without forcing logins.' },
-              { title: '03 Unlock & download', note: 'Webhook confirms payment and releases final files.' },
+              { title: '01 Build', note: 'Start with GPU-composited motion primitives and real type.' },
+              { title: '02 Verify', note: 'Test drag curtains, overlays, sticky locks, and contrast.' },
+              { title: '03 Ship', note: 'Pass every delivery gate and deploy with confidence.' },
             ].map((m, idx) => (
               <div
                 key={m.title}
