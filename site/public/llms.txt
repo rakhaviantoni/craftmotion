@@ -2,7 +2,7 @@
 
 > Motion and layout craft for AI coding agents. GPU-composited interaction patterns, custom easing curves, real broken-vs-fixed production anti-patterns, and a mandatory PASS/FAIL delivery gate.
 
-- Website: https://rakhaviantoni.github.io/craftmotion/
+- Website: https://craftmotion.rakhaviantoni.com/
 - Repository: https://github.com/rakhaviantoni/craftmotion
 - Author: Rakha Viantoni
 - License: MIT

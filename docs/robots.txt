@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://rakhaviantoni.github.io/craftmotion/sitemap.xml
+Sitemap: https://craftmotion.rakhaviantoni.com/sitemap.xml

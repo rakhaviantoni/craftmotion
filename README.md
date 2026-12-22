@@ -12,7 +12,7 @@
 
 <code>npx skills add rakhaviantoni/craftmotion</code>
 
-[Live Playground](https://rakhaviantoni.github.io/craftmotion/) / [Install](#install) / [Before &amp; After](#before-and-after) / [Patterns](#pattern-catalog) / [Delivery Gate](#delivery-gate) / [FAQ](#faq)
+[Live Playground](https://craftmotion.rakhaviantoni.com/) / [Install](#install) / [Before &amp; After](#before-and-after) / [Patterns](#pattern-catalog) / [Delivery Gate](#delivery-gate) / [FAQ](#faq)
 
 [![skills.sh](https://img.shields.io/badge/skills.sh-craftmotion-ff5941?style=flat-square)](https://www.skills.sh/rakhaviantoni/craftmotion)
 [![MIT license](https://img.shields.io/badge/license-MIT-c45d3c?style=flat-square)](LICENSE)
@@ -26,7 +26,7 @@
 
 ## What's inside the live playground
 
-Open [rakhaviantoni.github.io/craftmotion](https://rakhaviantoni.github.io/craftmotion/) to test everything directly in the browser:
+Open [craftmotion.rakhaviantoni.com](https://craftmotion.rakhaviantoni.com/) to test everything directly in the browser:
 
 - **8 draggable before/after curtains** across Landing Hero, Pricing Cards, Dashboard, Sign-in Form, Navigation, Empty States, Alerts, and Approval Receipts (pointer + keyboard `ArrowLeft`/`ArrowRight`).
 - **Interactive Sandbox** with a `Side by side / Drag curtain` toggle comparing broken vs fixed motion physics, portaled table dropdowns, sticky columns, and accessible confirm dialogs.
