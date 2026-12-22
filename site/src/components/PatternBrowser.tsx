@@ -1,4 +1,4 @@
-import { Plus, X } from '@phosphor-icons/react';
+import { MagnifyingGlass, Plus, X } from '@phosphor-icons/react';
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 
@@ -29,6 +29,9 @@ const ITEMS: PatternItem[] = [
   { id: 'hover-list', cat: 'Hero', title: 'Masked Hover List', desc: 'Clean rows swapping a live visual frame cleanly on hover.', snippet: '.preview { opacity: 0; transform: scale(0.98); }\n.row:hover .preview { opacity: 1; transform: scale(1); }' },
   { id: 'expanding-media', cat: 'Hero', title: 'Expanding Media Frame', desc: 'Product canvas unfolds smoothly from scale(0.94) to full width.', snippet: '.frame { transform: scale(0.94); transition: transform 420ms var(--ease-out); }\n.frame[data-open="true"] { transform: scale(1); }' },
   { id: 'curtain-preloader', cat: 'Transitions', title: 'Curtain Lift Preloader', desc: 'On-demand sliced curtain lifting cleanly with clip-path inset.', snippet: '.curtain { clip-path: inset(0 0 100% 0); transition: clip-path 520ms var(--ease-in-out); }' },
+  { id: 'cmd-k', cat: 'Overlays', title: 'Command Palette (Cmd+K)', desc: 'Portaled quick-jump dialog with live search and Escape dismissal.', snippet: 'createPortal(<CommandDialog onKeyDown={e => e.key === "Escape" && close()} />, document.body);' },
+  { id: 'toast', cat: 'Overlays', title: 'Toast Stack', desc: 'Portaled bottom-right status notification with manual dismiss.', snippet: '.toast { transform: translateY(0); transition: transform 220ms var(--ease-out), opacity 180ms; }' },
+  { id: 'tilt', cat: 'Hero', title: '3D Tilt Media Card', desc: 'Subtle pointer-tracked perspective rotation with smooth reset.', snippet: 'el.style.transform = `perspective(800px) rotateX(${rx}deg) rotateY(${ry}deg)`;' },
 ];
 
 const CATS: Cat[] = ['All', 'Transitions', 'Hero', 'Buttons', 'Scroll', 'Overlays'];
@@ -41,16 +44,23 @@ export function PatternBrowser() {
   const [openAcc, setOpenAcc] = useState(false);
   const [hoverIdx, setHoverIdx] = useState(0);
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [cmdOpen, setCmdOpen] = useState(false);
+  const [cmdQuery, setCmdQuery] = useState('');
+  const [toasts, setToasts] = useState<Array<{ id: number; text: string }>>([]);
+  const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
   const [replayKey, setReplayKey] = useState(0);
 
   useEffect(() => {
-    if (!active) return;
+    if (!active && !cmdOpen) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setActive(null);
+      if (e.key === 'Escape') {
+        if (cmdOpen) setCmdOpen(false);
+        else setActive(null);
+      }
     };
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
-  }, [active]);
+  }, [active, cmdOpen]);
 
   const filtered = ITEMS.filter((i) => cat === 'All' || i.cat === cat);
 
@@ -211,6 +221,30 @@ export function PatternBrowser() {
                     <span className="flex h-full items-center justify-center font-mono text-[9px] font-semibold text-[var(--ink)]">
                       REVEALED
                     </span>
+                  </div>
+                )}
+                {item.id === 'cmd-k' && (
+                  <div className="flex w-32 items-center justify-between rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-2.5 py-2 text-[10px] text-[var(--ink-muted)] transition-colors group-hover:border-[var(--accent)]">
+                    <span className="inline-flex items-center gap-1">
+                      <MagnifyingGlass size={11} weight="bold" />
+                      Jump...
+                    </span>
+                    <kbd className="rounded border border-[var(--border)] px-1 font-mono text-[9px]">K</kbd>
+                  </div>
+                )}
+                {item.id === 'toast' && (
+                  <div className="flex w-32 flex-col gap-1">
+                    <div className="h-2.5 w-24 self-end rounded-md border border-[var(--border-strong)] bg-[var(--surface)] opacity-60" />
+                    <div className="flex items-center gap-1.5 rounded-md border border-[var(--accent)]/50 bg-[var(--surface)] px-2 py-1.5 text-[9px] font-semibold transition-transform duration-200 group-hover:-translate-y-0.5">
+                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                      Saved changes
+                    </div>
+                  </div>
+                )}
+                {item.id === 'tilt' && (
+                  <div className="h-12 w-24 rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] p-2 shadow-sm transition-transform duration-300 group-hover:[transform:perspective(400px)_rotateX(8deg)_rotateY(-12deg)]">
+                    <div className="h-2 w-10 rounded-full bg-[var(--accent)]" />
+                    <div className="mt-1.5 h-1.5 w-14 rounded-full bg-[var(--border-strong)]" />
                   </div>
                 )}
               </div>
@@ -502,6 +536,56 @@ export function PatternBrowser() {
                     </button>
                   </div>
                 )}
+                {active.id === 'cmd-k' && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setCmdQuery('');
+                      setCmdOpen(true);
+                    }}
+                    className="btn-roll h-10 rounded-full bg-[var(--accent)] px-5 text-xs font-semibold text-white"
+                  >
+                    <MagnifyingGlass size={14} weight="bold" />
+                    Open Command Palette
+                  </button>
+                )}
+                {active.id === 'toast' && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const id = Date.now();
+                      setToasts((prev) => [...prev.slice(-2), { id, text: 'Changes saved to production' }]);
+                      setTimeout(() => {
+                        setToasts((prev) => prev.filter((t) => t.id !== id));
+                      }, 3200);
+                    }}
+                    className="btn-roll h-10 rounded-full bg-[var(--accent)] px-5 text-xs font-semibold text-white"
+                  >
+                    Trigger toast notification
+                  </button>
+                )}
+                {active.id === 'tilt' && (
+                  <div
+                    onMouseMove={(e) => {
+                      const r = e.currentTarget.getBoundingClientRect();
+                      const px = (e.clientX - r.left) / r.width - 0.5;
+                      const py = (e.clientY - r.top) / r.height - 0.5;
+                      setTilt({ rx: -py * 16, ry: px * 18 });
+                    }}
+                    onMouseLeave={() => setTilt({ rx: 0, ry: 0 })}
+                    style={{
+                      transform: `perspective(800px) rotateX(${tilt.rx.toFixed(2)}deg) rotateY(${tilt.ry.toFixed(2)}deg)`,
+                      transition: tilt.rx === 0 && tilt.ry === 0 ? 'transform 320ms cubic-bezier(0.23, 1, 0.32, 1)' : 'none',
+                    }}
+                    className="flex h-36 w-full max-w-xs cursor-move flex-col justify-between rounded-2xl border border-[var(--accent)]/50 bg-[var(--surface)] p-5 shadow-xl will-change-transform"
+                  >
+                    <span className="h-2.5 w-2.5 rounded-full bg-[var(--accent)]" />
+                    <div>
+                      <p className="font-display text-lg font-bold">Move cursor across</p>
+                      <p className="text-xs text-[var(--ink-muted)]">GPU perspective rotation</p>
+                    </div>
+                  </div>
+                )}
                 {(active.id === 'reveal' || active.id === 'fade' || active.id === 'clip') && (
                   <div className="flex flex-col items-center gap-3">
                     <div key={replayKey} className="-mb-[0.14em] overflow-hidden pb-[0.14em]">
@@ -582,6 +666,83 @@ export function PatternBrowser() {
                 Close drawer
               </button>
             </aside>
+          </div>,
+          document.body,
+        )}
+
+      {cmdOpen &&
+        createPortal(
+          <div
+            onMouseDown={(e) => {
+              if (e.target === e.currentTarget) setCmdOpen(false);
+            }}
+            className="fixed inset-0 z-[120] flex items-start justify-center bg-black/50 p-4 pt-24 backdrop-blur-xs"
+          >
+            <div
+              role="dialog"
+              aria-modal="true"
+              aria-label="Command palette"
+              className="w-full max-w-md overflow-hidden rounded-2xl border border-[var(--border-strong)] bg-[var(--surface)] shadow-2xl"
+            >
+              <div className="flex items-center gap-2.5 border-b border-[var(--border)] px-4 py-3">
+                <MagnifyingGlass size={15} className="text-[var(--ink-muted)]" />
+                <input
+                  autoFocus
+                  value={cmdQuery}
+                  onChange={(e) => setCmdQuery(e.target.value)}
+                  placeholder="Jump to a pattern..."
+                  className="w-full bg-transparent text-xs text-[var(--ink)] outline-none placeholder:text-[var(--ink-faint)]"
+                />
+                <button
+                  type="button"
+                  onClick={() => setCmdOpen(false)}
+                  className="cursor-pointer rounded border border-[var(--border)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--ink-muted)]"
+                >
+                  Esc
+                </button>
+              </div>
+              <div className="max-h-60 overflow-y-auto p-1.5">
+                {ITEMS.filter((i) => i.title.toLowerCase().includes(cmdQuery.toLowerCase())).map((i) => (
+                  <button
+                    key={i.id}
+                    type="button"
+                    onClick={() => {
+                      setActive(i);
+                      setCmdOpen(false);
+                    }}
+                    className="flex w-full cursor-pointer items-center justify-between rounded-xl px-3 py-2 text-left text-xs transition-colors hover:bg-[var(--surface-subtle)]"
+                  >
+                    <span className="font-medium text-[var(--ink)]">{i.title}</span>
+                    <span className="font-mono text-[10px] text-[var(--ink-faint)]">{i.cat}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>,
+          document.body,
+        )}
+
+      {toasts.length > 0 &&
+        createPortal(
+          <div className="fixed right-5 bottom-5 z-[130] flex flex-col gap-2">
+            {toasts.map((t) => (
+              <div
+                key={t.id}
+                role="status"
+                className="flex items-center gap-3 rounded-xl border border-[var(--border-strong)] bg-[var(--surface)] px-4 py-3 text-xs font-medium text-[var(--ink)] shadow-xl"
+              >
+                <span className="h-2 w-2 rounded-full bg-emerald-500" />
+                <span>{t.text}</span>
+                <button
+                  type="button"
+                  aria-label="Dismiss notification"
+                  onClick={() => setToasts((prev) => prev.filter((x) => x.id !== t.id))}
+                  className="cursor-pointer text-[var(--ink-faint)] hover:text-[var(--ink)]"
+                >
+                  <X size={13} weight="bold" />
+                </button>
+              </div>
+            ))}
           </div>,
           document.body,
         )}
