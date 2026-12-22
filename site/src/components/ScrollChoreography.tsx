@@ -91,19 +91,19 @@ export function ScrollChoreography() {
         }
       }
 
-      // 3. Full-section curling background SVG stroke path (top-left start to bottom-right end)
+      // 3. Full-section curling background SVG stroke path aligned 1:1 to viewport center
       if (sectionRef.current && pathEl) {
         const r = sectionRef.current.getBoundingClientRect();
-        const traveled = vh * 0.72 - r.top;
-        const span = Math.max(1, r.height - vh * 0.2);
+        const traveled = vh * 0.5 - r.top;
+        const span = Math.max(1, r.height - vh * 0.15);
         const raw = clamp(traveled / span, 0, 1);
-        curStroke += (raw - curStroke) * 0.11;
+        curStroke += (raw - curStroke) * 0.14;
         const dash = pathLen * (1 - curStroke);
         pathEl.style.strokeDashoffset = dash.toFixed(1);
         if (strokeLabelRef.current) {
           strokeLabelRef.current.textContent = `${Math.round(curStroke * 100)}% drawn`;
         }
-        const thresholds = [0.2, 0.55, 0.86];
+        const thresholds = [0.22, 0.56, 0.88];
         thresholds.forEach((t, i) => {
           const active = curStroke >= t;
           const node = nodeRefs.current[i];
@@ -129,7 +129,7 @@ export function ScrollChoreography() {
       ref={sectionRef}
       className="relative border-b border-[var(--border)] bg-[var(--surface)]"
     >
-      {/* Full-section curling background SVG stroke path (absolute, zero layout impact) */}
+      {/* Full-section curling background SVG stroke path (bold width, clearly visible behind transparent layers) */}
       <svg
         viewBox="0 0 1440 1200"
         preserveAspectRatio="none"
@@ -139,16 +139,17 @@ export function ScrollChoreography() {
       >
         <path
           d="M -40 40 C 320 40, 260 280, 720 260 C 1180 240, 1380 420, 1080 560 C 740 720, 120 620, 260 880 C 380 1090, 960 1120, 1480 1140"
-          stroke="var(--border)"
-          strokeWidth="12"
+          stroke="var(--border-strong)"
+          strokeOpacity="0.45"
+          strokeWidth="26"
           strokeLinecap="round"
         />
         <path
           ref={strokePathRef}
           d="M -40 40 C 320 40, 260 280, 720 260 C 1180 240, 1380 420, 1080 560 C 740 720, 120 620, 260 880 C 380 1090, 960 1120, 1480 1140"
           stroke="#ff5941"
-          strokeOpacity="0.42"
-          strokeWidth="12"
+          strokeOpacity="0.65"
+          strokeWidth="26"
           strokeLinecap="round"
         />
       </svg>
@@ -367,10 +368,10 @@ export function ScrollChoreography() {
         </div>
       </div>
 
-      {/* 3. Stroke milestones synced to the curling background path */}
+      {/* 3. Stroke milestones synced to the curling background path (transparent so ribbon stays clearly visible) */}
       <div
         ref={strokeWrapRef}
-        className="relative z-10 border-t border-[var(--border)] bg-[var(--bg)]/85 py-14 backdrop-blur-xs"
+        className="relative z-10 border-t border-[var(--border)] bg-transparent py-14"
       >
         <div className="mx-auto max-w-[1220px] px-5 sm:border-x sm:border-[var(--border)] sm:px-10 lg:px-14">
           <div className="flex flex-wrap items-center justify-between gap-2">
