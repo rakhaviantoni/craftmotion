@@ -241,80 +241,55 @@ export function ScrollChoreography() {
           </div>
         </div>
 
-        <div
-          className={`flex flex-col rounded-2xl border transition-colors ${
-            scrollMode === 'after'
-              ? 'border-[var(--accent)]/45 bg-[#0f0f11]/65 text-[#f4f3ee]'
-              : 'border-red-500/30 bg-[var(--surface)]/65 text-[var(--ink)]'
-          }`}
-        >
-          <div
-            className={`flex items-center justify-between border-b px-5 py-3 ${
-              scrollMode === 'after' ? 'border-white/10' : 'border-[var(--border)]'
-            }`}
-          >
-            <span
-              className={`inline-flex rounded-full px-2.5 py-0.5 font-mono text-[10px] font-semibold ${
-                scrollMode === 'after'
-                  ? 'bg-emerald-500/15 text-emerald-400'
-                  : 'bg-red-500/15 text-red-600 dark:text-red-400'
-              }`}
-            >
-              {scrollMode === 'after' ? 'After (Sticky stack)' : 'Before (Flat)'}
-            </span>
-            <span className="font-mono text-[10px] opacity-65">Scroll the page ↓</span>
+        {scrollMode === 'after' ? (
+          <div key="after" className="space-y-6">
+            <div className="sticky top-20 z-10 rounded-2xl border border-white/15 bg-[#0f0f11]/78 p-6 text-[#f4f3ee] shadow-lg backdrop-blur-md">
+              <p className="font-mono text-[10px] font-semibold text-[#ff5941]">SECTION 01 (PINNED)</p>
+              <p className="font-display mt-1.5 text-xl font-bold sm:text-2xl">Build pipeline stays pinned</p>
+              <p className="mt-2 max-w-lg text-xs leading-relaxed text-[#a1a09a] sm:text-sm">
+                Zero transformed ancestors, so position: sticky locks smoothly as you scroll the page.
+              </p>
+            </div>
+            <div className="sticky top-28 z-20 rounded-2xl border border-[#ff5941]/50 bg-[#16161a]/82 p-6 text-[#f4f3ee] shadow-2xl backdrop-blur-md">
+              <p className="font-mono text-[10px] font-semibold text-emerald-400">SECTION 02 (SLIDES OVER)</p>
+              <p className="font-display mt-1.5 text-xl font-bold sm:text-2xl">Release v2.4.0 live</p>
+              <p className="mt-2 max-w-lg text-xs leading-relaxed text-[#a1a09a] sm:text-sm">
+                Glides directly over Section 01 with clean surface separation and depth.
+              </p>
+            </div>
+            <div className="sticky top-36 z-30 rounded-2xl border border-white/20 bg-[#1d1c20]/86 p-6 text-[#f4f3ee] shadow-2xl backdrop-blur-md">
+              <p className="font-mono text-[10px] font-semibold text-[#f4f3ee]">SECTION 03 (TOP SHEET)</p>
+              <p className="font-display mt-1.5 text-xl font-bold sm:text-2xl">Edge monitoring healthy</p>
+              <p className="mt-2 max-w-lg text-xs leading-relaxed text-[#a1a09a] sm:text-sm">
+                Three layered glass sheets aligned cleanly with natural page scroll.
+              </p>
+            </div>
           </div>
-
-          {scrollMode === 'after' ? (
-            <div key="after" className="space-y-6 p-5 sm:p-8">
-              <div className="sticky top-20 z-10 rounded-2xl border border-white/12 bg-[#16161a]/95 p-6 shadow-md backdrop-blur-md">
-                <p className="font-mono text-[10px] font-semibold text-[#ff5941]">SECTION 01 (PINNED)</p>
-                <p className="font-display mt-1.5 text-xl font-bold sm:text-2xl">Build pipeline stays pinned</p>
-                <p className="mt-2 max-w-lg text-xs leading-relaxed text-[#a1a09a] sm:text-sm">
-                  Zero transformed ancestors, so position: sticky locks smoothly as you scroll the page.
-                </p>
-              </div>
-              <div className="sticky top-28 z-20 rounded-2xl border border-[#ff5941]/45 bg-[#1d1c20]/95 p-6 shadow-2xl backdrop-blur-md">
-                <p className="font-mono text-[10px] font-semibold text-emerald-400">SECTION 02 (SLIDES OVER)</p>
-                <p className="font-display mt-1.5 text-xl font-bold sm:text-2xl">Release v2.4.0 live</p>
-                <p className="mt-2 max-w-lg text-xs leading-relaxed text-[#a1a09a] sm:text-sm">
-                  Glides directly over Section 01 with clean surface separation and depth.
-                </p>
-              </div>
-              <div className="sticky top-36 z-30 rounded-2xl border border-white/20 bg-[#232227]/95 p-6 shadow-2xl backdrop-blur-md">
-                <p className="font-mono text-[10px] font-semibold text-[#f4f3ee]">SECTION 03 (TOP SHEET)</p>
-                <p className="font-display mt-1.5 text-xl font-bold sm:text-2xl">Edge monitoring healthy</p>
-                <p className="mt-2 max-w-lg text-xs leading-relaxed text-[#a1a09a] sm:text-sm">
-                  Three layered sheets aligned cleanly with natural page scroll.
-                </p>
-              </div>
+        ) : (
+          <div key="before" className="space-y-6">
+            <div className="rounded-2xl border border-red-500/30 bg-[var(--surface)]/75 p-6 backdrop-blur-md">
+              <p className="font-mono text-[10px] font-semibold text-red-500">SECTION 01</p>
+              <p className="font-display mt-1.5 text-xl font-bold text-[var(--ink)] sm:text-2xl">Build pipeline scrolls straight away</p>
+              <p className="mt-2 max-w-lg text-xs leading-relaxed text-[var(--ink-muted)] sm:text-sm">
+                No pinning, no depth, and abrupt hard breaks between bands.
+              </p>
             </div>
-          ) : (
-            <div key="before" className="space-y-6 p-5 sm:p-8">
-              <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg)]/85 p-6">
-                <p className="font-mono text-[10px] font-semibold text-red-500">SECTION 01</p>
-                <p className="font-display mt-1.5 text-xl font-bold sm:text-2xl">Build pipeline scrolls straight away</p>
-                <p className="mt-2 max-w-lg text-xs leading-relaxed text-[var(--ink-muted)] sm:text-sm">
-                  No pinning, no depth, and abrupt hard breaks between bands.
-                </p>
-              </div>
-              <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg)]/85 p-6">
-                <p className="font-mono text-[10px] text-[var(--ink-faint)]">SECTION 02</p>
-                <p className="font-display mt-1.5 text-xl font-bold sm:text-2xl">Release v2.4.0 live</p>
-                <p className="mt-2 max-w-lg text-xs leading-relaxed text-[var(--ink-muted)] sm:text-sm">
-                  Pushes Section 01 off screen with no visual continuity.
-                </p>
-              </div>
-              <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg)]/85 p-6">
-                <p className="font-mono text-[10px] text-[var(--ink-faint)]">SECTION 03</p>
-                <p className="font-display mt-1.5 text-xl font-bold sm:text-2xl">Edge monitoring healthy</p>
-                <p className="mt-2 max-w-lg text-xs leading-relaxed text-[var(--ink-muted)] sm:text-sm">
-                  Flat vertical stack with zero scroll rhythm.
-                </p>
-              </div>
+            <div className="rounded-2xl border border-[var(--border-strong)] bg-[var(--surface)]/75 p-6 backdrop-blur-md">
+              <p className="font-mono text-[10px] text-[var(--ink-faint)]">SECTION 02</p>
+              <p className="font-display mt-1.5 text-xl font-bold text-[var(--ink)] sm:text-2xl">Release v2.4.0 live</p>
+              <p className="mt-2 max-w-lg text-xs leading-relaxed text-[var(--ink-muted)] sm:text-sm">
+                Pushes Section 01 off screen with no visual continuity.
+              </p>
             </div>
-          )}
-        </div>
+            <div className="rounded-2xl border border-[var(--border-strong)] bg-[var(--surface)]/75 p-6 backdrop-blur-md">
+              <p className="font-mono text-[10px] text-[var(--ink-faint)]">SECTION 03</p>
+              <p className="font-display mt-1.5 text-xl font-bold text-[var(--ink)] sm:text-2xl">Edge monitoring healthy</p>
+              <p className="mt-2 max-w-lg text-xs leading-relaxed text-[var(--ink-muted)] sm:text-sm">
+                Flat vertical stack with zero scroll rhythm.
+              </p>
+            </div>
+          </div>
+        )}
       </div>
     </section>
   );
