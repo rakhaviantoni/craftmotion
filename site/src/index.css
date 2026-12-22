@@ -1,0 +1,148 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #f6f5f1;
+  --surface: #ffffff;
+  --surface-subtle: #eeece6;
+  --surface-translucent: rgba(255, 255, 255, 0.88);
+  --ink: #0f0f10;
+  --ink-muted: #585753;
+  --ink-faint: #86847d;
+  --border: rgba(15, 15, 16, 0.1);
+  --border-strong: rgba(15, 15, 16, 0.22);
+  --accent: #e04a33;
+  --accent-hover: #c93d28;
+  --accent-soft: rgba(224, 74, 51, 0.1);
+  --btn-primary-bg: #0f0f10;
+  --btn-primary-ink: #f6f5f1;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+[data-theme='dark'] {
+  --bg: #09090b;
+  --surface: #111113;
+  --surface-subtle: #18181b;
+  --surface-translucent: rgba(17, 17, 19, 0.86);
+  --ink: #f4f3ee;
+  --ink-muted: #a1a09a;
+  --ink-faint: #6f6e69;
+  --border: rgba(244, 243, 238, 0.1);
+  --border-strong: rgba(244, 243, 238, 0.22);
+  --accent: #ff5941;
+  --accent-hover: #ff6e59;
+  --accent-soft: rgba(255, 89, 65, 0.12);
+  --btn-primary-bg: #f4f3ee;
+  --btn-primary-ink: #09090b;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Switzer', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: 'Cabinet Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+  letter-spacing: -0.03em;
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Rollover button */
+.btn-roll {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition:
+    transform 140ms var(--ease-out),
+    background-color 180ms var(--ease-out);
+}
+.btn-roll:active {
+  transform: scale(0.97);
+}
+.roll-mask {
+  display: inline-grid;
+  overflow: hidden;
+  height: 1.25em;
+  line-height: 1.25em;
+}
+.roll-mask > span {
+  grid-area: 1 / 1;
+  transition: transform 260ms var(--ease-out);
+}
+.roll-b {
+  transform: translateY(115%);
+}
+.btn-roll:hover .roll-a {
+  transform: translateY(-115%);
+}
+.btn-roll:hover .roll-b {
+  transform: translateY(0);
+}
+
+/* Editorial link underline sweep */
+.editorial-link {
+  position: relative;
+  padding-bottom: 2px;
+}
+.editorial-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 240ms var(--ease-out);
+}
+.editorial-link:hover::after {
+  transform: scaleX(1);
+}
+
+/* CSS Grid 0fr -> 1fr accordion */
+.fold-content {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 300ms var(--ease-out);
+}
+.fold-content[data-open='true'] {
+  grid-template-rows: 1fr;
+}
+.fold-inner {
+  overflow: hidden;
+}
+
+/* Hero masked line reveal */
+@keyframes riseLine {
+  from {
+    transform: translateY(108%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+.reveal-line {
+  display: block;
+  animation: riseLine 680ms var(--ease-out) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

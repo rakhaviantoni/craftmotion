@@ -1,0 +1,280 @@
+import { Plus, X } from '@phosphor-icons/react';
+import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
+
+type Cat = 'All' | 'Transitions' | 'Hero' | 'Buttons' | 'Scroll' | 'Overlays';
+
+interface PatternItem {
+  id: string;
+  cat: Exclude<Cat, 'All'>;
+  title: string;
+  desc: string;
+  snippet: string;
+}
+
+const ITEMS: PatternItem[] = [
+  { id: 'rollover', cat: 'Buttons', title: 'Rollover and Arrow Shift', desc: 'Dual-layer vertical label swap with GPU press scale.', snippet: '.btn:hover .roll-a { transform: translateY(-115%); }\n.btn:hover .roll-b { transform: translateY(0); }' },
+  { id: 'sweep', cat: 'Buttons', title: 'Editorial Underline Sweep', desc: 'Clean link at rest with left-to-right hairline sweep on hover.', snippet: '.link::after { transform: scaleX(0); transform-origin: left; }\n.link:hover::after { transform: scaleX(1); }' },
+  { id: 'accordion', cat: 'Scroll', title: 'Folding Rows (0fr to 1fr)', desc: 'Pure CSS Grid accordion with zero JS height measurement.', snippet: '.fold { display: grid; grid-template-rows: 0fr; }\n.fold[data-open="true"] { grid-template-rows: 1fr; }' },
+  { id: 'trio', cat: 'Scroll', title: 'Flexible Image Trio', desc: 'Three side-by-side panels expanding cleanly on hover.', snippet: '.trio-card { flex: 1; transition: flex 380ms var(--ease-out); }\n.trio-card:hover { flex: 1.7; }' },
+  { id: 'drawer', cat: 'Overlays', title: 'Right-Side Drawer', desc: 'Portaled mobile-first drawer with Escape and backdrop dismissal.', snippet: 'transition: transform 320ms var(--ease-drawer);' },
+  { id: 'reveal', cat: 'Hero', title: 'Bold Typography Reveal', desc: 'Masked line-by-line upward rise synced to --ease-out.', snippet: '.reveal-line { animation: riseLine 680ms var(--ease-out) both; }' },
+  { id: 'fade', cat: 'Transitions', title: 'Sticky-Safe Fade Entry', desc: 'Opacity crossfade with zero transform on sticky ancestors.', snippet: '@keyframes page-enter { from { opacity: 0; } to { opacity: 1; } }' },
+  { id: 'clip', cat: 'Transitions', title: 'Clip Reveal Curtain', desc: 'Sharp clip-path inset transition for editorial pages.', snippet: '@keyframes clip-in { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }' },
+];
+
+const CATS: Cat[] = ['All', 'Transitions', 'Hero', 'Buttons', 'Scroll', 'Overlays'];
+
+export function PatternBrowser() {
+  const [cat, setCat] = useState<Cat>('All');
+  const [active, setActive] = useState<PatternItem | null>(null);
+  const [showCode, setShowCode] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const [openAcc, setOpenAcc] = useState(false);
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [replayKey, setReplayKey] = useState(0);
+
+  useEffect(() => {
+    if (!active) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setActive(null);
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [active]);
+
+  const filtered = ITEMS.filter((i) => cat === 'All' || i.cat === cat);
+
+  return (
+    <section id="catalog" className="border-b border-[var(--border)] bg-[var(--bg)]">
+      <div className="mx-auto max-w-[1220px] px-5 py-20 sm:border-x sm:border-[var(--border)] sm:px-10 lg:px-14">
+        <h2 className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">
+          Interactive pattern catalog
+        </h2>
+        <p className="mt-2.5 max-w-xl text-sm text-[var(--ink-muted)] sm:text-base">
+          Click any pattern to open a live working demo in a portaled stage.
+        </p>
+
+        <div className="mt-6 flex flex-wrap gap-2">
+          {CATS.map((c) => (
+            <button
+              key={c}
+              type="button"
+              onClick={() => setCat(c)}
+              className={`cursor-pointer rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors ${
+                cat === c
+                  ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]'
+                  : 'border-[var(--border)] bg-[var(--surface)] text-[var(--ink-muted)] hover:text-[var(--ink)]'
+              }`}
+            >
+              {c}
+            </button>
+          ))}
+        </div>
+
+        <div className="mt-6 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+          {filtered.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => {
+                setActive(item);
+                setShowCode(false);
+                setCopied(false);
+                setOpenAcc(false);
+                setReplayKey((k) => k + 1);
+              }}
+              className="cursor-pointer rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 text-left transition-[transform,border-color] duration-200 hover:-translate-y-0.5 hover:border-[var(--accent)]"
+            >
+              <p className="font-display text-base font-bold text-[var(--ink)]">{item.title}</p>
+              <p className="mt-1.5 text-xs leading-relaxed text-[var(--ink-muted)]">{item.desc}</p>
+              <p className="mt-3 font-mono text-[10px] font-medium text-[var(--accent)]">
+                Open live demo
+              </p>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {active &&
+        createPortal(
+          <div
+            onMouseDown={(e) => {
+              if (e.target === e.currentTarget) setActive(null);
+            }}
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-black/55 p-4 backdrop-blur-xs"
+          >
+            <div
+              role="dialog"
+              aria-modal="true"
+              className="w-full max-w-xl rounded-3xl border border-[var(--border-strong)] bg-[var(--surface)] p-7 shadow-2xl"
+            >
+              <div className="flex items-start justify-between gap-4">
+                <div>
+                  <span className="font-mono text-[10px] font-semibold text-[var(--accent)]">
+                    {active.cat.toUpperCase()}
+                  </span>
+                  <h3 className="font-display mt-1 text-2xl font-bold">{active.title}</h3>
+                </div>
+                <button
+                  type="button"
+                  aria-label="Close demo"
+                  onClick={() => setActive(null)}
+                  className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-[var(--border)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                >
+                  <X size={15} weight="bold" />
+                </button>
+              </div>
+              <p className="mt-2 text-xs text-[var(--ink-muted)]">{active.desc}</p>
+
+              <div className="mt-5 flex min-h-[160px] flex-col items-center justify-center gap-4 rounded-2xl border border-[var(--border)] bg-[var(--bg)] p-6">
+                {active.id === 'rollover' && (
+                  <button
+                    type="button"
+                    className="btn-roll h-11 rounded-full bg-[var(--accent)] px-6 text-sm font-semibold text-white hover:bg-[var(--accent-hover)]"
+                  >
+                    <span className="roll-mask">
+                      <span className="roll-a">Hover and press me</span>
+                      <span className="roll-b" aria-hidden="true">Hover and press me</span>
+                    </span>
+                  </button>
+                )}
+                {active.id === 'sweep' && (
+                  <a
+                    href="#catalog"
+                    onClick={(e) => e.preventDefault()}
+                    className="editorial-link text-lg font-medium text-[var(--ink)]"
+                  >
+                    Hover across this link
+                  </a>
+                )}
+                {active.id === 'accordion' && (
+                  <div className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4">
+                    <button
+                      type="button"
+                      onClick={() => setOpenAcc((v) => !v)}
+                      className="flex w-full cursor-pointer items-center justify-between py-3.5 text-left text-sm font-semibold"
+                    >
+                      <span>Click to expand smoothly</span>
+                      <Plus
+                        size={15}
+                        weight="bold"
+                        className={`transition-transform duration-200 ${openAcc ? 'rotate-45 text-[var(--accent)]' : ''}`}
+                      />
+                    </button>
+                    <div className="fold-content" data-open={openAcc ? 'true' : 'false'}>
+                      <div className="fold-inner">
+                        <p className="pb-4 text-xs leading-relaxed text-[var(--ink-muted)]">
+                          Pure CSS Grid 0fr to 1fr transition. Zero JavaScript height measurement.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                )}
+                {active.id === 'trio' && (
+                  <div className="flex h-28 w-full gap-2">
+                    {['One', 'Two', 'Three'].map((label) => (
+                      <div
+                        key={label}
+                        className="flex flex-1 cursor-pointer items-end rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 transition-[flex,border-color] duration-300 hover:flex-[1.8] hover:border-[var(--accent)]"
+                      >
+                        <span className="font-display text-sm font-bold">{label}</span>
+                      </div>
+                    ))}
+                  </div>
+                )}
+                {active.id === 'drawer' && (
+                  <button
+                    type="button"
+                    onClick={() => setDrawerOpen(true)}
+                    className="btn-roll h-10 rounded-full bg-[var(--accent)] px-5 text-xs font-semibold text-white"
+                  >
+                    Open right-side drawer
+                  </button>
+                )}
+                {(active.id === 'reveal' || active.id === 'fade' || active.id === 'clip') && (
+                  <div className="flex flex-col items-center gap-3">
+                    <div key={replayKey} className="overflow-hidden">
+                      <p className="reveal-line font-display text-2xl font-extrabold text-[var(--ink)]">
+                        {active.title}
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setReplayKey((k) => k + 1)}
+                      className="cursor-pointer rounded-full border border-[var(--border-strong)] px-4 py-1.5 text-xs font-medium"
+                    >
+                      Replay
+                    </button>
+                  </div>
+                )}
+              </div>
+
+              <div className="mt-4 flex items-center justify-between gap-2">
+                <button
+                  type="button"
+                  onClick={() => setShowCode((v) => !v)}
+                  className="cursor-pointer rounded-full border border-[var(--border)] px-3.5 py-1.5 text-xs font-medium text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                >
+                  {showCode ? 'Hide code' : 'Show code'}
+                </button>
+                <button
+                  type="button"
+                  onClick={async () => {
+                    await navigator.clipboard.writeText(active.snippet);
+                    setCopied(true);
+                    setTimeout(() => setCopied(false), 1400);
+                  }}
+                  className="cursor-pointer rounded-full bg-[var(--accent)] px-4 py-1.5 text-xs font-semibold text-white"
+                >
+                  {copied ? 'Copied' : 'Copy snippet'}
+                </button>
+              </div>
+              {showCode && (
+                <pre className="mt-3 overflow-x-auto rounded-xl border border-[var(--border)] bg-[var(--bg)] p-4 font-mono text-[11px] leading-relaxed">
+                  {active.snippet}
+                </pre>
+              )}
+            </div>
+          </div>,
+          document.body,
+        )}
+
+      {drawerOpen &&
+        createPortal(
+          <div
+            onMouseDown={(e) => {
+              if (e.target === e.currentTarget) setDrawerOpen(false);
+            }}
+            className="fixed inset-0 z-[110] flex justify-end bg-black/45 backdrop-blur-xs"
+          >
+            <aside className="flex h-full w-72 flex-col justify-between border-l border-[var(--border)] bg-[var(--surface)] p-6 shadow-2xl">
+              <div>
+                <div className="flex items-center justify-between">
+                  <span className="font-display text-base font-bold">Mobile drawer</span>
+                  <button
+                    type="button"
+                    onClick={() => setDrawerOpen(false)}
+                    className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-[var(--border)]"
+                  >
+                    <X size={14} weight="bold" />
+                  </button>
+                </div>
+                <p className="mt-3 text-xs leading-relaxed text-[var(--ink-muted)]">
+                  Portaled straight to document.body with backdrop blur and Escape dismissal.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setDrawerOpen(false)}
+                className="w-full cursor-pointer rounded-full bg-[var(--accent)] py-2 text-xs font-semibold text-white"
+              >
+                Close drawer
+              </button>
+            </aside>
+          </div>,
+          document.body,
+        )}
+    </section>
+  );
+}
