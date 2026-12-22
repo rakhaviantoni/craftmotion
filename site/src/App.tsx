@@ -19,6 +19,7 @@ import {
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { BeforeAfterPillars } from './components/BeforeAfterPillars';
+import { BrandMark } from './components/BrandMark';
 import { CommunityStage } from './components/CommunityStage';
 import { DeliveryGate } from './components/DeliveryGate';
 import { DesignGenerator } from './components/DesignGenerator';
@@ -131,11 +132,7 @@ export function App() {
             onClick={() => setRoute('home')}
             className="font-display inline-flex items-center gap-2 text-base font-extrabold"
           >
-            <span className="inline-flex h-5 w-5 items-center justify-center rounded-md bg-[var(--accent)]">
-              <svg width="11" height="11" viewBox="0 0 12 12" fill="none">
-                <path d="M2 10 C4 2, 6 2, 10 2" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" />
-              </svg>
-            </span>
+            <BrandMark size={24} />
             craftmotion
           </a>
 
@@ -395,11 +392,7 @@ export function App() {
                 onClick={() => setRoute('home')}
                 className="font-display inline-flex items-center gap-2.5 text-lg font-extrabold text-[#f4f3ee]"
               >
-                <span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-[#ff5941]">
-                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
-                    <path d="M2 10 C4 2, 6 2, 10 2" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" />
-                  </svg>
-                </span>
+                <BrandMark size={26} />
                 craftmotion
               </a>
               <p className="mt-3 max-w-xs text-xs leading-relaxed text-[#a1a09a]">

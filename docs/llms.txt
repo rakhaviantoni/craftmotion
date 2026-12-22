@@ -1,0 +1,19 @@
+# craftmotion
+
+> Motion and layout craft for AI coding agents. GPU-composited interaction patterns, custom easing curves, real broken-vs-fixed production anti-patterns, and a mandatory PASS/FAIL delivery gate.
+
+- Website: https://rakhaviantoni.github.io/craftmotion/
+- Repository: https://github.com/rakhaviantoni/craftmotion
+- Author: Rakha Viantoni
+- License: MIT
+- Install CLI: `npx skills add rakhaviantoni/craftmotion`
+
+## Key Resources
+- [SKILL.md](https://raw.githubusercontent.com/rakhaviantoni/craftmotion/main/skills/craftmotion/SKILL.md): 3-tier rule gates (Hard, Purpose, Quality), 11-category pattern catalog, and mandatory PASS/FAIL delivery gate.
+- [motion.css](https://raw.githubusercontent.com/rakhaviantoni/craftmotion/main/skills/craftmotion/references/motion.css): GPU-composited CSS tokens, easing curves (`--ease-out`, `--ease-in-out`, `--ease-drawer`), rollover buttons, CSS Grid `0fr -> 1fr` accordions, and reduced-motion fallbacks.
+- [primitives.tsx](https://raw.githubusercontent.com/rakhaviantoni/craftmotion/main/skills/craftmotion/references/primitives.tsx): React primitives (`useScrollReveal`, `ScrollReveal`, `BodyPortal`, `SegmentedSwitch`).
+- [anti-patterns.md](https://raw.githubusercontent.com/rakhaviantoni/craftmotion/main/skills/craftmotion/references/anti-patterns.md): 11 real broken-vs-fixed production snippets (layout-thrashing `transition: all`, fixed overlays trapped inside `backdrop-filter`, clipped table dropdowns, sticky transform breakage, `window.confirm`, accordion max-height hacks, AI-slop tells, clipped descenders, Tailwind v4 `@layer` cascade, absolute badge collisions, segmented thumb grid bugs).
+- [DESIGN.example.md](https://raw.githubusercontent.com/rakhaviantoni/craftmotion/main/skills/craftmotion/references/DESIGN.example.md): Starter template for project-specific brand direction.
+
+## Supported Agents
+Antigravity, Claude Code, Codex, Cursor, Gemini CLI, OpenCode, and any chat interface that accepts markdown instructions.
