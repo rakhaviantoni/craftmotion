@@ -99,8 +99,8 @@ This skill pairs two halves:
 ### 7. Scroll Animations
 - **Up / Clip / Diagonal Scroll Reveal (`scroll-reveal`)**: `IntersectionObserver`-driven reveal using `transform`, `opacity`, and `clip-path`.
 - **Expanding / Contracting Frame**: Scroll-progress `scale()` + `clip-path: inset(...)` driven by a single `requestAnimationFrame` listener.
-- **Multi-Layer GPU Parallax**: Background, midground, and foreground layers moving at distinct `translate3d()` speeds.
-- **Scroll-Linked SVG Stroke Path**: Continuous vector ribbon animating `stroke-dashoffset` in sync with scroll milestones.
+- **Section-Over-Section Parallax Stack**: Pinned `position: sticky` base section receding subtly in scale/opacity as the next solid rounded section physically glides up over it (never put `transform` or `overflow: hidden` on the parent wrapper).
+- **Scroll-Linked SVG Stroke Path**: Standalone vector ribbon animating `stroke-dashoffset` in sync with scroll milestones.
 - **Expanding Card / Stepped Transition / Media Scale / Parallax Hero / Pinned Carousel / Flyover / Traveling Photo**.
 
 ### 8. Image Sections
