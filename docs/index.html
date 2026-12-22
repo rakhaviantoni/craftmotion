@@ -1570,20 +1570,72 @@
           pillarToggles.appendChild(btn);
         });
         const cur = PILLARS.find((p) => p.id === activePillar);
+
+        let beforeDemo = '';
+        let afterDemo = '';
+        if (cur.id === 'motion') {
+          beforeDemo = `<div style="display:flex;align-items:center;justify-content:space-between;padding:16px;border-radius:12px;border:1px solid var(--border);background:var(--surface-subtle)"><span style="font-size:13px;color:var(--ink-muted)">Hover card</span><button type="button" style="padding:8px 14px;border-radius:8px;border:1px solid var(--border-strong);background:var(--surface);color:var(--ink);transition:all 0.35s ease;cursor:pointer" onmouseenter="this.style.padding='10px 22px';this.style.letterSpacing='0.06em'" onmouseleave="this.style.padding='8px 14px';this.style.letterSpacing='0'">Janky layout shift</button></div>`;
+          afterDemo = `<div style="display:flex;align-items:center;justify-content:space-between;padding:16px;border-radius:12px;border:1px solid var(--accent);background:var(--accent-soft)"><span style="font-size:13px;color:var(--ink)">Hover card</span><button type="button" class="btn-premium accent" style="height:36px;padding:0 16px"><span class="roll-mask"><span class="roll-a">Smooth GPU</span><span class="roll-b" aria-hidden="true">Smooth GPU</span></span></button></div>`;
+        } else if (cur.id === 'overlay') {
+          beforeDemo = `<div class="clip-box"><button type="button" class="chip-btn">Plan: Pro</button><div class="sample-menu"><div>Pro ($15/mo)</div><div>Agency ($39/mo)</div><div>Free ($0)</div></div></div>`;
+          afterDemo = `<div class="clip-box" style="overflow:visible;display:flex;align-items:center"><button type="button" class="chip-btn on" id="livePortalCompare">Plan: Pro (click to test)</button></div>`;
+        } else if (cur.id === 'sticky') {
+          beforeDemo = `<div style="height:112px;overflow-y:auto;border-radius:12px;border:1px solid var(--border);background:var(--surface-subtle);padding:12px"><div style="transform:translateZ(0);display:grid;grid-template-columns:80px 1fr;gap:10px;height:240px"><div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:8px;font-size:11px;height:40px">Not sticky</div><div style="font-size:11px;color:var(--ink-muted);line-height:1.9">Scroll down inside this box.<br/>Transformed parent breaks sticky.<br/>The left label scrolls away.<br/>Keep scrolling to see it gone.</div></div></div>`;
+          afterDemo = `<div style="height:112px;overflow-y:auto;border-radius:12px;border:1px solid var(--accent);background:var(--bg);padding:12px"><div style="display:grid;grid-template-columns:80px 1fr;gap:10px;height:240px"><div style="position:sticky;top:0;background:var(--accent-soft);border:1px solid var(--accent);border-radius:8px;padding:8px;font-size:11px;font-weight:600;height:40px">Locked</div><div style="font-size:11px;color:var(--ink-muted);line-height:1.9">Scroll down inside this box.<br/>Opacity-only wrapper stays safe.<br/>The left label stays locked.<br/>Smooth through the full range.</div></div></div>`;
+        } else {
+          beforeDemo = `<div style="display:flex;align-items:center;justify-content:space-between;padding:16px;border-radius:12px;border:1px solid var(--border);background:var(--surface-subtle)"><span style="font-size:13px;color:var(--ink-muted)">Native blocking dialog</span><button type="button" class="chip-btn" id="badConfirmDemo">Revoke link</button></div>`;
+          afterDemo = `<div style="display:flex;align-items:center;justify-content:space-between;padding:16px;border-radius:12px;border:1px solid var(--accent);background:var(--accent-soft)"><span style="font-size:13px;color:var(--ink)">Custom alertdialog</span><button type="button" class="btn-premium accent" style="height:34px;padding:0 16px;font-size:12px" id="goodConfirmDemo">Revoke link</button></div>`;
+        }
+
         pillarPanel.innerHTML = `
           <div class="sandbox-card">
             <span class="state-label bad font-mono">Before</span>
             <strong class="font-display" style="font-size: 19px">${cur.beforeTitle}</strong>
-            <pre class="font-mono" style="padding: 14px; font-size: 11.5px">${cur.beforeCode.replace(/</g, '&lt;')}</pre>
+            ${beforeDemo}
             <p style="margin: 0; font-size: 13px; color: var(--ink-muted)">${cur.beforeNote}</p>
           </div>
           <div class="sandbox-card fixed">
             <span class="state-label ok font-mono">After</span>
             <strong class="font-display" style="font-size: 19px">${cur.afterTitle}</strong>
-            <pre class="font-mono" style="padding: 14px; font-size: 11.5px">${cur.afterCode.replace(/</g, '&lt;')}</pre>
+            ${afterDemo}
             <p style="margin: 0; font-size: 13px; color: var(--ink-muted)">${cur.afterNote}</p>
           </div>
         `;
+
+        const lpc = pillarPanel.querySelector('#livePortalCompare');
+        if (lpc) {
+          lpc.addEventListener('click', () => {
+            const r = lpc.getBoundingClientRect();
+            const m = document.createElement('div');
+            m.className = 'sample-menu';
+            m.style.cssText = `position:fixed;z-index:120;top:${r.bottom + 8}px;left:${Math.max(8, r.left)}px;width:190px`;
+            m.innerHTML = '<div>Pro ($15/mo)</div><div>Agency ($39/mo)</div><div>Free ($0)</div>';
+            m.querySelectorAll('div').forEach((d) => {
+              d.style.cursor = 'pointer';
+              d.addEventListener('click', () => { lpc.textContent = `Plan: ${d.textContent.split(' ')[0]} (works)`; m.remove(); });
+            });
+            document.body.appendChild(m);
+            const close = () => { m.remove(); window.removeEventListener('scroll', close, true); };
+            window.addEventListener('scroll', close, true);
+          });
+        }
+
+        const bc = pillarPanel.querySelector('#badConfirmDemo');
+        if (bc) bc.addEventListener('click', () => { window.confirm('Revoke client portal link? (Notice how jarring the browser default is)'); });
+
+        const gc = pillarPanel.querySelector('#goodConfirmDemo');
+        if (gc) {
+          gc.addEventListener('click', () => {
+            const ov = document.createElement('div');
+            ov.style.cssText = 'position:fixed;inset:0;z-index:120;background:rgba(0,0,0,0.55);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:20px';
+            ov.innerHTML = `<div role="alertdialog" aria-modal="true" style="width:100%;max-width:400px;border-radius:20px;border:1px solid var(--border-strong);background:var(--surface);padding:24px;color:var(--ink)"><h3 class="font-display" style="margin:0;font-size:19px">Revoke client portal link?</h3><p style="margin:8px 0 20px;font-size:13px;line-height:1.55;color:var(--ink-muted)">Anyone using this link will lose access immediately. You can generate a new one anytime.</p><div style="display:flex;justify-content:flex-end;gap:8px"><button type="button" class="chip-btn" id="cdCancel">Cancel</button><button type="button" class="btn-premium accent" style="height:34px;padding:0 16px;font-size:12px" id="cdOk">Revoke link</button></div></div>`;
+            document.body.appendChild(ov);
+            const close = () => ov.remove();
+            ov.addEventListener('mousedown', (e) => { if (e.target === ov) close(); });
+            ov.querySelector('#cdCancel').addEventListener('click', close);
+            ov.querySelector('#cdOk').addEventListener('click', close);
+          });
+        }
       }
       renderPillars();
 
