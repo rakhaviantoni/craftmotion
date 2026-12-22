@@ -3,25 +3,22 @@ import {
   Check,
   Copy,
   GithubLogo,
+  List,
   Moon,
   Plus,
   Sun,
+  X,
 } from '@phosphor-icons/react';
 import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { BeforeAfterPillars } from './components/BeforeAfterPillars';
 import { CommunityStage } from './components/CommunityStage';
+import { EasingVisualizer } from './components/EasingVisualizer';
 import { InstallView } from './components/InstallView';
 import { PatternBrowser } from './components/PatternBrowser';
 import { SelectDropdown } from './components/SelectDropdown';
 import { ShowcaseGallery } from './components/ShowcaseGallery';
 import { SplitCurtain } from './components/SplitCurtain';
-
-const EASINGS = [
-  { label: '--ease-out (0.23, 1, 0.32, 1)', curve: 'cubic-bezier(0.23, 1, 0.32, 1)', muted: false },
-  { label: '--ease-in-out (0.77, 0, 0.175, 1)', curve: 'cubic-bezier(0.77, 0, 0.175, 1)', muted: false },
-  { label: '--ease-drawer (0.32, 0.72, 0, 1)', curve: 'cubic-bezier(0.32, 0.72, 0, 1)', muted: false },
-  { label: 'default CSS ease', curve: 'ease', muted: true },
-];
 
 const FAQS = [
   {
@@ -55,10 +52,8 @@ export function App() {
     window.location.hash.startsWith('#/install') ? 'install' : 'home',
   );
   const [theme, setTheme] = useState<'dark' | 'light'>('dark');
-  const [reduced, setReduced] = useState(false);
-  const [easingDir, setEasingDir] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [copiedCmd, setCopiedCmd] = useState(false);
-  const [copiedTokens, setCopiedTokens] = useState(false);
   const [copiedDesign, setCopiedDesign] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [progress, setProgress] = useState(0);
@@ -94,6 +89,15 @@ export function App() {
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileMenuOpen(false);
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [mobileMenuOpen]);
 
   const designMd = `# DESIGN.md
 
@@ -180,6 +184,15 @@ export function App() {
             >
               <GithubLogo size={16} weight="fill" />
             </a>
+            <button
+              type="button"
+              aria-label="Open navigation menu"
+              aria-expanded={mobileMenuOpen}
+              onClick={() => setMobileMenuOpen(true)}
+              className="inline-flex h-8.5 w-8.5 cursor-pointer items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--ink)] transition-colors hover:border-[var(--border-strong)] md:hidden"
+            >
+              <List size={16} weight="bold" />
+            </button>
           </div>
         </div>
       </header>
@@ -252,71 +265,7 @@ export function App() {
 
           <BeforeAfterPillars />
 
-          {/* EASING VISUALIZER */}
-          <section id="easing" className="border-b border-[var(--border)] bg-[var(--surface)]">
-            <div className="mx-auto max-w-[1220px] px-5 py-20 sm:border-x sm:border-[var(--border)] sm:px-10 lg:px-14">
-              <div className="flex flex-wrap items-end justify-between gap-4">
-                <div>
-                  <h2 className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">
-                    Custom cubic-bezier easing
-                  </h2>
-                  <p className="mt-2 max-w-xl text-sm text-[var(--ink-muted)]">
-                    Same distance and duration. Hit Replay to compare custom curves against default CSS ease.
-                  </p>
-                </div>
-                <div className="flex flex-wrap items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setReduced((v) => !v)}
-                    className={`cursor-pointer rounded-full border px-3.5 py-2 text-xs font-medium transition-colors ${
-                      reduced ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]' : 'border-[var(--border)] text-[var(--ink-muted)]'
-                    }`}
-                  >
-                    {reduced ? 'Reduced motion: ON' : 'Simulate reduced motion'}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={async () => {
-                      await navigator.clipboard.writeText(
-                        `:root {\n  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);\n  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);\n  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);\n}`,
-                      );
-                      setCopiedTokens(true);
-                      setTimeout(() => setCopiedTokens(false), 1500);
-                    }}
-                    className="cursor-pointer rounded-full border border-[var(--border-strong)] px-4 py-2 text-xs font-semibold"
-                  >
-                    {copiedTokens ? 'Copied' : 'Copy CSS tokens'}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setEasingDir((v) => !v)}
-                    className="btn-roll h-9 rounded-full bg-[var(--accent)] px-4 text-xs font-semibold text-white"
-                  >
-                    Replay curves
-                  </button>
-                </div>
-              </div>
-
-              <div className="mt-8 space-y-3.5">
-                {EASINGS.map((e) => (
-                  <div key={e.label} className="grid items-center gap-3 sm:grid-cols-[240px_1fr]">
-                    <span className={`font-mono text-xs ${e.muted ? 'text-[var(--ink-faint)]' : 'text-[var(--ink)]'}`}>
-                      {e.label}
-                    </span>
-                    <div className="h-10 overflow-hidden rounded-full border border-[var(--border)] bg-[var(--surface-subtle)] p-1.5">
-                      <div
-                        style={{
-                          transform: easingDir ? 'translateX(min(520px, calc(100cqw - 42px)))' : 'translateX(0)',
-                          transition: reduced ? 'none' : `transform 760ms ${e.curve}`,
-                        }}
-                        className={`h-7 w-7 rounded-full ${e.muted ? 'bg-[var(--ink-faint)]' : 'bg-[var(--accent)]'}`}
-                      />
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </section>
+          <EasingVisualizer />
 
           <PatternBrowser />
 
@@ -577,6 +526,71 @@ export function App() {
           </div>
         </div>
       </footer>
+
+      {mobileMenuOpen &&
+        createPortal(
+          <div
+            onMouseDown={(e) => {
+              if (e.target === e.currentTarget) setMobileMenuOpen(false);
+            }}
+            className="fixed inset-0 z-[110] flex justify-end bg-black/50 backdrop-blur-xs md:hidden"
+          >
+            <aside
+              role="dialog"
+              aria-modal="true"
+              aria-label="Mobile navigation"
+              className="drawer-panel flex h-full w-72 flex-col justify-between border-l border-[var(--border)] bg-[var(--surface)] p-6 shadow-2xl"
+            >
+              <div>
+                <div className="flex items-center justify-between border-b border-[var(--border)] pb-4">
+                  <span className="font-display text-base font-extrabold">craftmotion</span>
+                  <button
+                    type="button"
+                    aria-label="Close navigation menu"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-[var(--border)]"
+                  >
+                    <X size={14} weight="bold" />
+                  </button>
+                </div>
+                <nav className="mt-5 flex flex-col gap-1">
+                  {[
+                    { label: 'Showcases', href: '#showcases', nextRoute: 'home' as const },
+                    { label: 'Sandbox', href: '#sandbox', nextRoute: 'home' as const },
+                    { label: 'Easing', href: '#easing', nextRoute: 'home' as const },
+                    { label: 'Patterns', href: '#catalog', nextRoute: 'home' as const },
+                    { label: 'DESIGN.md', href: '#generator', nextRoute: 'home' as const },
+                    { label: 'FAQ', href: '#faq', nextRoute: 'home' as const },
+                    { label: 'Install', href: '#/install', nextRoute: 'install' as const },
+                  ].map((item) => (
+                    <a
+                      key={item.label}
+                      href={item.href}
+                      onClick={() => {
+                        setRoute(item.nextRoute);
+                        setMobileMenuOpen(false);
+                      }}
+                      className="rounded-xl px-3 py-2.5 text-sm font-medium text-[var(--ink)] transition-colors hover:bg-[var(--surface-subtle)] hover:text-[var(--accent)]"
+                    >
+                      {item.label}
+                    </a>
+                  ))}
+                </nav>
+              </div>
+              <a
+                href="#/install"
+                onClick={() => {
+                  setRoute('install');
+                  setMobileMenuOpen(false);
+                }}
+                className="btn-roll h-10 w-full rounded-full bg-[var(--accent)] text-xs font-semibold text-white"
+              >
+                Install craftmotion
+              </a>
+            </aside>
+          </div>,
+          document.body,
+        )}
     </div>
   );
 }

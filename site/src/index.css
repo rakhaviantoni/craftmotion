@@ -163,6 +163,18 @@ body {
   animation: riseLine 680ms var(--ease-out) both;
 }
 
+@keyframes drawerIn {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+.drawer-panel {
+  animation: drawerIn 320ms var(--ease-drawer) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

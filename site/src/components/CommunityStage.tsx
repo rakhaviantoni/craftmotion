@@ -1,5 +1,5 @@
-import { ArrowRight, Check, Copy, Terminal } from '@phosphor-icons/react';
-import { useState } from 'react';
+import { ArrowRight, Check, Copy, Star, Terminal, Users } from '@phosphor-icons/react';
+import { useEffect, useState } from 'react';
 import { AgentIcon } from './AgentIcon';
 
 interface AgentOption {
@@ -54,9 +54,38 @@ const AGENTS: AgentOption[] = [
   },
 ];
 
+interface GitHubStats {
+  stars: number;
+  forks: number;
+  contributors: Array<{ login: string; avatar_url: string; html_url: string }>;
+}
+
 export function CommunityStage() {
   const [selected, setSelected] = useState<AgentOption>(AGENTS[0]);
   const [copied, setCopied] = useState(false);
+  const [gh, setGh] = useState<GitHubStats | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    Promise.all([
+      fetch('https://api.github.com/repos/rakhaviantoni/craftmotion').then((r) => (r.ok ? r.json() : null)),
+      fetch('https://api.github.com/repos/rakhaviantoni/craftmotion/contributors?per_page=6').then((r) => (r.ok ? r.json() : null)),
+    ])
+      .then(([repo, contribs]) => {
+        if (cancelled || !repo) return;
+        setGh({
+          stars: typeof repo.stargazers_count === 'number' ? repo.stargazers_count : 0,
+          forks: typeof repo.forks_count === 'number' ? repo.forks_count : 0,
+          contributors: Array.isArray(contribs) ? contribs : [],
+        });
+      })
+      .catch(() => {
+        // Fallback gracefully to static spec grid
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   async function handleCopy() {
     await navigator.clipboard.writeText(selected.command);
@@ -141,29 +170,62 @@ export function CommunityStage() {
               </div>
             </div>
 
-            {/* Right: Honest spec grid */}
-            <div className="grid grid-cols-2 border-t border-[var(--border)] bg-[var(--surface)] lg:border-t-0 lg:border-l">
-              {[
-                { value: '8', label: 'Drag showcases', sub: 'Before vs after curtains' },
-                { value: '8', label: 'Live patterns', sub: 'Interactive mini demos' },
-                { value: '3', label: 'Gate tiers', sub: 'GPU, a11y, zero-slop' },
-                { value: 'MIT', label: 'Open source', sub: 'Zero lock-in' },
-              ].map((stat, idx) => (
-                <div
-                  key={stat.label}
-                  className={`flex flex-col justify-between p-6 sm:p-7 ${
-                    idx % 2 === 0 ? 'border-r border-[var(--border)]' : ''
-                  } ${idx < 2 ? 'border-b border-[var(--border)]' : ''}`}
-                >
-                  <p className="font-display text-3xl font-extrabold tracking-tight text-[var(--ink)] tabular-nums sm:text-4xl">
-                    {stat.value}
-                  </p>
-                  <div className="mt-4">
-                    <p className="text-xs font-semibold text-[var(--ink)]">{stat.label}</p>
-                    <p className="mt-0.5 text-[11px] text-[var(--ink-muted)]">{stat.sub}</p>
+            {/* Right: Live GitHub stats + spec grid */}
+            <div className="flex flex-col border-t border-[var(--border)] bg-[var(--surface)] lg:border-t-0 lg:border-l">
+              <div className="grid flex-1 grid-cols-2">
+                {[
+                  { value: '8', label: 'Drag showcases', sub: 'Before vs after curtains' },
+                  { value: '8', label: 'Live patterns', sub: 'Interactive mini demos' },
+                  { value: '3', label: 'Gate tiers', sub: 'GPU, a11y, zero-slop' },
+                  { value: 'MIT', label: 'Open source', sub: 'Zero lock-in' },
+                ].map((stat, idx) => (
+                  <div
+                    key={stat.label}
+                    className={`flex flex-col justify-between p-6 sm:p-7 ${
+                      idx % 2 === 0 ? 'border-r border-[var(--border)]' : ''
+                    } ${idx < 2 ? 'border-b border-[var(--border)]' : ''}`}
+                  >
+                    <p className="font-display text-3xl font-extrabold tracking-tight text-[var(--ink)] tabular-nums sm:text-4xl">
+                      {stat.value}
+                    </p>
+                    <div className="mt-4">
+                      <p className="text-xs font-semibold text-[var(--ink)]">{stat.label}</p>
+                      <p className="mt-0.5 text-[11px] text-[var(--ink-muted)]">{stat.sub}</p>
+                    </div>
                   </div>
+                ))}
+              </div>
+
+              {gh && (
+                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border)] bg-[var(--bg)] px-6 py-4">
+                  <div className="flex items-center gap-4 text-xs font-semibold text-[var(--ink)]">
+                    <span className="inline-flex items-center gap-1.5 tabular-nums">
+                      <Star size={14} weight="fill" className="text-[var(--accent)]" />
+                      {gh.stars} {gh.stars === 1 ? 'star' : 'stars'}
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 tabular-nums text-[var(--ink-muted)]">
+                      <Users size={14} weight="bold" />
+                      {gh.contributors.length} {gh.contributors.length === 1 ? 'contributor' : 'contributors'}
+                    </span>
+                  </div>
+                  {gh.contributors.length > 0 && (
+                    <div className="flex -space-x-2">
+                      {gh.contributors.map((c) => (
+                        <a
+                          key={c.login}
+                          href={c.html_url}
+                          target="_blank"
+                          rel="noreferrer"
+                          title={c.login}
+                          className="inline-block h-7 w-7 overflow-hidden rounded-full border-2 border-[var(--bg)] transition-transform hover:z-10 hover:scale-110"
+                        >
+                          <img src={c.avatar_url} alt={c.login} className="h-full w-full object-cover" />
+                        </a>
+                      ))}
+                    </div>
+                  )}
                 </div>
-              ))}
+              )}
             </div>
           </div>
         </div>
