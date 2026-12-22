@@ -153,7 +153,7 @@ export function CommunityStage() {
 
               <div className="mt-6 flex flex-wrap items-center gap-3">
                 <a
-                  href="#/install"
+                  href="/install"
                   className="btn-roll h-10 rounded-full bg-[var(--btn-primary-bg)] px-5 text-xs font-semibold text-[var(--btn-primary-ink)]"
                 >
                   Full install guide

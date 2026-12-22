@@ -20,9 +20,9 @@ const TARGETS: JumpTarget[] = [
   { label: 'DESIGN.md Live Generator', section: 'Builder', href: '#generator', route: 'home' },
   { label: 'Mandatory Delivery Gate', section: 'Audit', href: '#gate', route: 'home' },
   { label: 'Frequently Asked Questions', section: 'Help', href: '#faq', route: 'home' },
-  { label: 'Install via skills.sh CLI', section: 'Install', href: '#/install?tab=installers', route: 'install', tab: 'installers' },
-  { label: 'Install by Agent', section: 'Install', href: '#/install?tab=agents', route: 'install', tab: 'agents' },
-  { label: 'Single Markdown File', section: 'Install', href: '#/install?tab=single', route: 'install', tab: 'single' },
+  { label: 'Install via skills.sh CLI', section: 'Install', href: '/install?tab=installers', route: 'install', tab: 'installers' },
+  { label: 'Install by Agent', section: 'Install', href: '/install?tab=agents', route: 'install', tab: 'agents' },
+  { label: 'Single Markdown File', section: 'Install', href: '/install?tab=single', route: 'install', tab: 'single' },
 ];
 
 export function CommandPalette({
@@ -96,8 +96,13 @@ export function CommandPalette({
               <a
                 key={t.href}
                 href={t.href}
-                onClick={() => {
+                onClick={(e) => {
+                  e.preventDefault();
                   onNavigate(t.route, t.tab);
+                  if (t.route === 'home' && t.href.startsWith('#')) {
+                    const targetEl = document.querySelector(t.href);
+                    if (targetEl) targetEl.scrollIntoView({ behavior: 'smooth' });
+                  }
                   onClose();
                 }}
                 className="group flex items-center justify-between rounded-xl px-3 py-2.5 text-xs transition-colors hover:bg-[var(--surface-subtle)]"

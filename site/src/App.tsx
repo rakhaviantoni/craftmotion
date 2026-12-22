@@ -62,18 +62,20 @@ const FAQS = [
   },
 ];
 
-function parseInstallTab(hash: string): 'installers' | 'agents' | 'single' {
-  if (hash.includes('tab=agents')) return 'agents';
-  if (hash.includes('tab=single')) return 'single';
+function parseInstallTab(search: string): 'installers' | 'agents' | 'single' {
+  if (search.includes('tab=agents')) return 'agents';
+  if (search.includes('tab=single')) return 'single';
   return 'installers';
 }
 
+function getRouteFromLocation(): 'home' | 'install' {
+  return window.location.pathname.startsWith('/install') ? 'install' : 'home';
+}
+
 export function App() {
-  const [route, setRoute] = useState<'home' | 'install'>(() =>
-    window.location.hash.startsWith('#/install') ? 'install' : 'home',
-  );
+  const [route, setRoute] = useState<'home' | 'install'>(() => getRouteFromLocation());
   const [installTab, setInstallTab] = useState<'installers' | 'agents' | 'single'>(() =>
-    parseInstallTab(window.location.hash),
+    parseInstallTab(window.location.search),
   );
   const [theme, setTheme] = useState<'dark' | 'light'>('dark');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -87,18 +89,36 @@ export function App() {
     document.documentElement.setAttribute('data-theme', theme);
   }, [theme]);
 
+  function navigate(nextRoute: 'home' | 'install', tab?: 'installers' | 'agents' | 'single', hash?: string) {
+    if (nextRoute === 'install') {
+      const nextTab = tab ?? 'installers';
+      const url = nextTab === 'installers' ? '/install' : `/install?tab=${nextTab}`;
+      if (window.location.pathname + window.location.search !== url) {
+        window.history.pushState({}, '', url);
+      }
+      setInstallTab(nextTab);
+      setRoute('install');
+      window.scrollTo({ top: 0 });
+      return;
+    }
+    const url = hash ? `/${hash}` : '/';
+    if (window.location.pathname !== '/' || window.location.search) {
+      window.history.pushState({}, '', url);
+    }
+    setRoute('home');
+  }
+
   useEffect(() => {
-    const onHash = () => {
-      const hash = window.location.hash;
-      const next = hash.startsWith('#/install') ? 'install' : 'home';
+    const onPop = () => {
+      const next = getRouteFromLocation();
       setRoute(next);
       if (next === 'install') {
-        setInstallTab(parseInstallTab(hash));
+        setInstallTab(parseInstallTab(window.location.search));
         window.scrollTo({ top: 0 });
       }
     };
-    window.addEventListener('hashchange', onHash);
-    return () => window.removeEventListener('hashchange', onHash);
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
   }, []);
 
   useEffect(() => {
@@ -219,32 +239,23 @@ export function App() {
                 {
                   label: 'Installers',
                   desc: 'One-command CLI and skills.sh setup',
-                  href: '#/install?tab=installers',
+                  href: '/install?tab=installers',
                   icon: <TerminalWindow size={14} weight="bold" />,
-                  onSelect: () => {
-                    setRoute('install');
-                    setInstallTab('installers');
-                  },
+                  onSelect: () => navigate('install', 'installers'),
                 },
                 {
                   label: 'By Agent',
                   desc: 'Claude Code, Codex, Cursor, Gemini CLI',
-                  href: '#/install?tab=agents',
+                  href: '/install?tab=agents',
                   icon: <Robot size={14} weight="bold" />,
-                  onSelect: () => {
-                    setRoute('install');
-                    setInstallTab('agents');
-                  },
+                  onSelect: () => navigate('install', 'agents'),
                 },
                 {
                   label: 'Single File',
                   desc: 'Paste SKILL.md straight into any chat',
-                  href: '#/install?tab=single',
+                  href: '/install?tab=single',
                   icon: <FileText size={14} weight="bold" />,
-                  onSelect: () => {
-                    setRoute('install');
-                    setInstallTab('single');
-                  },
+                  onSelect: () => navigate('install', 'single'),
                 },
               ]}
             />
@@ -328,7 +339,11 @@ export function App() {
                   <ArrowRight size={14} weight="bold" />
                 </a>
                 <a
-                  href="#/install"
+                  href="/install"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigate('install', 'installers');
+                  }}
                   className="btn-roll h-11 rounded-full border border-[var(--border-strong)] bg-[var(--surface)] px-6 text-sm font-semibold text-[var(--ink)]"
                 >
                   Install craftmotion
@@ -348,7 +363,14 @@ export function App() {
               </div>
               <p className="mt-3 text-xs text-[var(--ink-muted)]">
                 Need plugins or other agents?{' '}
-                <a href="#/install" className="editorial-link font-semibold text-[var(--ink)]">
+                <a
+                  href="/install"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigate('install', 'installers');
+                  }}
+                  className="editorial-link font-semibold text-[var(--ink)]"
+                >
                   Install craftmotion
                 </a>
               </p>
@@ -476,10 +498,10 @@ export function App() {
 
             <div className="space-y-3 text-xs">
               <p className="font-mono text-[10px] font-medium tracking-[0.08em] text-[#7a7973]">INSTALL</p>
-              <a href="#/install?tab=installers" className="block text-[#b4b2ab] transition-colors hover:text-white">Installers</a>
-              <a href="#/install?tab=agents" className="block text-[#b4b2ab] transition-colors hover:text-white">By Agent</a>
-              <a href="#/install?tab=single" className="block text-[#b4b2ab] transition-colors hover:text-white">Single file</a>
-              <a href="#faq" onClick={() => setRoute('home')} className="block text-[#b4b2ab] transition-colors hover:text-white">FAQ</a>
+              <a href="/install?tab=installers" onClick={(e) => { e.preventDefault(); navigate('install', 'installers'); }} className="block text-[#b4b2ab] transition-colors hover:text-white">Installers</a>
+              <a href="/install?tab=agents" onClick={(e) => { e.preventDefault(); navigate('install', 'agents'); }} className="block text-[#b4b2ab] transition-colors hover:text-white">By Agent</a>
+              <a href="/install?tab=single" onClick={(e) => { e.preventDefault(); navigate('install', 'single'); }} className="block text-[#b4b2ab] transition-colors hover:text-white">Single file</a>
+              <a href="#faq" onClick={() => navigate('home', undefined, '#faq')} className="block text-[#b4b2ab] transition-colors hover:text-white">FAQ</a>
             </div>
 
             <div className="space-y-3 text-xs">
@@ -547,13 +569,18 @@ export function App() {
                     { label: 'Patterns', href: '#catalog', nextRoute: 'home' as const },
                     { label: 'DESIGN.md', href: '#generator', nextRoute: 'home' as const },
                     { label: 'FAQ', href: '#faq', nextRoute: 'home' as const },
-                    { label: 'Install', href: '#/install', nextRoute: 'install' as const },
+                    { label: 'Install', href: '/install', nextRoute: 'install' as const },
                   ].map((item) => (
                     <a
                       key={item.label}
                       href={item.href}
-                      onClick={() => {
-                        setRoute(item.nextRoute);
+                      onClick={(e) => {
+                        if (item.nextRoute === 'install') {
+                          e.preventDefault();
+                          navigate('install', 'installers');
+                        } else {
+                          navigate('home', undefined, item.href);
+                        }
                         setMobileMenuOpen(false);
                       }}
                       className="rounded-xl px-3 py-2.5 text-sm font-medium text-[var(--ink)] transition-colors hover:bg-[var(--surface-subtle)] hover:text-[var(--accent)]"
@@ -564,9 +591,10 @@ export function App() {
                 </nav>
               </div>
               <a
-                href="#/install"
-                onClick={() => {
-                  setRoute('install');
+                href="/install"
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigate('install', 'installers');
                   setMobileMenuOpen(false);
                 }}
                 className="btn-roll h-10 w-full rounded-full bg-[var(--accent)] text-xs font-semibold text-white"
@@ -581,10 +609,7 @@ export function App() {
       <CommandPalette
         open={cmdOpen}
         onClose={() => setCmdOpen(false)}
-        onNavigate={(nextRoute, tab) => {
-          setRoute(nextRoute);
-          if (tab) setInstallTab(tab);
-        }}
+        onNavigate={(nextRoute, tab) => navigate(nextRoute, tab)}
       />
     </div>
   );

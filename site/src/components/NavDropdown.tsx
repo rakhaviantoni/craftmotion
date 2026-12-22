@@ -94,7 +94,8 @@ export function NavDropdown({ label, items }: NavDropdownProps) {
                 key={item.label}
                 role="menuitem"
                 href={item.href}
-                onClick={() => {
+                onClick={(e) => {
+                  if (item.href.startsWith('/install')) e.preventDefault();
                   item.onSelect();
                   setOpen(false);
                 }}
