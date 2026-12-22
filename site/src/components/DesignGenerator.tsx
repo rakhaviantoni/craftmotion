@@ -1,4 +1,4 @@
-import { ArrowCounterClockwise, Check, Copy, Moon, Sun } from '@phosphor-icons/react';
+import { ArrowCounterClockwise, Check, Copy, DownloadSimple, Moon, Sun } from '@phosphor-icons/react';
 import { useState } from 'react';
 import { SelectDropdown } from './SelectDropdown';
 
@@ -12,6 +12,18 @@ const HERO_OPTIONS = [
   'Bold Typography Reveal + Expanding Card',
   'Minimal Hero Reveal',
   'Shrinking Hero',
+];
+
+const NAV_OPTIONS = [
+  'Floating morph navbar + Cmd+K',
+  'Sticky hairline bar',
+  'Minimal single row',
+];
+
+const SCROLL_OPTIONS = [
+  'Expanding full-bleed panel + sticky stack',
+  'Curling background ribbon + glass cards',
+  'Subtle fade reveals only',
 ];
 
 const ACCENT_SWATCHES = [
@@ -55,6 +67,8 @@ export function DesignGenerator() {
   const [genAccent, setGenAccent] = useState('#ff5941 (coral terracotta)');
   const [genFont, setGenFont] = useState(FONT_OPTIONS[0]);
   const [genHero, setGenHero] = useState(HERO_OPTIONS[0]);
+  const [genNav, setGenNav] = useState(NAV_OPTIONS[0]);
+  const [genScroll, setGenScroll] = useState(SCROLL_OPTIONS[0]);
   const [genTab, setGenTab] = useState<'preview' | 'markdown'>('preview');
   const [previewDark, setPreviewDark] = useState(true);
   const [replayKey, setReplayKey] = useState(0);
@@ -71,15 +85,45 @@ export function DesignGenerator() {
 - Accent: ${genAccent}
 
 ## Signature Motion
+- Navigation: ${genNav}
 - Hero: ${genHero}
+- Scroll: ${genScroll}
 - Buttons: Rollover and Arrow Shift
 - Accordions: CSS Grid 0fr -> 1fr
 - Overlays and dropdowns: Portaled to document.body
 
+## Measured CSS Tokens
+\`\`\`css
+:root {
+  --bg: #f6f5f1;
+  --surface: #ffffff;
+  --ink: #0f0f10;
+  --ink-muted: #585753;
+  --border: rgba(15, 15, 16, 0.1);
+  --accent: ${accentHex};
+  --radius-card: 16px;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+\`\`\`
+
 ## Rules
 - GPU-only motion (transform, opacity, clip-path)
+- Descender-safe masked reveals and in-flow badges
+- No placebo controls, nested boxes, or changelog comments
 - Light and dark parity + prefers-reduced-motion
 - Zero fake metrics or unprompted gradients`;
+
+  function downloadDesignMd() {
+    const blob = new Blob([designMd], { type: 'text/markdown;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'DESIGN.md';
+    a.click();
+    URL.revokeObjectURL(url);
+  }
 
   const bgClass = previewDark ? 'bg-[#0e0e10] text-[#f4f3ee]' : 'bg-[#f6f5f1] text-[#0f0f10]';
   const mutedClass = previewDark ? 'text-[#a1a09a]' : 'text-[#585753]';
@@ -98,18 +142,28 @@ export function DesignGenerator() {
               Change fonts, accent, or hero layout to watch the live preview transform in real time.
             </p>
           </div>
-          <button
-            type="button"
-            onClick={async () => {
-              await navigator.clipboard.writeText(designMd);
-              setCopiedDesign(true);
-              setTimeout(() => setCopiedDesign(false), 1500);
-            }}
-            className="btn-roll h-10 rounded-full bg-[var(--accent)] px-5 text-xs font-semibold text-white hover:bg-[var(--accent-hover)]"
-          >
-            {copiedDesign ? <Check size={14} weight="bold" /> : <Copy size={14} />}
-            {copiedDesign ? 'Copied' : 'Copy DESIGN.md'}
-          </button>
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={downloadDesignMd}
+              className="inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--surface)] px-4 text-xs font-semibold text-[var(--ink)] transition-colors hover:border-[var(--accent)]"
+            >
+              <DownloadSimple size={14} weight="bold" />
+              Download
+            </button>
+            <button
+              type="button"
+              onClick={async () => {
+                await navigator.clipboard.writeText(designMd);
+                setCopiedDesign(true);
+                setTimeout(() => setCopiedDesign(false), 1500);
+              }}
+              className="btn-roll h-10 rounded-full bg-[var(--accent)] px-5 text-xs font-semibold text-white hover:bg-[var(--accent-hover)]"
+            >
+              {copiedDesign ? <Check size={14} weight="bold" /> : <Copy size={14} />}
+              {copiedDesign ? 'Copied' : 'Copy DESIGN.md'}
+            </button>
+          </div>
         </div>
 
         <div className="mt-8 grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
@@ -197,6 +251,30 @@ export function DesignGenerator() {
                   setReplayKey((k) => k + 1);
                 }}
                 options={HERO_OPTIONS}
+              />
+            </div>
+
+            <div>
+              <label className="mb-1.5 block text-xs font-medium text-[var(--ink-muted)]">
+                Navigation style
+              </label>
+              <SelectDropdown
+                ariaLabel="Navigation style"
+                value={genNav}
+                onChange={setGenNav}
+                options={NAV_OPTIONS}
+              />
+            </div>
+
+            <div>
+              <label className="mb-1.5 block text-xs font-medium text-[var(--ink-muted)]">
+                Scroll choreography
+              </label>
+              <SelectDropdown
+                ariaLabel="Scroll choreography"
+                value={genScroll}
+                onChange={setGenScroll}
+                options={SCROLL_OPTIONS}
               />
             </div>
           </div>

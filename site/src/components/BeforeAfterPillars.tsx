@@ -206,25 +206,27 @@ export function BeforeAfterPillars() {
               Toggle any pillar below and interact directly with both sides, or switch to Curtain mode to swipe across.
             </p>
           </div>
-          <div className="inline-flex rounded-full border border-[var(--border)] bg-[var(--surface-subtle)] p-1">
-            {([
-              { id: 'split', label: 'Side by side' },
-              { id: 'curtain', label: 'Drag curtain' },
-            ] as const).map((m) => (
-              <button
-                key={m.id}
-                type="button"
-                onClick={() => setView(m.id)}
-                className={`cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
-                  view === m.id
-                    ? 'bg-[var(--surface)] text-[var(--ink)] shadow-xs'
-                    : 'text-[var(--ink-muted)] hover:text-[var(--ink)]'
-                }`}
-              >
-                {m.label}
-              </button>
-            ))}
-          </div>
+          {active === 'motion' && (
+            <div className="inline-flex rounded-full border border-[var(--border)] bg-[var(--surface-subtle)] p-1">
+              {([
+                { id: 'split', label: 'Side by side' },
+                { id: 'curtain', label: 'Drag curtain' },
+              ] as const).map((m) => (
+                <button
+                  key={m.id}
+                  type="button"
+                  onClick={() => setView(m.id)}
+                  className={`cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                    view === m.id
+                      ? 'bg-[var(--surface)] text-[var(--ink)] shadow-xs'
+                      : 'text-[var(--ink-muted)] hover:text-[var(--ink)]'
+                  }`}
+                >
+                  {m.label}
+                </button>
+              ))}
+            </div>
+          )}
         </div>
 
         <div className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -234,7 +236,10 @@ export function BeforeAfterPillars() {
               <button
                 key={p.id}
                 type="button"
-                onClick={() => setActive(p.id)}
+                onClick={() => {
+                  setActive(p.id);
+                  if (p.id !== 'motion') setView('split');
+                }}
                 className={`cursor-pointer rounded-2xl border p-4 text-left transition-colors ${
                   on
                     ? 'border-[var(--accent)] bg-[var(--accent-soft)]'
