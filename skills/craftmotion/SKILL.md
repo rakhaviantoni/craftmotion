@@ -131,6 +131,7 @@ Before finishing any frontend build or UI review, verify and report this compact
 | Light + dark mode contrast & mobile layout | PASS / FAIL | |
 | Custom confirm dialogs on destructive actions | PASS / FAIL | |
 | No clipped descenders or colliding badges | PASS / FAIL | |
+| Segmented thumbs positioned outside grid flow | PASS / FAIL | |
 | No fake stats, slop gradients, or eyebrow clutter | PASS / FAIL | |
 | Clean copy (no em-dashes or middle-dots) | PASS / FAIL | |
 

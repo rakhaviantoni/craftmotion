@@ -222,3 +222,30 @@ Placing a `position: absolute` pill in the top-left of a card or preview hero ca
   </div>
 </div>
 ```
+
+---
+
+## 11. Segmented Pill Thumbs Inside CSS Grid Flow
+
+Putting an animated sliding thumb inside `grid-cols-2` as a regular child shifts the first button into column 2 and pushes the second button onto a new row.
+
+**Broken**:
+```tsx
+<div className="relative grid grid-cols-2 p-1">
+  <div className="h-8 rounded-full bg-accent" /> {/* steals column 1 */}
+  <button className="-mt-8 h-8">Split</button>
+  <button className="-mt-8 h-8">Curtain</button>
+</div>
+```
+
+**Fixed** (take the thumb out of grid flow with `position: absolute`):
+```tsx
+<div className="relative grid grid-cols-2 p-1">
+  <div
+    aria-hidden="true"
+    className="pointer-events-none absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] rounded-full bg-accent transition-transform"
+  />
+  <button className="relative z-10 h-8">Split</button>
+  <button className="relative z-10 h-8">Curtain</button>
+</div>
+```

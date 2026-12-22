@@ -175,7 +175,7 @@ export function CommunityStage() {
               <div className="grid flex-1 grid-cols-2">
                 {[
                   { value: '8', label: 'Drag showcases', sub: 'Before vs after curtains' },
-                  { value: '12', label: 'Live patterns', sub: 'Interactive mini demos' },
+                  { value: '16', label: 'Live patterns', sub: 'Interactive mini demos' },
                   { value: '3', label: 'Gate tiers', sub: 'GPU, a11y, zero-slop' },
                   { value: 'MIT', label: 'Open source', sub: 'Zero lock-in' },
                 ].map((stat, idx) => (

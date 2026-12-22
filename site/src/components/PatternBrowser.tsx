@@ -25,6 +25,10 @@ const ITEMS: PatternItem[] = [
   { id: 'press', cat: 'Buttons', title: 'Tactile Press Scale', desc: 'Instant scale-down response on pointer press with crisp rebound.', snippet: '.btn:active { transform: scale(0.97); transition: transform 140ms var(--ease-out); }' },
   { id: 'stagger', cat: 'Transitions', title: 'Staggered List Entry', desc: 'Sequential row entrance using small 45ms animation delays.', snippet: '.item { animation: rise 360ms var(--ease-out) both; animation-delay: calc(var(--i) * 45ms); }' },
   { id: 'progress', cat: 'Scroll', title: 'Reading Progress Rail', desc: 'Zero-layout hairline bar driven purely by transform scaleX.', snippet: '.rail { transform-origin: left; transform: scaleX(var(--progress)); }' },
+  { id: 'sticky-list', cat: 'Scroll', title: 'Sticky Narrative List', desc: 'Locked left heading column paired with scrolling numbered steps.', snippet: '.rail { position: sticky; top: 2rem; align-self: start; }' },
+  { id: 'hover-list', cat: 'Hero', title: 'Masked Hover List', desc: 'Clean rows swapping a live visual frame cleanly on hover.', snippet: '.preview { opacity: 0; transform: scale(0.98); }\n.row:hover .preview { opacity: 1; transform: scale(1); }' },
+  { id: 'expanding-media', cat: 'Hero', title: 'Expanding Media Frame', desc: 'Product canvas unfolds smoothly from scale(0.94) to full width.', snippet: '.frame { transform: scale(0.94); transition: transform 420ms var(--ease-out); }\n.frame[data-open="true"] { transform: scale(1); }' },
+  { id: 'curtain-preloader', cat: 'Transitions', title: 'Curtain Lift Preloader', desc: 'On-demand sliced curtain lifting cleanly with clip-path inset.', snippet: '.curtain { clip-path: inset(0 0 100% 0); transition: clip-path 520ms var(--ease-in-out); }' },
 ];
 
 const CATS: Cat[] = ['All', 'Transitions', 'Hero', 'Buttons', 'Scroll', 'Overlays'];
@@ -35,6 +39,7 @@ export function PatternBrowser() {
   const [showCode, setShowCode] = useState(false);
   const [copied, setCopied] = useState(false);
   const [openAcc, setOpenAcc] = useState(false);
+  const [hoverIdx, setHoverIdx] = useState(0);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [replayKey, setReplayKey] = useState(0);
 
@@ -168,6 +173,40 @@ export function PatternBrowser() {
                     </div>
                     <div className="mt-2 h-1.5 w-3/4 rounded-full bg-[var(--border)]" />
                     <div className="mt-1.5 h-1.5 w-1/2 rounded-full bg-[var(--border)]" />
+                  </div>
+                )}
+                {item.id === 'sticky-list' && (
+                  <div className="grid w-32 grid-cols-[1fr_1.4fr] gap-2">
+                    <div className="h-8 rounded-md bg-[var(--accent)]" />
+                    <div className="space-y-1.5">
+                      <div className="h-3.5 rounded-sm bg-[var(--border-strong)] transition-transform duration-300 group-hover:-translate-y-1" />
+                      <div className="h-3.5 rounded-sm bg-[var(--border-strong)] transition-transform duration-300 group-hover:-translate-y-1" />
+                    </div>
+                  </div>
+                )}
+                {item.id === 'hover-list' && (
+                  <div className="flex w-32 items-center gap-2">
+                    <div className="flex-1 space-y-1.5">
+                      <div className="h-1.5 w-full rounded-full bg-[var(--accent)]" />
+                      <div className="h-1.5 w-4/5 rounded-full bg-[var(--border-strong)]" />
+                      <div className="h-1.5 w-3/5 rounded-full bg-[var(--border-strong)]" />
+                    </div>
+                    <div className="h-10 w-10 rounded-lg border border-[var(--accent)]/50 bg-[var(--accent-soft)] transition-transform duration-300 group-hover:scale-105" />
+                  </div>
+                )}
+                {item.id === 'expanding-media' && (
+                  <div className="h-11 w-28 scale-90 rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] p-2 transition-transform duration-300 group-hover:scale-100 group-hover:border-[var(--accent)]">
+                    <div className="h-full w-full rounded-sm bg-[var(--accent-soft)]" />
+                  </div>
+                )}
+                {item.id === 'curtain-preloader' && (
+                  <div className="relative h-12 w-28 overflow-hidden rounded-lg border border-[var(--border-strong)] bg-[var(--surface)]">
+                    <div
+                      className="absolute inset-0 bg-[var(--accent)] transition-transform duration-500 group-hover:-translate-y-full"
+                    />
+                    <span className="flex h-full items-center justify-center font-mono text-[9px] font-semibold text-[var(--ink)]">
+                      REVEALED
+                    </span>
                   </div>
                 )}
               </div>
@@ -349,6 +388,113 @@ export function PatternBrowser() {
                       className="self-center cursor-pointer rounded-full border border-[var(--border-strong)] px-4 py-1 text-[11px] font-medium"
                     >
                       {openAcc ? 'Reset to 28%' : 'Simulate scroll to 100%'}
+                    </button>
+                  </div>
+                )}
+                {active.id === 'sticky-list' && (
+                  <div className="h-40 w-full overflow-y-auto rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4">
+                    <div className="grid grid-cols-[110px_1fr] gap-3">
+                      <div className="sticky top-0 h-fit rounded-lg border border-[var(--accent)] bg-[var(--accent-soft)] p-2.5">
+                        <p className="font-display text-xs font-bold text-[var(--ink)]">Pinned rail</p>
+                        <p className="mt-0.5 text-[10px] text-[var(--ink-muted)]">Stays locked</p>
+                      </div>
+                      <div className="space-y-2">
+                        {['01 Audit transitions', '02 Portal overlays', '03 Lock sticky ancestors', '04 Verify contrast'].map((step) => (
+                          <div key={step} className="rounded-lg border border-[var(--border)] bg-[var(--bg)] p-3 text-xs font-medium">
+                            {step}
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                )}
+                {active.id === 'hover-list' && (
+                  <div className="grid w-full gap-4 sm:grid-cols-[1fr_160px]">
+                    <div className="divide-y divide-[var(--border)] border-y border-[var(--border)]">
+                      {[
+                        { label: 'Hero reveal', detail: 'Descender-safe masked rise', tint: '#ff5941' },
+                        { label: 'Drag curtain', detail: 'Keyboard + pointer clip-path', tint: '#10b981' },
+                        { label: 'Portaled menu', detail: 'Zero table/header clipping', tint: '#2563eb' },
+                      ].map((row, idx) => (
+                        <button
+                          key={row.label}
+                          type="button"
+                          onMouseEnter={() => setHoverIdx(idx)}
+                          onClick={() => setHoverIdx(idx)}
+                          className={`flex w-full cursor-pointer items-center justify-between py-2.5 text-left text-xs font-semibold transition-colors ${
+                            hoverIdx === idx ? 'text-[var(--accent)]' : 'text-[var(--ink)]'
+                          }`}
+                        >
+                          <span>{row.label}</span>
+                          <span className="font-mono text-[10px] text-[var(--ink-faint)]">0{idx + 1}</span>
+                        </button>
+                      ))}
+                    </div>
+                    <div
+                      key={hoverIdx}
+                      className="flex flex-col justify-between rounded-xl border border-[var(--border-strong)] bg-[var(--surface)] p-4"
+                      style={{
+                        borderColor: ['#ff5941', '#10b981', '#2563eb'][hoverIdx],
+                      }}
+                    >
+                      <span
+                        className="h-2.5 w-2.5 rounded-full"
+                        style={{ backgroundColor: ['#ff5941', '#10b981', '#2563eb'][hoverIdx] }}
+                      />
+                      <p className="text-xs font-bold text-[var(--ink)]">
+                        {['Hero reveal', 'Drag curtain', 'Portaled menu'][hoverIdx]}
+                      </p>
+                      <p className="text-[10px] text-[var(--ink-muted)]">
+                        {['Descender-safe masked rise', 'Keyboard + pointer clip-path', 'Zero table/header clipping'][hoverIdx]}
+                      </p>
+                    </div>
+                  </div>
+                )}
+                {active.id === 'expanding-media' && (
+                  <div className="flex w-full flex-col items-center gap-3">
+                    <div
+                      className={`w-full rounded-2xl border border-[var(--accent)]/60 bg-[var(--surface)] p-6 text-center transition-transform duration-500 ${
+                        openAcc ? 'scale-100' : 'scale-[0.86]'
+                      }`}
+                    >
+                      <p className="font-display text-lg font-extrabold">Full-width reveal frame</p>
+                      <p className="mt-1 text-xs text-[var(--ink-muted)]">
+                        Unfolds smoothly with transform scale only
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setOpenAcc((v) => !v)}
+                      className="cursor-pointer rounded-full border border-[var(--border-strong)] px-4 py-1 text-[11px] font-medium"
+                    >
+                      {openAcc ? 'Collapse to 0.86' : 'Expand to 1.00'}
+                    </button>
+                  </div>
+                )}
+                {active.id === 'curtain-preloader' && (
+                  <div className="flex w-full flex-col items-center gap-3">
+                    <div className="relative h-28 w-full max-w-sm overflow-hidden rounded-2xl border border-[var(--border-strong)] bg-[var(--surface)]">
+                      <div className="flex h-full items-center justify-center">
+                        <span className="font-display text-2xl font-extrabold text-[var(--ink)]">
+                          craftmotion
+                        </span>
+                      </div>
+                      <div
+                        style={{
+                          clipPath: openAcc ? 'inset(0 0 100% 0)' : 'inset(0 0 0 0)',
+                          transition: 'clip-path 560ms cubic-bezier(0.77, 0, 0.175, 1)',
+                        }}
+                        className="absolute inset-0 flex items-center justify-center bg-[var(--accent)] font-mono text-xs font-semibold text-white"
+                      >
+                        LOADING CURTAIN
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setOpenAcc((v) => !v)}
+                      className="cursor-pointer rounded-full border border-[var(--border-strong)] px-4 py-1 text-[11px] font-medium"
+                    >
+                      {openAcc ? 'Reset curtain' : 'Lift curtain'}
                     </button>
                   </div>
                 )}

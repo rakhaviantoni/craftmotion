@@ -20,6 +20,7 @@ import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { BeforeAfterPillars } from './components/BeforeAfterPillars';
 import { CommunityStage } from './components/CommunityStage';
+import { DeliveryGate } from './components/DeliveryGate';
 import { DesignGenerator } from './components/DesignGenerator';
 import { EasingVisualizer } from './components/EasingVisualizer';
 import { InstallView } from './components/InstallView';
@@ -378,6 +379,8 @@ export function App() {
               </div>
             </div>
           </section>
+
+          <DeliveryGate />
 
           <CommunityStage />
         </main>

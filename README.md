@@ -12,56 +12,45 @@
 
 <code>npx skills add rakhaviantoni/craftmotion</code>
 
-[Playground](https://rakhaviantoni.github.io/craftmotion/) · [Install](#install) · [Before &amp; After](#before-and-after) · [Patterns](#pattern-catalog) · [Delivery Gate](#delivery-gate) · [FAQ](#faq)
+[Live Playground](https://rakhaviantoni.github.io/craftmotion/) / [Install](#install) / [Before &amp; After](#before-and-after) / [Patterns](#pattern-catalog) / [Delivery Gate](#delivery-gate) / [FAQ](#faq)
 
 [![skills.sh](https://skills.sh/b/rakhaviantoni/craftmotion?style=flat-square)](https://skills.sh/rakhaviantoni/craftmotion)
 [![MIT license](https://img.shields.io/badge/license-MIT-c45d3c?style=flat-square)](LICENSE)
-[![Agents](https://img.shields.io/badge/agents-Antigravity%20%7C%20Claude%20%7C%20Cursor%20%7C%20Codex-171614?style=flat-square)](#install)
+[![Agents](https://img.shields.io/badge/agents-Antigravity%20%7C%20Claude%20%7C%20Cursor%20%7C%20Codex%20%7C%20Gemini%20%7C%20OpenCode-171614?style=flat-square)](#install)
 
 </div>
 
 ---
 
-**craftmotion** gives AI coding agents the engineering and taste required to build interfaces that actually feel crafted when you hover, scroll, resize, or open an overlay. It pairs **3-tier rule gates** with **70+ named interaction patterns**, custom easing curves, copy-paste GPU-composited CSS and React primitives, real broken-vs-fixed snippets, and a mandatory `PASS / FAIL` delivery report. Copy `DESIGN.example.md` into your repo as `DESIGN.md` to supply your own brand direction.
+**craftmotion** gives AI coding agents the engineering and taste required to build interfaces that actually feel crafted when you hover, scroll, resize, drag, or open an overlay. It pairs **3-tier rule gates** with **70+ named interaction patterns**, custom easing curves, copy-paste GPU-composited CSS and React primitives, **11 real broken-vs-fixed production anti-patterns**, and a mandatory `PASS / FAIL` delivery report. Copy `DESIGN.example.md` into your repo as `DESIGN.md` to supply your own brand direction.
+
+## What's inside the live playground
+
+Open [rakhaviantoni.github.io/craftmotion](https://rakhaviantoni.github.io/craftmotion/) to test everything directly in the browser:
+
+- **8 draggable before/after curtains** across Landing Hero, Pricing Cards, Dashboard, Sign-in Form, Navigation, Empty States, Alerts, and Approval Receipts (pointer + keyboard `ArrowLeft`/`ArrowRight`).
+- **Interactive Sandbox** with a `Side by side / Drag curtain` toggle comparing broken vs fixed motion physics, portaled table dropdowns, sticky columns, and accessible confirm dialogs.
+- **SVG Cubic-Bezier Easing Visualizer** with live curve slope inspector, control handles, race tracks, token copy, and reduced-motion toggle.
+- **16 live interactive pattern demos** across Transitions, Hero, Buttons, Scroll, and Overlays (each card renders a live animated mini-stage and opens a working modal with copyable code).
+- **Live `DESIGN.md` Generator** with real font-loaded pairings (`Cabinet Grotesk`, `Instrument Serif`, `Fraunces`), custom color picker + presets, 3 structurally different hero layouts, replay button, and light/dark preview toggle.
+- **Interactive Mandatory Delivery Gate** checklist that exports a copyable `PASS / FAIL` markdown report for PRs and agent chats.
+- **Portaled navbar dropdowns & mobile drawer** plus official inline SVG icons for **Claude Code**, **Codex**, **Cursor**, **Gemini CLI**, **Antigravity**, and **OpenCode**.
 
 ## Before and after
 
-Most generated UI looks acceptable in a static screenshot and falls apart the moment a user interacts with it.
-
 | Area | Before (default output) | After (with `craftmotion`) |
 |---|---|---|
-| **Transitions** | `transition: all 0.3s ease` animating width, height, and padding | GPU-composited `transform`, `opacity`, and `clip-path` with custom `--ease-out`, `--ease-in-out`, and `--ease-drawer` curves |
-| **Modals & palettes** | `position: fixed` trapped inside a sticky `backdrop-filter` header | Portaled directly to `document.body` via `BodyPortal` with `Escape` and backdrop dismissal |
-| **Table dropdowns** | `position: absolute` menu clipped by `overflow-x-auto` wrapper | Viewport-aware portaled menu that auto-flips upward near the bottom edge |
+| **Transitions** | `transition: all 0.3s ease` animating layout properties | GPU-composited `transform`, `opacity`, and `clip-path` with `--ease-out`, `--ease-in-out`, and `--ease-drawer` |
+| **Modals & menus** | `position: fixed` trapped inside a sticky `backdrop-filter` header | Portaled directly to `document.body` with `Escape`, click-outside, and scroll dismissal |
+| **Table dropdowns** | `position: absolute` menu clipped by `overflow-x-auto` | Viewport-aware portaled menu that auto-flips near viewport edges |
 | **Sticky layouts** | `transform` on a page wrapper silently breaks `position: sticky` | Opacity-only / clip-path route transitions with zero transformed ancestors |
-| **Accordions** | JS height measurement or `max-height: 500px` lag | Pure CSS Grid `grid-template-rows: 0fr -> 1fr` expansion |
-| **Destructive actions** | `window.confirm('Delete?')` or unconfirmed link revocations | Accessible `role="alertdialog"` confirmation modal with consequence copy and busy state |
-| **Visuals & copy** | Generic gradients, eyebrow pills, fake `10,000+` stats, em-dashes | Neutral surfaces, hairline borders, one intentional accent, honest data, plain labels |
-
-<details>
-<summary>Inspect broken vs. fixed code snippets</summary>
-
-### 1. Clipped transitions vs. GPU-composited curves
-
-| Before | After |
-|---|---|
-| `transition: all 0.3s ease;` | `transition: transform 220ms cubic-bezier(0.23, 1, 0.32, 1), opacity 180ms cubic-bezier(0.23, 1, 0.32, 1);` |
-
-### 2. Sticky header containing-block trap
-
-| Before | After |
-|---|---|
-| `<header className="sticky backdrop-blur-md"><Dialog /></header>` | Render `<Dialog />` inside `createPortal(..., document.body)` |
-
-### 3. Pure CSS Grid accordion
-
-| Before | After |
-|---|---|
-| `<div style={{ maxHeight: open ? '500px' : '0px' }}>` | `.fold-content { display: grid; grid-template-rows: 0fr; }` toggling to `1fr` |
+| **Masked reveals** | Bare `overflow: hidden` slicing `g`, `j`, `p`, `q`, `y` descenders | `pb-[0.14em] -mb-[0.14em]` clearance with breathable line-height |
+| **Segmented switches** | Sliding thumb inside CSS Grid pushing buttons onto two rows | `position: absolute` thumb behind `relative z-10` buttons |
+| **Tailwind v4 cascade** | Unlayered `.font-display` overriding `tracking-*` utilities | Custom helper classes wrapped inside `@layer components` |
+| **Destructive actions** | `window.confirm('Delete?')` | Accessible `role="alertdialog"` modal with consequence copy |
+| **Visuals & copy** | Generic neon gradients, eyebrow pills, fake stats, em-dashes | Neutral surfaces, hairline borders, one signature accent, honest data, plain labels |
 
 Full production snippets live in [skills/craftmotion/references/anti-patterns.md](skills/craftmotion/references/anti-patterns.md).
-
-</details>
 
 ## Install
 
@@ -71,16 +60,22 @@ Full production snippets live in [skills/craftmotion/references/anti-patterns.md
 npx skills add rakhaviantoni/craftmotion
 ```
 
+### By Agent
+
+```bash
+npx skills add rakhaviantoni/craftmotion -a claude-code
+npx skills add rakhaviantoni/craftmotion -a codex
+npx skills add rakhaviantoni/craftmotion -a cursor
+npx skills add rakhaviantoni/craftmotion -a gemini-cli
+npx skills add rakhaviantoni/craftmotion -a opencode
+```
+
 ### Antigravity
 
 ```bash
 git clone https://github.com/rakhaviantoni/craftmotion.git
 cp -R craftmotion/skills/craftmotion ~/.gemini/config/skills/
 ```
-
-### Claude Code / Cursor / Codex / Gemini CLI
-
-Use the `skills.sh` installer above, or copy `skills/craftmotion/` into your agent's project skills folder.
 
 ### Single file (paste into any chat)
 
@@ -93,31 +88,26 @@ curl -o craftmotion.md https://raw.githubusercontent.com/rakhaviantoni/craftmoti
 | File | Covers | Pick it for |
 |---|---|---|
 | [SKILL.md](skills/craftmotion/SKILL.md) | 3-tier rule gates (*Hard*, *Purpose*, *Quality*), 11-category pattern catalog, mandatory `PASS / FAIL` delivery gate | Every UI, landing page, or motion task |
-| [references/motion.css](skills/craftmotion/references/motion.css) | Keyframes, easing tokens, rollover buttons, arrow shifts, CSS Grid `0fr -> 1fr` accordions, scroll reveals, image zoom/swap, hover underlines, marquees, reduced-motion fallbacks | Drop-in stylesheet |
+| [references/motion.css](skills/craftmotion/references/motion.css) | Keyframes, easing tokens, rollover buttons, arrow shifts, CSS Grid `0fr -> 1fr` accordions, scroll reveals, image zoom/swap, hover underlines, reduced-motion fallbacks | Drop-in stylesheet |
 | [references/primitives.tsx](skills/craftmotion/references/primitives.tsx) | `useScrollReveal`, `ScrollReveal`, `BodyPortal`, `SegmentedSwitch` | React and TypeScript projects |
-| [references/anti-patterns.md](skills/craftmotion/references/anti-patterns.md) | Concrete broken-vs-fixed snippets from production SaaS builds | Auditing and debugging UI jank or clipping |
+| [references/anti-patterns.md](skills/craftmotion/references/anti-patterns.md) | 11 concrete broken-vs-fixed snippets from production SaaS builds | Auditing and debugging UI jank, clipping, or layout bugs |
 | [references/DESIGN.example.md](skills/craftmotion/references/DESIGN.example.md) | Minimal brand-direction starter template | Defining your own typography, color, and motion picks |
 
 ## Pattern catalog
 
-11 curated categories inside [SKILL.md](skills/craftmotion/SKILL.md):
+11 curated non-slop categories inside [SKILL.md](skills/craftmotion/SKILL.md):
 
-1. **Page transitions** (Fade Entry, Clip Reveal, Color Stack, Diagonal Clip Reveal, Logo Cover, Bending Images, Blue Scribble)
-2. **Navigations** (Minimal Top Morph, Right-Side Mobile Drawer, Bottom Morphling, Layered Drawer, Page Drop)
-3. **Hero sections** (Bold Typography Reveal, Expanding Hero Reveal, Minimal Hero Reveal, Shrinking Hero)
-4. **Buttons & controls** (Rollover + Arrow Shift, Editorial Link Sweep, Portaled Select Dropdown, Segmented Switch, Side Swap, Liquid Arrow)
+1. **Page transitions** (Fade Entry, Clip Reveal, Curtain Lift, Color Stack, Diagonal Clip Reveal, Logo Cover)
+2. **Navigations** (Minimal Top Morph, Portaled Dropdowns, Right-Side Mobile Drawer, Layered Drawer, Page Drop)
+3. **Hero sections** (Bold Typography Reveal, Expanding Media Frame, Minimal Hero Reveal, Shrinking Hero, Masked Hover List)
+4. **Buttons & controls** (Rollover + Arrow Shift, Editorial Link Sweep, Portaled Select Dropdown, Segmented Pill Switch, Tactile Press Scale)
 5. **Features & services** (Folding Rows `0fr -> 1fr`, Hover List, Stacking Cards, Playing Cards, Notepad Cards)
-6. **How it works** (Sticky List, Stacking Cards, Dial, Spotlight, Staircase, Tilted Cards)
-7. **Scroll animations** (Up / Clip / Diagonal Scroll Reveal, Expanding Card, Media Scale, Parallax Hero, Pinned Carousel)
+6. **How it works** (Sticky Narrative List, Stacking Cards, Dial, Spotlight, Staircase, Tilted Cards)
+7. **Scroll animations** (Up / Clip / Diagonal Scroll Reveal, Reading Progress Rail, Staggered List Entry, Expanding Card, Parallax Hero)
 8. **Image sections** (Flexible Image Trio, Zoom Reveal, Floating Gallery, Exploding Grid, Edge to Edge)
-9. **Comparisons & proof** (Two-in-One Comparison Panel, Clip Reveal, Masked Panels, Logo Switcher, Diagonal Slider)
-10. **Preloaders** (*Purpose Gate: media-heavy sites only* — Sliced Letters + Curtain Lift, Gradient Sweep, Blurred Clip)
-11. **Footers** (Stretching Letters Footer, Background Reveal, Frosted Glass, Parallax, Staircase)
-
-## Usage modes
-
-- **During:** Apply the 3-tier gates while building, pick one signature motion pattern per section, and close with the Delivery Gate report.
-- **After:** Audit an existing interface, report every `FAIL` item with file and line references, apply approved fixes, and re-run the Delivery Gate.
+9. **Comparisons & proof** (Draggable Split Curtain, Two-in-One Comparison Panel, Clip Reveal, Masked Panels, Diagonal Slider)
+10. **Preloaders** (*Purpose Gate: media-heavy sites only*: Curtain Lift Preloader, Sliced Letters, Gradient Sweep)
+11. **Footers** (Interactive Wordmark Footer, Background Reveal, Frosted Glass, Parallax, Staircase)
 
 ## Delivery Gate
 
@@ -130,6 +120,8 @@ Before finishing any UI or motion task, the agent must report:
 | Sticky safe & overlays/dropdowns portaled | PASS / FAIL | |
 | Light + dark mode contrast & mobile layout | PASS / FAIL | |
 | Custom confirm dialogs on destructive actions | PASS / FAIL | |
+| No clipped descenders or colliding badges | PASS / FAIL | |
+| Segmented thumbs positioned outside grid flow | PASS / FAIL | |
 | No fake stats, slop gradients, or eyebrow clutter | PASS / FAIL | |
 | Clean copy (no em-dashes or middle-dots) | PASS / FAIL | |
 
@@ -142,7 +134,7 @@ No. Bring your own brand direction in `DESIGN.md` using [DESIGN.example.md](skil
 Yes. `SKILL.md`, `references/motion.css`, and `references/anti-patterns.md` are pure CSS and framework-agnostic. `references/primitives.tsx` is optional for React/TypeScript apps.
 
 **Why focus on motion and interaction engineering?**
-Static layout rules prevent obvious clutter, but real product quality lives in transitions, easing curves, overlay physics, sticky behavior, and tactile controls.
+Static layout rules prevent obvious clutter, but real product quality lives in transitions, easing curves, overlay physics, sticky behavior, descender clearance, and tactile controls.
 
 ## Contributing
 
@@ -150,8 +142,8 @@ Found a new motion failure mode, a cleaner CSS primitive, or a pattern missing f
 
 <hr>
 
-<p align="center"><em>“Restraint clears the noise.<br>
-Crafted motion makes software feel intentionally built.”</em></p>
+<p align="center"><em>"Restraint clears the noise.<br>
+Crafted motion makes software feel intentionally built."</em></p>
 
 <hr>
 
