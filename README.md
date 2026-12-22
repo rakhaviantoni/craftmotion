@@ -67,6 +67,15 @@ Full production snippets live in [skills/craftmotion/references/anti-patterns.md
 
 ## Install
 
+<p align="center">
+  <img src="assets/agents/claude.svg" width="18" height="18" align="absmiddle" alt="Claude Code" />&nbsp;Claude Code &nbsp;&nbsp;
+  <img src="assets/agents/codex.svg" width="18" height="18" align="absmiddle" alt="Codex" />&nbsp;Codex &nbsp;&nbsp;
+  <img src="assets/agents/cursor.svg" width="18" height="18" align="absmiddle" alt="Cursor" />&nbsp;Cursor &nbsp;&nbsp;
+  <img src="assets/agents/gemini-cli.svg" width="18" height="18" align="absmiddle" alt="Gemini CLI" />&nbsp;Gemini CLI &nbsp;&nbsp;
+  <img src="assets/agents/antigravity.svg" width="18" height="18" align="absmiddle" alt="Antigravity" />&nbsp;Antigravity &nbsp;&nbsp;
+  <img src="assets/agents/opencode.svg" width="18" height="18" align="absmiddle" alt="OpenCode" />&nbsp;OpenCode
+</p>
+
 ### skills.sh (recommended)
 
 ```bash

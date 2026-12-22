@@ -7,6 +7,7 @@ import {
   FileText,
   GithubLogo,
   List,
+  MagnifyingGlass,
   Moon,
   Path,
   Plus,
@@ -22,6 +23,7 @@ import { createPortal } from 'react-dom';
 import { AllInOneCoverage } from './components/AllInOneCoverage';
 import { BeforeAfterPillars } from './components/BeforeAfterPillars';
 import { BrandMark } from './components/BrandMark';
+import { CommandPalette } from './components/CommandPalette';
 import { CommunityStage } from './components/CommunityStage';
 import { DeliveryGate } from './components/DeliveryGate';
 import { DesignGenerator } from './components/DesignGenerator';
@@ -75,6 +77,8 @@ export function App() {
   );
   const [theme, setTheme] = useState<'dark' | 'light'>('dark');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [cmdOpen, setCmdOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const [copiedCmd, setCopiedCmd] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [progress, setProgress] = useState(0);
@@ -101,9 +105,22 @@ export function App() {
     const onScroll = () => {
       const h = document.documentElement.scrollHeight - window.innerHeight;
       setProgress(h > 0 ? Math.min(1, Math.max(0, window.scrollY / h)) : 0);
+      setScrolled(window.scrollY > 40);
     };
+    onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setCmdOpen((v) => !v);
+      }
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
   }, []);
 
   useEffect(() => {
@@ -128,8 +145,18 @@ export function App() {
         className="pointer-events-none fixed inset-x-0 top-0 z-50 h-0.5 origin-left bg-[var(--accent)]"
       />
 
-      <header className="sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--surface-translucent)] backdrop-blur-md">
-        <div className="mx-auto flex h-14 max-w-[1220px] items-center justify-between gap-4 px-5 sm:border-x sm:border-[var(--border)] sm:px-10 lg:px-14">
+      <header
+        className={`sticky z-40 transition-[top,padding] duration-300 ${
+          scrolled ? 'top-3 px-3 sm:px-5' : 'top-0 px-0'
+        }`}
+      >
+        <div
+          className={`mx-auto flex items-center justify-between gap-4 border-[var(--border)] bg-[var(--surface-translucent)] backdrop-blur-md transition-[max-width,height,border-radius,border-color,box-shadow,padding] duration-300 ${
+            scrolled
+              ? 'h-12 max-w-[960px] rounded-full border border-[var(--border-strong)] px-4 shadow-xl sm:px-5'
+              : 'h-14 max-w-[1220px] rounded-none border-b px-5 sm:border-x sm:px-10 lg:px-14'
+          }`}
+        >
           <a
             href="#/"
             onClick={() => setRoute('home')}
@@ -224,6 +251,18 @@ export function App() {
           </nav>
 
           <div className="flex items-center gap-2">
+            <button
+              type="button"
+              aria-label="Open quick jump command palette"
+              onClick={() => setCmdOpen(true)}
+              className="hidden h-8.5 cursor-pointer items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 text-xs text-[var(--ink-muted)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink)] sm:inline-flex"
+            >
+              <MagnifyingGlass size={13} weight="bold" />
+              <span className="hidden lg:inline">Jump</span>
+              <kbd className="rounded border border-[var(--border)] px-1 font-mono text-[10px]">
+                K
+              </kbd>
+            </button>
             <button
               type="button"
               aria-label="Toggle theme"
@@ -538,6 +577,15 @@ export function App() {
           </div>,
           document.body,
         )}
+
+      <CommandPalette
+        open={cmdOpen}
+        onClose={() => setCmdOpen(false)}
+        onNavigate={(nextRoute, tab) => {
+          setRoute(nextRoute);
+          if (tab) setInstallTab(tab);
+        }}
+      />
     </div>
   );
 }
