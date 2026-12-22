@@ -106,19 +106,14 @@ export function ScrollChoreography() {
               Scroll through to see an expanding frame, a real section-over-section parallax stack, and a dedicated SVG stroke draw.
             </p>
           </div>
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="rounded-full border border-[var(--border-strong)] bg-[var(--bg)] px-3.5 py-1.5 font-mono text-xs font-semibold tabular-nums text-[var(--accent)]">
-              {Math.round(stackP * 100)}% stack
-            </span>
-            <button
-              type="button"
-              onClick={() => setShowCode((v) => !v)}
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg)] px-3.5 py-1.5 text-xs font-semibold text-[var(--ink)] transition-colors hover:border-[var(--accent)]"
-            >
-              <Code size={14} weight="bold" />
-              {showCode ? 'Hide snippet' : 'View snippet'}
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={() => setShowCode((v) => !v)}
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg)] px-3.5 py-1.5 text-xs font-semibold text-[var(--ink)] transition-colors hover:border-[var(--accent)]"
+          >
+            <Code size={14} weight="bold" />
+            {showCode ? 'Hide snippet' : 'View snippet'}
+          </button>
         </div>
 
         {showCode && (
@@ -144,35 +139,52 @@ export function ScrollChoreography() {
           </div>
         )}
 
-        {/* 1. Expanding / Contracting Section Frame */}
-        <div className="mt-10">
+        {/* 1. Expanding / Contracting Section Frame (Before vs After) */}
+        <div className="mt-10 grid gap-5 lg:grid-cols-[0.75fr_1.25fr] lg:items-stretch">
+          <div className="flex flex-col justify-between rounded-3xl border border-[var(--border)] bg-[var(--bg)] p-6 sm:p-7">
+            <div>
+              <span className="inline-flex rounded-full bg-red-500/15 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-red-600 dark:text-red-400">
+                Before (Static)
+              </span>
+              <h3 className="font-display mt-3 text-xl font-bold">
+                Flat box with no scroll rhythm.
+              </h3>
+              <p className="mt-2 text-xs leading-relaxed text-[var(--ink-muted)]">
+                Animating width or margin forces layout recalculation on every scroll frame. Leaving it static feels lifeless.
+              </p>
+            </div>
+            <div className="mt-5 rounded-xl border border-dashed border-[var(--border-strong)] bg-[var(--surface)] px-4 py-3 font-mono text-[11px] text-[var(--ink-faint)]">
+              width: 88% -&gt; 100% (layout thrash)
+            </div>
+          </div>
+
           <div
             style={{
               transform: `scale(${frameScale.toFixed(4)})`,
               clipPath: `inset(${clipInset.toFixed(2)}% round 24px)`,
             }}
-            className="rounded-3xl border border-[var(--border-strong)] bg-[#0f0f11] p-7 text-[#f4f3ee] will-change-transform sm:p-11"
+            className="rounded-3xl border border-[var(--border-strong)] bg-[#0f0f11] p-7 text-[#f4f3ee] will-change-transform sm:p-9"
           >
-            <div className="grid gap-6 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
+            <div className="flex h-full flex-col justify-between gap-6">
               <div>
-                <p className="font-mono text-[11px] font-semibold text-[#ff5941]">
-                  EXPANDING / CONTRACTING FRAME
-                </p>
-                <h3 className="font-display mt-2.5 text-3xl leading-[1.06] font-extrabold tracking-tight sm:text-4xl">
+                <span className="inline-flex rounded-full bg-emerald-500/15 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-emerald-400">
+                  After (GPU scroll)
+                </span>
+                <h3 className="font-display mt-3 text-2xl leading-[1.06] font-extrabold tracking-tight sm:text-3xl">
                   Scales smoothly as you enter and leave the band.
                 </h3>
-                <p className="mt-3 max-w-md text-xs leading-relaxed text-[#a1a09a] sm:text-sm">
+                <p className="mt-2 max-w-md text-xs leading-relaxed text-[#a1a09a]">
                   Driven purely by GPU transform scale and clip-path inset inside one requestAnimationFrame loop.
                 </p>
               </div>
               <div className="grid grid-cols-2 gap-3">
-                <div className="rounded-2xl border border-white/12 bg-white/[0.04] p-4">
+                <div className="rounded-2xl border border-white/12 bg-white/[0.04] p-3.5">
                   <p className="font-mono text-[10px] text-[#a1a09a]">Frame scale</p>
                   <p className="font-display mt-1 text-2xl font-extrabold tabular-nums">
                     {frameScale.toFixed(2)}x
                   </p>
                 </div>
-                <div className="rounded-2xl border border-white/12 bg-white/[0.04] p-4">
+                <div className="rounded-2xl border border-white/12 bg-white/[0.04] p-3.5">
                   <p className="font-mono text-[10px] text-[#a1a09a]">Clip inset</p>
                   <p className="font-display mt-1 text-2xl font-extrabold tabular-nums">
                     {clipInset.toFixed(1)}%
@@ -264,10 +276,10 @@ export function ScrollChoreography() {
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <p className="font-mono text-[11px] font-semibold text-[var(--accent)]">
-                SCROLL STROKE PATH
-              </p>
-              <h3 className="font-display mt-1 text-2xl font-bold">Continuous SVG draw</h3>
+              <span className="inline-flex rounded-full bg-emerald-500/15 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-emerald-600 dark:text-emerald-400">
+                After (Scroll-linked draw)
+              </span>
+              <h3 className="font-display mt-2 text-2xl font-bold">Continuous SVG stroke path</h3>
             </div>
             <span className="font-mono text-[11px] text-[var(--ink-muted)] tabular-nums">
               {Math.round(strokeP * 100)}% drawn
