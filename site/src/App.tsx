@@ -449,6 +449,7 @@ export function App() {
                 <GithubLogo size={14} weight="fill" />
                 GitHub
               </a>
+              <a href="https://www.skills.sh/rakhaviantoni/craftmotion" target="_blank" rel="noreferrer" className="block text-[#b4b2ab] transition-colors hover:text-white">skills.sh</a>
               <a href="https://github.com/rakhaviantoni/craftmotion/issues" target="_blank" rel="noreferrer" className="block text-[#b4b2ab] transition-colors hover:text-white">Submit a pattern</a>
               <a href="https://github.com/rakhaviantoni/craftmotion/blob/main/LICENSE" target="_blank" rel="noreferrer" className="block text-[#b4b2ab] transition-colors hover:text-white">MIT License</a>
             </div>
