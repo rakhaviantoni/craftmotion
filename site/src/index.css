@@ -44,13 +44,38 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-.font-display {
-  font-family: 'Cabinet Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
-  letter-spacing: -0.03em;
+@layer components {
+  .font-display {
+    font-family: 'Cabinet Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+    letter-spacing: -0.03em;
+  }
+
+  .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
 }
 
-.font-mono {
-  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+/* Interactive footer wordmark */
+.footer-wordmark {
+  display: flex;
+  justify-content: center;
+  gap: 0.02em;
+  user-select: none;
+  cursor: default;
+}
+.footer-wordmark-char {
+  display: inline-block;
+  color: rgba(244, 243, 238, 0.16);
+  transition:
+    transform 260ms var(--ease-out),
+    color 220ms var(--ease-out);
+}
+.footer-wordmark:hover .footer-wordmark-char {
+  color: rgba(244, 243, 238, 0.28);
+}
+.footer-wordmark .footer-wordmark-char:hover {
+  color: #ff5941;
+  transform: translateY(-0.1em) scale(1.06);
 }
 
 /* Rollover button */

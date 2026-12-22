@@ -9,6 +9,7 @@ import {
 } from '@phosphor-icons/react';
 import { useEffect, useState } from 'react';
 import { BeforeAfterPillars } from './components/BeforeAfterPillars';
+import { CommunityStage } from './components/CommunityStage';
 import { InstallView } from './components/InstallView';
 import { PatternBrowser } from './components/PatternBrowser';
 import { SelectDropdown } from './components/SelectDropdown';
@@ -34,6 +35,18 @@ const FAQS = [
   {
     q: 'Does it force a specific palette or font?',
     a: 'Never. Copy DESIGN.example.md into your repo as DESIGN.md and bring your own typography, color tokens, and signature motion picks.',
+  },
+  {
+    q: 'What does the mandatory delivery gate check?',
+    a: 'Before finishing any UI task, the agent audits GPU-only transitions, prefers-reduced-motion support, keyboard and focus states, dark/light parity, and zero fake metrics.',
+  },
+  {
+    q: 'Can I use it inside chat apps without a CLI?',
+    a: 'Yes. Download or paste SKILL.md directly into any chat window and pair it with your DESIGN.md for immediate rule enforcement.',
+  },
+  {
+    q: 'How does it prevent clipped dropdowns and broken sticky sidebars?',
+    a: 'It enforces portaling overlays and menus to document.body and forbids transform, filter, or overflow-hidden on ancestors of position: sticky elements.',
   },
 ];
 
@@ -384,96 +397,63 @@ export function App() {
           {/* FAQ */}
           <section id="faq" className="border-b border-[var(--border)] bg-[var(--bg)]">
             <div className="mx-auto max-w-[1220px] px-5 py-20 sm:border-x sm:border-[var(--border)] sm:px-10 lg:px-14">
-              <h2 className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">
-                Frequently asked questions
-              </h2>
-              <div className="mt-8 max-w-3xl divide-y divide-[var(--border)] border-y border-[var(--border)]">
-                {FAQS.map((f, i) => {
-                  const open = openFaq === i;
-                  return (
-                    <div key={f.q}>
-                      <button
-                        type="button"
-                        onClick={() => setOpenFaq(open ? null : i)}
-                        className="flex w-full cursor-pointer items-center justify-between gap-4 py-5 text-left"
-                      >
-                        <span className="font-display text-base font-bold">{f.q}</span>
-                        <span
-                          className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[var(--border)] transition-transform duration-200 ${
-                            open ? 'rotate-45 border-[var(--accent)] bg-[var(--accent)] text-white' : ''
-                          }`}
+              <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
+                <div className="lg:sticky lg:top-24">
+                  <h2 className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">
+                    Frequently asked questions
+                  </h2>
+                  <p className="mt-3 max-w-sm text-sm leading-relaxed text-[var(--ink-muted)]">
+                    Practical answers about how craftmotion runs across agents, frameworks, and design systems.
+                  </p>
+                  <a
+                    href="https://github.com/rakhaviantoni/craftmotion/issues"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="editorial-link mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--ink)]"
+                  >
+                    Ask a question on GitHub
+                    <ArrowRight size={12} weight="bold" />
+                  </a>
+                </div>
+
+                <div className="divide-y divide-[var(--border)] border-y border-[var(--border)]">
+                  {FAQS.map((f, i) => {
+                    const open = openFaq === i;
+                    return (
+                      <div key={f.q}>
+                        <button
+                          type="button"
+                          onClick={() => setOpenFaq(open ? null : i)}
+                          aria-expanded={open}
+                          className="group flex w-full cursor-pointer items-center justify-between gap-4 py-5 text-left"
                         >
-                          <Plus size={13} weight="bold" />
-                        </span>
-                      </button>
-                      <div className="fold-content" data-open={open ? 'true' : 'false'}>
-                        <div className="fold-inner">
-                          <p className="pb-5 text-sm leading-relaxed text-[var(--ink-muted)]">{f.a}</p>
+                          <span className="font-display text-base font-bold transition-colors group-hover:text-[var(--accent)]">
+                            {f.q}
+                          </span>
+                          <span
+                            className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[var(--border)] transition-[transform,background-color,border-color,color] duration-200 ${
+                              open
+                                ? 'rotate-45 border-[var(--accent)] bg-[var(--accent)] text-white'
+                                : 'group-hover:border-[var(--border-strong)]'
+                            }`}
+                          >
+                            <Plus size={13} weight="bold" />
+                          </span>
+                        </button>
+                        <div className="fold-content" data-open={open ? 'true' : 'false'}>
+                          <div className="fold-inner">
+                            <p className="pb-5 text-sm leading-relaxed text-[var(--ink-muted)]">{f.a}</p>
+                          </div>
                         </div>
                       </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          </section>
-
-          {/* COMMUNITY STAGE */}
-          <section className="border-b border-[var(--border)] bg-[var(--surface)]">
-            <div className="mx-auto max-w-[1220px] px-5 py-20 sm:border-x sm:border-[var(--border)] sm:px-10 lg:px-14">
-              <div className="rounded-3xl border border-[var(--border-strong)] bg-[var(--bg)] p-8 sm:p-10">
-                <div className="flex flex-wrap items-center justify-between gap-6">
-                  <div className="max-w-lg">
-                    <h2 className="font-display text-2xl font-extrabold sm:text-3xl">
-                      Built for modern coding agents
-                    </h2>
-                    <p className="mt-2 text-sm text-[var(--ink-muted)]">
-                      Install once in any agent that reads SKILL.md, or paste the single markdown file into any chat.
-                    </p>
-                  </div>
-                  <div className="flex flex-wrap gap-2.5">
-                    <a href="#/install" className="btn-roll h-10 rounded-full bg-[var(--accent)] px-5 text-xs font-semibold text-white">
-                      Browse agents
-                    </a>
-                    <a
-                      href="https://github.com/rakhaviantoni/craftmotion/issues"
-                      target="_blank"
-                      rel="noreferrer"
-                      className="btn-roll h-10 rounded-full border border-[var(--border-strong)] bg-[var(--surface)] px-5 text-xs font-semibold"
-                    >
-                      Contribute
-                    </a>
-                  </div>
-                </div>
-
-                <div className="mt-6 flex flex-wrap gap-2">
-                  {['Claude Code', 'Codex', 'Antigravity', 'Cursor', 'Gemini CLI', 'OpenCode'].map((agent) => (
-                    <a
-                      key={agent}
-                      href="#/install"
-                      className="rounded-full border border-[var(--border)] bg-[var(--surface)] px-3.5 py-1.5 text-xs font-medium text-[var(--ink-muted)] transition-colors hover:border-[var(--accent)] hover:text-[var(--ink)]"
-                    >
-                      {agent}
-                    </a>
-                  ))}
-                </div>
-
-                <div className="mt-7 grid grid-cols-2 gap-4 border-t border-[var(--border)] pt-6 sm:grid-cols-4">
-                  {[
-                    { v: '11', l: 'Pattern categories' },
-                    { v: '3', l: 'Quality gate tiers' },
-                    { v: '6', l: 'Supported agents' },
-                    { v: 'MIT', l: 'Open source license' },
-                  ].map((s) => (
-                    <div key={s.l}>
-                      <p className="font-display text-2xl font-extrabold">{s.v}</p>
-                      <p className="text-xs text-[var(--ink-muted)]">{s.l}</p>
-                    </div>
-                  ))}
+                    );
+                  })}
                 </div>
               </div>
             </div>
           </section>
+
+          <CommunityStage />
         </main>
       )}
 
@@ -520,10 +500,14 @@ export function App() {
 
           <div
             aria-hidden="true"
-            className="font-display mt-10 select-none text-center font-extrabold tracking-[0.08em] text-white/15 transition-[letter-spacing,color] duration-500 hover:tracking-[0.14em] hover:text-white/30"
-            style={{ fontSize: 'clamp(2.6rem, 11vw, 9rem)', lineHeight: 0.88 }}
+            className="footer-wordmark font-display mt-10 text-center font-extrabold tracking-[0.06em]"
+            style={{ fontSize: 'clamp(2.4rem, 10.5vw, 8.8rem)', lineHeight: 0.9 }}
           >
-            CRAFTMOTION
+            {'CRAFTMOTION'.split('').map((char, i) => (
+              <span key={i} className="footer-wordmark-char">
+                {char}
+              </span>
+            ))}
           </div>
         </div>
       </footer>
