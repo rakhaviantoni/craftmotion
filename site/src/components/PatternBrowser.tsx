@@ -72,7 +72,7 @@ export function PatternBrowser() {
           ))}
         </div>
 
-        <div className="mt-6 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {filtered.map((item) => (
             <button
               key={item.id}
@@ -84,13 +84,73 @@ export function PatternBrowser() {
                 setOpenAcc(false);
                 setReplayKey((k) => k + 1);
               }}
-              className="cursor-pointer rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 text-left transition-[transform,border-color] duration-200 hover:-translate-y-0.5 hover:border-[var(--accent)]"
+              className="group flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] text-left transition-[transform,border-color] duration-200 hover:-translate-y-0.5 hover:border-[var(--accent)]"
             >
-              <p className="font-display text-base font-bold text-[var(--ink)]">{item.title}</p>
-              <p className="mt-1.5 text-xs leading-relaxed text-[var(--ink-muted)]">{item.desc}</p>
-              <p className="mt-3 font-mono text-[10px] font-medium text-[var(--accent)]">
-                Open live demo
-              </p>
+              {/* Live visual miniature stage */}
+              <div className="flex h-24 w-full items-center justify-center border-b border-[var(--border)] bg-[var(--bg)] px-4">
+                {item.id === 'rollover' && (
+                  <span className="inline-flex h-8 items-center rounded-full bg-[var(--accent)] px-4 text-[11px] font-semibold text-white transition-transform duration-200 group-hover:scale-105">
+                    Rollover CTA
+                  </span>
+                )}
+                {item.id === 'sweep' && (
+                  <span className="editorial-link text-xs font-semibold text-[var(--ink)]">
+                    Hover sweep link
+                  </span>
+                )}
+                {item.id === 'accordion' && (
+                  <div className="w-full space-y-1.5">
+                    <div className="flex items-center justify-between rounded-md border border-[var(--border-strong)] bg-[var(--surface)] px-2.5 py-1.5 text-[10px] font-semibold">
+                      <span>FAQ row</span>
+                      <Plus size={10} weight="bold" className="text-[var(--accent)] transition-transform duration-200 group-hover:rotate-45" />
+                    </div>
+                    <div className="h-1.5 w-full origin-left scale-x-75 rounded-full bg-[var(--border-strong)] transition-transform duration-300 group-hover:scale-x-100" />
+                  </div>
+                )}
+                {item.id === 'trio' && (
+                  <div className="flex h-12 w-full gap-1.5">
+                    <div className="flex-[1.5] rounded-md bg-[var(--accent)] transition-[flex] duration-300 group-hover:flex-[1]" />
+                    <div className="flex-1 rounded-md bg-[var(--border-strong)] transition-[flex] duration-300 group-hover:flex-[1.8]" />
+                    <div className="flex-1 rounded-md bg-[var(--border-strong)]" />
+                  </div>
+                )}
+                {item.id === 'drawer' && (
+                  <div className="relative h-14 w-full overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--surface)]">
+                    <div className="absolute inset-y-0 right-0 w-10 border-l border-[var(--accent)]/50 bg-[var(--accent-soft)] transition-transform duration-300 translate-x-2 group-hover:translate-x-0" />
+                    <div className="p-2.5">
+                      <div className="h-1.5 w-10 rounded-full bg-[var(--border-strong)]" />
+                      <div className="mt-1.5 h-1.5 w-14 rounded-full bg-[var(--border)]" />
+                    </div>
+                  </div>
+                )}
+                {item.id === 'reveal' && (
+                  <span className="font-display text-lg font-extrabold tracking-tight text-[var(--ink)] transition-transform duration-300 group-hover:-translate-y-0.5">
+                    Aa Bb Cc
+                  </span>
+                )}
+                {item.id === 'fade' && (
+                  <div className="flex items-center gap-2">
+                    <span className="h-6 w-6 rounded-md bg-[var(--border)] transition-opacity duration-300 group-hover:opacity-40" />
+                    <span className="h-6 w-6 rounded-md bg-[var(--accent)]/60" />
+                    <span className="h-6 w-6 rounded-md bg-[var(--accent)]" />
+                  </div>
+                )}
+                {item.id === 'clip' && (
+                  <div className="relative h-12 w-24 overflow-hidden rounded-md border border-[var(--border-strong)] bg-[var(--surface)]">
+                    <div className="absolute inset-0 origin-left scale-x-50 bg-[var(--accent)] transition-transform duration-300 group-hover:scale-x-75" />
+                  </div>
+                )}
+              </div>
+
+              <div className="flex flex-1 flex-col justify-between p-4">
+                <div>
+                  <p className="font-display text-sm font-bold text-[var(--ink)]">{item.title}</p>
+                  <p className="mt-1 text-[11px] leading-relaxed text-[var(--ink-muted)]">{item.desc}</p>
+                </div>
+                <p className="mt-3 font-mono text-[10px] font-medium text-[var(--accent)]">
+                  Open live demo
+                </p>
+              </div>
             </button>
           ))}
         </div>

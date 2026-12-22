@@ -12,6 +12,7 @@ import { BeforeAfterPillars } from './components/BeforeAfterPillars';
 import { InstallView } from './components/InstallView';
 import { PatternBrowser } from './components/PatternBrowser';
 import { SelectDropdown } from './components/SelectDropdown';
+import { ShowcaseGallery } from './components/ShowcaseGallery';
 import { SplitCurtain } from './components/SplitCurtain';
 
 const EASINGS = [
@@ -125,8 +126,11 @@ export function App() {
           </a>
 
           <nav className="hidden items-center gap-6 text-[13px] font-medium text-[var(--ink-muted)] md:flex">
+            <a href="#showcases" onClick={() => setRoute('home')} className="editorial-link hover:text-[var(--ink)]">
+              Showcases
+            </a>
             <a href="#sandbox" onClick={() => setRoute('home')} className="editorial-link hover:text-[var(--ink)]">
-              Before and After
+              Sandbox
             </a>
             <a href="#easing" onClick={() => setRoute('home')} className="editorial-link hover:text-[var(--ink)]">
               Easing
@@ -227,6 +231,8 @@ export function App() {
               <SplitCurtain />
             </div>
           </section>
+
+          <ShowcaseGallery />
 
           <BeforeAfterPillars />
 
@@ -492,7 +498,8 @@ export function App() {
             </div>
             <div className="space-y-2.5 text-xs">
               <p className="font-mono text-[10px] text-[#6f6e69]">PLAYGROUND</p>
-              <a href="#sandbox" className="block text-[#a1a09a] hover:text-white">Before and After</a>
+              <a href="#showcases" className="block text-[#a1a09a] hover:text-white">Drag Showcases</a>
+              <a href="#sandbox" className="block text-[#a1a09a] hover:text-white">Live Sandbox</a>
               <a href="#easing" className="block text-[#a1a09a] hover:text-white">Easing Curves</a>
               <a href="#catalog" className="block text-[#a1a09a] hover:text-white">Pattern Catalog</a>
               <a href="#generator" className="block text-[#a1a09a] hover:text-white">DESIGN.md</a>
