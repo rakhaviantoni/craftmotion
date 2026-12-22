@@ -4,8 +4,8 @@ import { SelectDropdown } from './SelectDropdown';
 
 const FONT_OPTIONS = [
   'Cabinet Grotesk + Switzer + JetBrains Mono',
-  'Instrument Serif + Inter + JetBrains Mono',
-  'Fraunces + Inter + IBM Plex Mono',
+  'Instrument Serif + Satoshi + JetBrains Mono',
+  'Newsreader + Geist + IBM Plex Mono',
 ];
 
 const HERO_OPTIONS = [
@@ -38,19 +38,19 @@ function getFontFamilies(pairing: string) {
   if (pairing.startsWith('Instrument Serif')) {
     return {
       display: "'Instrument Serif', Georgia, serif",
-      body: "'Inter', -apple-system, sans-serif",
+      body: "'Satoshi', -apple-system, sans-serif",
       mono: "'JetBrains Mono', ui-monospace, monospace",
       displayWeight: 400,
       displayScale: 'text-3xl sm:text-[2.65rem] leading-[1.06]',
     };
   }
-  if (pairing.startsWith('Fraunces')) {
+  if (pairing.startsWith('Newsreader')) {
     return {
-      display: "'Fraunces', Georgia, serif",
-      body: "'Inter', -apple-system, sans-serif",
+      display: "'Newsreader', Georgia, serif",
+      body: "'Geist', -apple-system, sans-serif",
       mono: "'IBM Plex Mono', ui-monospace, monospace",
       displayWeight: 700,
-      displayScale: 'text-2xl sm:text-[2rem] leading-[1.1]',
+      displayScale: 'text-2xl sm:text-[2.1rem] leading-[1.08]',
     };
   }
   return {
@@ -325,10 +325,36 @@ export function DesignGenerator() {
               <div
                 key={`${genHero}-${replayKey}`}
                 style={{ fontFamily: fonts.body }}
-                className={`flex flex-1 flex-col justify-between p-6 transition-colors duration-200 sm:p-7 ${bgClass}`}
+                className={`relative flex flex-1 flex-col justify-between overflow-hidden p-6 transition-colors duration-200 sm:p-7 ${bgClass}`}
               >
-                {/* Live mini navbar */}
-                <div className={`flex items-center justify-between border-b pb-3 ${borderClass}`}>
+                {/* Live scroll-choreography visual cue behind content when ribbon is chosen */}
+                {genScroll === SCROLL_OPTIONS[1] && (
+                  <svg
+                    viewBox="0 0 600 400"
+                    preserveAspectRatio="none"
+                    fill="none"
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 h-full w-full opacity-35"
+                  >
+                    <path
+                      d="M -20 40 C 180 60, 140 220, 320 200 C 490 180, 520 340, 620 350"
+                      stroke={accentHex}
+                      strokeWidth="14"
+                      strokeLinecap="round"
+                    />
+                  </svg>
+                )}
+
+                {/* Live mini navbar reflecting selected Navigation style */}
+                <div
+                  className={`relative z-10 flex items-center justify-between transition-[border-radius,background-color,box-shadow] duration-200 ${
+                    genNav === NAV_OPTIONS[0]
+                      ? `mx-auto w-[92%] rounded-full border px-4 py-2 shadow-lg ${borderClass} ${cardBg}`
+                      : genNav === NAV_OPTIONS[1]
+                        ? `border-b pb-3 ${borderClass}`
+                        : 'pb-2'
+                  }`}
+                >
                   <span
                     className="flex items-center gap-2 text-sm tracking-tight"
                     style={{ fontFamily: fonts.display, fontWeight: fonts.displayWeight }}
@@ -342,6 +368,11 @@ export function DesignGenerator() {
                   <div className={`flex items-center gap-3 text-[11px] ${mutedClass}`}>
                     <span>Work</span>
                     <span>Pricing</span>
+                    {genNav === NAV_OPTIONS[0] && (
+                      <kbd className={`rounded border px-1.5 py-0.5 text-[9px] ${borderClass}`} style={{ fontFamily: fonts.mono }}>
+                        K
+                      </kbd>
+                    )}
                     <span
                       className="rounded-full px-2.5 py-0.5 text-[10px] font-semibold text-white"
                       style={{ backgroundColor: accentHex }}
@@ -423,36 +454,22 @@ export function DesignGenerator() {
                   </div>
                 )}
 
-                {/* Layout 3: Shrinking Hero */}
+                {/* Layout 3: Shrinking Hero (flat neutral surface, zero gradient or eyebrow pill) */}
                 {genHero === HERO_OPTIONS[2] && (
-                  <div className="mt-5 flex flex-1 flex-col gap-3">
+                  <div className="relative z-10 mt-5 flex flex-1 flex-col gap-3">
                     <div
-                      className={`reveal-line flex flex-1 flex-col justify-between gap-6 rounded-2xl border p-5 ${borderClass}`}
-                      style={{
-                        background: previewDark
-                          ? `linear-gradient(155deg, #1b1b20 0%, ${accentHex}28 100%)`
-                          : `linear-gradient(155deg, #ffffff 0%, ${accentHex}1f 100%)`,
-                      }}
+                      className={`reveal-line flex flex-1 flex-col justify-end rounded-2xl border p-5 ${borderClass} ${cardBg}`}
+                      style={{ borderLeftWidth: '3px', borderLeftColor: accentHex }}
                     >
-                      <div>
-                        <span
-                          className="inline-flex rounded-full px-2.5 py-0.5 text-[10px] font-semibold text-white"
-                          style={{ fontFamily: fonts.mono, backgroundColor: accentHex }}
-                        >
-                          2026 Release
-                        </span>
-                      </div>
-                      <div>
-                        <h3
-                          className={`tracking-tight ${fonts.displayScale}`}
-                          style={{ fontFamily: fonts.display, fontWeight: fonts.displayWeight }}
-                        >
-                          {genName || 'My Studio'}
-                        </h3>
-                        <p className={`mt-1.5 text-xs leading-relaxed ${mutedClass}`}>
-                          Framed canvas that scales cleanly into view as you scroll.
-                        </p>
-                      </div>
+                      <h3
+                        className={`tracking-tight ${fonts.displayScale}`}
+                        style={{ fontFamily: fonts.display, fontWeight: fonts.displayWeight }}
+                      >
+                        {genName || 'My Studio'}
+                      </h3>
+                      <p className={`mt-1.5 text-xs leading-relaxed ${mutedClass}`}>
+                        Framed canvas that expands smoothly into full viewport width as you scroll.
+                      </p>
                     </div>
                     <div className="grid grid-cols-3 gap-2 text-[10px]" style={{ fontFamily: fonts.mono }}>
                       {['GPU motion', 'Zero slop', 'A11y ready'].map((chip) => (
@@ -466,6 +483,31 @@ export function DesignGenerator() {
                     </div>
                   </div>
                 )}
+
+                {/* Live bottom scroll-style indicator matching selected Scroll choreography */}
+                <div className={`relative z-10 mt-4 border-t pt-3 ${borderClass}`}>
+                  {genScroll === SCROLL_OPTIONS[0] && (
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="text-[10px]" style={{ fontFamily: fonts.mono, color: accentHex }}>
+                        Scroll: Expanding panel + sticky stack
+                      </span>
+                      <div className="flex items-center gap-1">
+                        <span className="h-2.5 w-6 rounded-xs" style={{ backgroundColor: accentHex }} />
+                        <span className={`h-2.5 w-3 rounded-xs border ${borderClass} ${cardBg}`} />
+                      </div>
+                    </div>
+                  )}
+                  {genScroll === SCROLL_OPTIONS[1] && (
+                    <span className="text-[10px]" style={{ fontFamily: fonts.mono, color: accentHex }}>
+                      Scroll: Curling background ribbon + frosted cards
+                    </span>
+                  )}
+                  {genScroll === SCROLL_OPTIONS[2] && (
+                    <span className={`text-[10px] ${mutedClass}`} style={{ fontFamily: fonts.mono }}>
+                      Scroll: Subtle fade reveals only
+                    </span>
+                  )}
+                </div>
               </div>
             ) : (
               <pre className="flex-1 overflow-x-auto p-6 font-mono text-xs leading-relaxed">
