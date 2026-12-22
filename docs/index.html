@@ -1092,6 +1092,48 @@
           Need plugins or other agents?
           <a class="editorial-link" href="install.html" style="color: var(--ink); font-weight: 600">Install craftmotion</a>
         </p>
+
+        <!-- Interactive Draggable Before / After Split Curtain -->
+        <div id="splitStage" style="margin-top: 44px; position: relative; height: 340px; border-radius: 20px; overflow: hidden; border: 1px solid var(--border-strong); user-select: none; touch-action: none; cursor: ew-resize">
+          <!-- AFTER (full base layer: crafted editorial UI) -->
+          <div style="position: absolute; inset: 0; background: #0f0f11; color: #f4f3ee; padding: 36px 40px; display: flex; flex-direction: column; justify-content: space-between">
+            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(244,243,238,0.1); padding-bottom: 14px">
+              <strong class="font-display" style="font-size: 16px">Handoffly</strong>
+              <span class="font-mono" style="font-size: 10px; color: #4ade80; border: 1px solid rgba(74,222,128,0.35); padding: 3px 9px; border-radius: 999px">WITH CRAFTMOTION</span>
+            </div>
+            <div style="max-width: 520px">
+              <h2 class="font-display" style="margin: 0; font-size: clamp(1.8rem, 3.6vw, 2.7rem); line-height: 1.02; letter-spacing: -0.03em">One link for clients. One workspace for agencies.</h2>
+              <p style="margin: 12px 0 0; font-size: 13.5px; color: #a1a09a; line-height: 1.55">Version-locked approvals, direct uploads, and payment-gated handoffs without forcing client logins.</p>
+            </div>
+            <div style="display: flex; gap: 10px; align-items: center">
+              <span style="display: inline-flex; height: 36px; align-items: center; padding: 0 18px; border-radius: 999px; background: #ff5941; color: #fff; font-size: 12px; font-weight: 600">Start free</span>
+              <span style="display: inline-flex; height: 36px; align-items: center; padding: 0 18px; border-radius: 999px; border: 1px solid rgba(244,243,238,0.22); font-size: 12px; color: #f4f3ee">Try live demo</span>
+            </div>
+          </div>
+
+          <!-- BEFORE (clipped overlay: typical AI-slop output) -->
+          <div id="splitBefore" style="position: absolute; inset: 0; clip-path: inset(0 50% 0 0); background: linear-gradient(135deg, #1e1040 0%, #3b1d75 45%, #0f4c75 100%); color: #fff; padding: 36px 40px; display: flex; flex-direction: column; justify-content: space-between; font-family: system-ui, sans-serif">
+            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.18); padding-bottom: 14px">
+              <strong style="font-size: 16px; background: linear-gradient(90deg, #a78bfa, #38bdf8); -webkit-background-clip: text; color: transparent">SuperFlow AI</strong>
+              <span style="font-size: 10px; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.25); padding: 3px 9px; border-radius: 999px">WITHOUT CRAFTMOTION</span>
+            </div>
+            <div style="text-align: center; margin: 0 auto; max-width: 520px">
+              <span style="display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: 0.12em; padding: 4px 12px; border-radius: 999px; background: rgba(167,139,250,0.28); border: 1px solid rgba(167,139,250,0.5); margin-bottom: 12px">NEXT-GEN AI 2.0 BETA</span>
+              <h2 style="margin: 0; font-size: clamp(1.7rem, 3.4vw, 2.5rem); font-weight: 800; line-height: 1.08; background: linear-gradient(90deg, #fff, #93c5fd); -webkit-background-clip: text; color: transparent">Revolutionize Your Workflow With Seamless AI Synergy</h2>
+              <p style="margin: 10px 0 0; font-size: 12.5px; color: rgba(255,255,255,0.75)">Trusted by 10,000+ hyper-growth teams achieving 10x ROI</p>
+            </div>
+            <div style="display: flex; gap: 10px; justify-content: center">
+              <span style="padding: 9px 18px; border-radius: 10px; background: linear-gradient(90deg, #7c3aed, #06b6d4); font-size: 12px; font-weight: 700">Get Started Now</span>
+              <span style="padding: 9px 18px; border-radius: 10px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.25); font-size: 12px">Watch Demo</span>
+            </div>
+          </div>
+
+          <!-- Draggable handle -->
+          <div id="splitHandle" style="position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; background: #ff5941; transform: translateX(-1px); pointer-events: none">
+            <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 34px; height: 34px; border-radius: 999px; background: #ff5941; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; box-shadow: 0 6px 20px rgba(0,0,0,0.45)">&#8596;</div>
+          </div>
+        </div>
+        <p style="margin: 10px 0 0; font-size: 12px; color: var(--ink-faint); text-align: center">Drag the handle left and right to compare default AI output against craftmotion.</p>
       </div>
     </section>
 
@@ -1498,6 +1540,30 @@
         e.target.textContent = 'Copied';
         setTimeout(() => (e.target.textContent = 'Copy CSS tokens'), 1600);
       });
+
+      // Draggable Before / After Split Curtain
+      const splitStage = document.getElementById('splitStage');
+      const splitBefore = document.getElementById('splitBefore');
+      const splitHandle = document.getElementById('splitHandle');
+      if (splitStage && splitBefore && splitHandle) {
+        let dragging = false;
+        const setSplit = (clientX) => {
+          const rect = splitStage.getBoundingClientRect();
+          const pct = Math.max(4, Math.min(96, ((clientX - rect.left) / rect.width) * 100));
+          splitBefore.style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
+          splitHandle.style.left = `${pct}%`;
+        };
+        splitStage.addEventListener('pointerdown', (e) => {
+          dragging = true;
+          splitStage.setPointerCapture(e.pointerId);
+          setSplit(e.clientX);
+        });
+        splitStage.addEventListener('pointermove', (e) => {
+          if (dragging) setSplit(e.clientX);
+        });
+        splitStage.addEventListener('pointerup', () => { dragging = false; });
+        splitStage.addEventListener('pointercancel', () => { dragging = false; });
+      }
 
       // 4-Pillar Before & After interactive switcher
       const PILLARS = [
