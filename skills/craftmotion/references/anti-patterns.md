@@ -148,3 +148,77 @@ await deleteItem(id);
 | Em-dashes, middle-dot separators, trailing dots on buttons | Plain concise sentences and clean single-line labels |
 | Fake testimonials, rounded vanity metrics (`10,000+ studios`) | Real product workflows, factual capabilities, or verified customer quotes |
 | Submitting a restricted form only to return `402` | Gate upfront in the UI with a clear limit/upgrade state before submit |
+
+---
+
+## 8. Clipped Descenders in Masked Line Reveals
+
+Tight display headlines (`line-height: 0.95`) wrapped in bare `overflow: hidden` slice off `g`, `j`, `p`, `q`, and `y`.
+
+**Broken**:
+```tsx
+<h1 className="leading-[0.95]">
+  <span className="block overflow-hidden">
+    <span className="reveal-line">Rules agents actually obey.</span>
+  </span>
+</h1>
+```
+
+**Fixed** (add descender breathing room cancelled by matching negative margin):
+```tsx
+<h1 className="leading-[1.04]">
+  <span className="-mb-[0.14em] block overflow-hidden pb-[0.14em]">
+    <span className="reveal-line">Rules agents actually obey.</span>
+  </span>
+</h1>
+```
+
+---
+
+## 9. Unlayered CSS Overriding Tailwind v4 Utilities
+
+In Tailwind CSS v4, unlayered rules beat `@layer utilities`. An unlayered `.font-display { letter-spacing: -0.03em; }` silently disables `tracking-[0.08em]` and `hover:tracking-[0.14em]`.
+
+**Broken**:
+```css
+.font-display {
+  font-family: 'Cabinet Grotesk', sans-serif;
+  letter-spacing: -0.03em;
+}
+```
+
+**Fixed** (place custom classes inside `@layer components`):
+```css
+@layer components {
+  .font-display {
+    font-family: 'Cabinet Grotesk', sans-serif;
+    letter-spacing: -0.03em;
+  }
+}
+```
+
+---
+
+## 10. Absolute Badges Colliding Inside Compact Cards
+
+Placing a `position: absolute` pill in the top-left of a card or preview hero causes text overlap whenever the card shrinks on mobile or a title wraps.
+
+**Broken**:
+```tsx
+<div className="relative flex flex-col justify-end p-5">
+  <span className="absolute top-3.5 left-3.5">2026 Release</span>
+  <h3>Product Name</h3>
+</div>
+```
+
+**Fixed** (keep the badge in normal flex flow):
+```tsx
+<div className="flex flex-col justify-between gap-6 p-5">
+  <div>
+    <span className="inline-flex">2026 Release</span>
+  </div>
+  <div>
+    <h3>Product Name</h3>
+  </div>
+</div>
+```

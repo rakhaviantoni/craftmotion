@@ -29,7 +29,7 @@ function getFontFamilies(pairing: string) {
       body: "'Inter', -apple-system, sans-serif",
       mono: "'JetBrains Mono', ui-monospace, monospace",
       displayWeight: 400,
-      displayScale: 'text-3xl sm:text-[2.6rem] leading-[0.98]',
+      displayScale: 'text-3xl sm:text-[2.65rem] leading-[1.06]',
     };
   }
   if (pairing.startsWith('Fraunces')) {
@@ -38,7 +38,7 @@ function getFontFamilies(pairing: string) {
       body: "'Inter', -apple-system, sans-serif",
       mono: "'IBM Plex Mono', ui-monospace, monospace",
       displayWeight: 700,
-      displayScale: 'text-2xl sm:text-[2rem] leading-[1.05]',
+      displayScale: 'text-2xl sm:text-[2rem] leading-[1.1]',
     };
   }
   return {
@@ -46,7 +46,7 @@ function getFontFamilies(pairing: string) {
     body: "'Switzer', -apple-system, sans-serif",
     mono: "'JetBrains Mono', ui-monospace, monospace",
     displayWeight: 800,
-    displayScale: 'text-2xl sm:text-[2.1rem] leading-[1.0]',
+    displayScale: 'text-2xl sm:text-[2.15rem] leading-[1.06]',
   };
 }
 
@@ -187,7 +187,7 @@ export function DesignGenerator() {
           </div>
 
           {/* Real interactive preview vs markdown */}
-          <div className="flex min-h-[360px] flex-col overflow-hidden rounded-2xl border border-[var(--border-strong)] bg-[var(--bg)]">
+          <div className="flex min-h-[395px] flex-col overflow-hidden rounded-2xl border border-[var(--border-strong)] bg-[var(--bg)]">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] px-4 py-2.5">
               <div className="inline-flex rounded-full border border-[var(--border)] bg-[var(--surface)] p-0.5">
                 {(['preview', 'markdown'] as const).map((t) => (
@@ -262,7 +262,7 @@ export function DesignGenerator() {
                 {genHero === HERO_OPTIONS[0] && (
                   <div className="mt-5 flex flex-1 flex-col justify-between gap-5">
                     <div>
-                      <div className="overflow-hidden">
+                      <div className="-mb-[0.16em] overflow-hidden pb-[0.16em]">
                         <h3
                           className={`reveal-line tracking-tight ${fonts.displayScale}`}
                           style={{ fontFamily: fonts.display, fontWeight: fonts.displayWeight }}
@@ -273,7 +273,7 @@ export function DesignGenerator() {
                           </span>
                         </h3>
                       </div>
-                      <p className={`mt-2 max-w-sm text-xs leading-relaxed ${mutedClass}`}>
+                      <p className={`mt-2.5 max-w-sm text-xs leading-relaxed ${mutedClass}`}>
                         High-contrast editorial hierarchy paired with hover-expanding showcase panels.
                       </p>
                     </div>
@@ -303,7 +303,7 @@ export function DesignGenerator() {
                       className="mb-3 h-0.5 w-8 rounded-full"
                       style={{ backgroundColor: accentHex }}
                     />
-                    <div className="overflow-hidden">
+                    <div className="-mb-[0.16em] overflow-hidden pb-[0.16em]">
                       <h3
                         className={`reveal-line max-w-sm tracking-tight ${fonts.displayScale}`}
                         style={{ fontFamily: fonts.display, fontWeight: fonts.displayWeight }}
@@ -311,7 +311,7 @@ export function DesignGenerator() {
                         Less noise. More {genName || 'clarity'}.
                       </h3>
                     </div>
-                    <p className={`mt-2.5 max-w-xs text-xs leading-relaxed ${mutedClass}`}>
+                    <p className={`mt-3 max-w-xs text-xs leading-relaxed ${mutedClass}`}>
                       Calm centered layout designed for typography and one clear call to action.
                     </p>
                     <div className="mt-5 flex items-center gap-2.5">
@@ -334,28 +334,32 @@ export function DesignGenerator() {
                 {genHero === HERO_OPTIONS[2] && (
                   <div className="mt-5 flex flex-1 flex-col gap-3">
                     <div
-                      className={`reveal-line relative flex flex-1 flex-col justify-end overflow-hidden rounded-2xl border p-5 ${borderClass}`}
+                      className={`reveal-line flex flex-1 flex-col justify-between gap-6 rounded-2xl border p-5 ${borderClass}`}
                       style={{
                         background: previewDark
                           ? `linear-gradient(155deg, #1b1b20 0%, ${accentHex}28 100%)`
                           : `linear-gradient(155deg, #ffffff 0%, ${accentHex}1f 100%)`,
                       }}
                     >
-                      <span
-                        className="absolute top-3.5 left-3.5 rounded-full px-2.5 py-0.5 text-[10px] font-semibold text-white"
-                        style={{ fontFamily: fonts.mono, backgroundColor: accentHex }}
-                      >
-                        2026 Release
-                      </span>
-                      <h3
-                        className={`tracking-tight ${fonts.displayScale}`}
-                        style={{ fontFamily: fonts.display, fontWeight: fonts.displayWeight }}
-                      >
-                        {genName || 'My Studio'}
-                      </h3>
-                      <p className={`mt-1 text-xs ${mutedClass}`}>
-                        Framed canvas that scales cleanly into view as you scroll.
-                      </p>
+                      <div>
+                        <span
+                          className="inline-flex rounded-full px-2.5 py-0.5 text-[10px] font-semibold text-white"
+                          style={{ fontFamily: fonts.mono, backgroundColor: accentHex }}
+                        >
+                          2026 Release
+                        </span>
+                      </div>
+                      <div>
+                        <h3
+                          className={`tracking-tight ${fonts.displayScale}`}
+                          style={{ fontFamily: fonts.display, fontWeight: fonts.displayWeight }}
+                        >
+                          {genName || 'My Studio'}
+                        </h3>
+                        <p className={`mt-1.5 text-xs leading-relaxed ${mutedClass}`}>
+                          Framed canvas that scales cleanly into view as you scroll.
+                        </p>
+                      </div>
                     </div>
                     <div className="grid grid-cols-3 gap-2 text-[10px]" style={{ fontFamily: fonts.mono }}>
                       {['GPU motion', 'Zero slop', 'A11y ready'].map((chip) => (

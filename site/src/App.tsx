@@ -178,11 +178,11 @@ export function App() {
           {/* HERO + DRAGGABLE SPLIT CURTAIN */}
           <section className="border-b border-[var(--border)] bg-[var(--surface)]">
             <div className="mx-auto max-w-[1220px] px-5 pt-20 pb-16 sm:border-x sm:border-[var(--border)] sm:px-10 lg:px-14">
-              <h1 className="font-display text-5xl leading-[0.95] font-extrabold tracking-[-0.04em] sm:text-7xl lg:text-[5.5rem]">
-                <span className="block overflow-hidden">
+              <h1 className="font-display text-5xl leading-[1.04] font-extrabold tracking-[-0.04em] sm:text-7xl lg:text-[5.5rem]">
+                <span className="-mb-[0.14em] block overflow-hidden pb-[0.14em]">
                   <span className="reveal-line">Motion you can feel.</span>
                 </span>
-                <span className="block overflow-hidden">
+                <span className="-mb-[0.14em] block overflow-hidden pb-[0.14em]">
                   <span className="reveal-line" style={{ animationDelay: '90ms' }}>
                     Rules agents <span className="text-[var(--accent)]">actually obey.</span>
                   </span>

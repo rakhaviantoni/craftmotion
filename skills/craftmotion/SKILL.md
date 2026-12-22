@@ -31,6 +31,9 @@ This skill pairs two halves:
    - Never fabricate testimonials, logos, or vanity metrics (`10,000+ teams`).
    - Maintain readable contrast in both light and dark modes, clear focus rings, and keyboard dismissal (`Escape`) on every overlay.
 5. **Custom confirmations for destructive actions:** Never use browser `window.confirm()` / `alert()` for deletes, disconnects, or revocations.
+6. **Descender-safe masked reveals & zero collisions:**
+   - Never wrap tight display headings (`line-height < 1.08`) in bare `overflow: hidden` without bottom clearance (`pb-[0.14em] -mb-[0.14em]`) or descenders (`g, j, p, q, y`) clip.
+   - Avoid `position: absolute` badges inside compact cards or hero previews where wrapping titles can collide; place them in normal flex flow (`flex flex-col justify-between`).
 
 ### Tier 2 — Purpose Gates (Require an Explicit Reason)
 1. **Preloaders:** Use only on media-heavy sites where assets visibly benefit from staged entry; skip on fast B2B apps.
@@ -48,6 +51,8 @@ This skill pairs two halves:
 4. **Deliberate typography:** Pair contrasting typefaces (e.g. `Cabinet Grotesk` + `Switzer` + `JetBrains Mono`) instead of default `Inter` / `Space Grotesk` / `Plus Jakarta Sans`.
 5. **Clean copy:** No em-dashes, middle-dot separators, buzzword filler, or unnecessary trailing periods on short UI labels.
 6. **Upfront UX gating:** Disable or explain plan/limit restrictions before the user fills out a form, never after they hit submit.
+7. **Tailwind v4 `@layer components` discipline:** Wrap custom helper classes like `.font-display` or `.font-mono` inside `@layer components` so utility overrides (`tracking-*`, `leading-*`, hover states) keep working.
+8. **Show, don't tell:** On showcase or documentation pages, prefer draggable before/after curtains, live interactive mini-previews, real font-loaded mockups, and SVG curve visualizers over text-only cards.
 
 ---
 
@@ -125,6 +130,7 @@ Before finishing any frontend build or UI review, verify and report this compact
 | Sticky safe & overlays/dropdowns portaled | PASS / FAIL | |
 | Light + dark mode contrast & mobile layout | PASS / FAIL | |
 | Custom confirm dialogs on destructive actions | PASS / FAIL | |
+| No clipped descenders or colliding badges | PASS / FAIL | |
 | No fake stats, slop gradients, or eyebrow clutter | PASS / FAIL | |
 | Clean copy (no em-dashes or middle-dots) | PASS / FAIL | |
 

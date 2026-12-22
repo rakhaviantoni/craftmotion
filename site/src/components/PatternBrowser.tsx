@@ -254,8 +254,8 @@ export function PatternBrowser() {
                 )}
                 {(active.id === 'reveal' || active.id === 'fade' || active.id === 'clip') && (
                   <div className="flex flex-col items-center gap-3">
-                    <div key={replayKey} className="overflow-hidden">
-                      <p className="reveal-line font-display text-2xl font-extrabold text-[var(--ink)]">
+                    <div key={replayKey} className="-mb-[0.14em] overflow-hidden pb-[0.14em]">
+                      <p className="reveal-line font-display text-2xl leading-[1.1] font-extrabold text-[var(--ink)]">
                         {active.title}
                       </p>
                     </div>
