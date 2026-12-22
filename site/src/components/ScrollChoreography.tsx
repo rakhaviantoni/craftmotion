@@ -20,13 +20,10 @@ export function ScrollChoreography() {
   const expandCardRef = useRef<HTMLDivElement | null>(null);
   const stackWrapRef = useRef<HTMLDivElement | null>(null);
   const stackBaseRef = useRef<HTMLDivElement | null>(null);
-  const strokeWrapRef = useRef<HTMLDivElement | null>(null);
   const strokePathRef = useRef<SVGPathElement | null>(null);
-  const strokeLabelRef = useRef<HTMLSpanElement | null>(null);
-  const nodeRefs = useRef<Array<SVGCircleElement | null>>([]);
-  const stepRefs = useRef<Array<HTMLDivElement | null>>([]);
 
   const [brokenStack, setBrokenStack] = useState(false);
+  const [showRibbon, setShowRibbon] = useState(true);
   const [showCode, setShowCode] = useState(false);
   const [copied, setCopied] = useState(false);
 
@@ -47,9 +44,6 @@ export function ScrollChoreography() {
       }
       if (pathEl) {
         pathEl.style.strokeDashoffset = '0';
-      }
-      if (strokeLabelRef.current) {
-        strokeLabelRef.current.textContent = '100% drawn';
       }
       return;
     }
@@ -100,17 +94,6 @@ export function ScrollChoreography() {
         curStroke += (raw - curStroke) * 0.14;
         const dash = pathLen * (1 - curStroke);
         pathEl.style.strokeDashoffset = dash.toFixed(1);
-        if (strokeLabelRef.current) {
-          strokeLabelRef.current.textContent = `${Math.round(curStroke * 100)}% drawn`;
-        }
-        const thresholds = [0.22, 0.56, 0.88];
-        thresholds.forEach((t, i) => {
-          const active = curStroke >= t;
-          const node = nodeRefs.current[i];
-          if (node) node.setAttribute('fill', active ? '#ff5941' : 'var(--border-strong)');
-          const step = stepRefs.current[i];
-          if (step) step.dataset.active = active ? 'true' : 'false';
-        });
       }
 
       rafId = requestAnimationFrame(tick);
@@ -129,13 +112,15 @@ export function ScrollChoreography() {
       ref={sectionRef}
       className="relative border-b border-[var(--border)] bg-[var(--surface)]"
     >
-      {/* Full-section curling background SVG stroke path (bold width, clearly visible behind transparent layers) */}
+      {/* Full-section curling background SVG stroke path (toggleable, bold width, clearly visible) */}
       <svg
         viewBox="0 0 1440 1200"
         preserveAspectRatio="none"
         fill="none"
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-0 h-full w-full"
+        className={`pointer-events-none absolute inset-0 z-0 h-full w-full transition-opacity duration-300 ${
+          showRibbon ? 'opacity-100' : 'opacity-0'
+        }`}
       >
         <path
           d="M -40 40 C 320 40, 260 280, 720 260 C 1180 240, 1380 420, 1080 560 C 740 720, 120 620, 260 880 C 380 1090, 960 1120, 1480 1140"
@@ -164,14 +149,27 @@ export function ScrollChoreography() {
               Zero React re-renders during scroll. Every transform, clip-path, and stroke update runs directly on DOM refs with smooth inertia.
             </p>
           </div>
-          <button
-            type="button"
-            onClick={() => setShowCode((v) => !v)}
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg)] px-3.5 py-1.5 text-xs font-semibold text-[var(--ink)] transition-colors hover:border-[var(--accent)]"
-          >
-            <Code size={14} weight="bold" />
-            {showCode ? 'Hide snippet' : 'View snippet'}
-          </button>
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setShowRibbon((v) => !v)}
+              className={`cursor-pointer rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                showRibbon
+                  ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]'
+                  : 'border-[var(--border)] bg-[var(--bg)] text-[var(--ink-muted)]'
+              }`}
+            >
+              {showRibbon ? 'Ribbon: ON' : 'Ribbon: OFF'}
+            </button>
+            <button
+              type="button"
+              onClick={() => setShowCode((v) => !v)}
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg)] px-3.5 py-1.5 text-xs font-semibold text-[var(--ink)] transition-colors hover:border-[var(--accent)]"
+            >
+              <Code size={14} weight="bold" />
+              {showCode ? 'Hide snippet' : 'View snippet'}
+            </button>
+          </div>
         </div>
 
         {showCode && (
@@ -364,52 +362,6 @@ export function ScrollChoreography() {
                 ))}
               </div>
             </div>
-          </div>
-        </div>
-      </div>
-
-      {/* 3. Stroke milestones synced to the curling background path (transparent so ribbon stays clearly visible) */}
-      <div
-        ref={strokeWrapRef}
-        className="relative z-10 border-t border-[var(--border)] bg-transparent py-14"
-      >
-        <div className="mx-auto max-w-[1220px] px-5 sm:border-x sm:border-[var(--border)] sm:px-10 lg:px-14">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <span className="inline-flex rounded-full bg-emerald-500/15 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-emerald-600 dark:text-emerald-400">
-                After (Curling background stroke)
-              </span>
-              <h3 className="font-display mt-2 text-2xl font-bold">From first scroll to ship</h3>
-            </div>
-            <span
-              ref={strokeLabelRef}
-              className="font-mono text-[11px] text-[var(--ink-muted)] tabular-nums"
-            >
-              0% drawn
-            </span>
-          </div>
-
-          <div className="mt-6 grid gap-3 sm:grid-cols-3">
-            {[
-              { title: '01 Build', note: 'Start with GPU-composited motion primitives and real type.' },
-              { title: '02 Verify', note: 'Test drag curtains, overlays, sticky locks, and contrast.' },
-              { title: '03 Ship', note: 'Pass every delivery gate and deploy with confidence.' },
-            ].map((m, idx) => (
-              <div
-                key={m.title}
-                ref={(el) => { stepRefs.current[idx] = el; }}
-                data-active="false"
-                className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 transition-colors duration-200 data-[active=true]:border-[var(--accent)]/60 data-[active=true]:bg-[var(--accent-soft)]"
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <p className="font-mono text-xs font-semibold text-[var(--ink)]">{m.title}</p>
-                  <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">
-                    <circle ref={(el) => { nodeRefs.current[idx] = el; }} cx="5" cy="5" r="4" fill="var(--border-strong)" />
-                  </svg>
-                </div>
-                <p className="mt-1 text-xs text-[var(--ink-muted)]">{m.note}</p>
-              </div>
-            ))}
           </div>
         </div>
       </div>
