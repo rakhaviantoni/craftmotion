@@ -1,9 +1,9 @@
 ---
-name: craft-motion-patterns
+name: craftmotion
 description: High-craft, non-AI-slop web motion and layout skill combining 70+ curated interaction patterns, 3-tier anti-slop rule gates, copy-paste GPU-composited CSS/React primitives, broken-vs-fixed production patterns, and a mandatory PASS/FAIL delivery gate. Use when designing or building landing pages, marketing sites, editorial web experiences, interactive UI components, or auditing frontend code for AI slop.
 ---
 
-# Craft Motion & Layout Patterns
+# craftmotion
 
 Build and audit marketing pages, product landing pages, portfolios, and interactive UI so they feel intentionally engineered rather than generated from generic SaaS templates.
 

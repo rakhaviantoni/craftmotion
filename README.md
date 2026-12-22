@@ -1,16 +1,16 @@
 <p align="center">
-  <img src="assets/cover.svg" alt="craft-motion-patterns" width="100%" />
+  <img src="assets/cover.svg" alt="craftmotion" width="100%" />
 </p>
 
 <div align="center">
 
-# Motion & Layout Craft for AI Coding Agents
+# Motion &amp; Layout Craft for AI Coding Agents
 
-<code>npx skills add rakhaviantoni/craft-motion-patterns</code>
+<code>npx skills add rakhaviantoni/craftmotion</code>
 
-[Install](#install) · [Before & After](#before-and-after) · [Patterns](#pattern-catalog) · [Usage Modes](#usage-modes) · [Delivery Gate](#delivery-gate) · [FAQ](#faq)
+[Install](#install) · [Before &amp; After](#before-and-after) · [Patterns](#pattern-catalog) · [Usage Modes](#usage-modes) · [Delivery Gate](#delivery-gate) · [FAQ](#faq)
 
-[![skills.sh](https://skills.sh/b/rakhaviantoni/craft-motion-patterns?style=flat-square)](https://skills.sh/rakhaviantoni/craft-motion-patterns)
+[![skills.sh](https://skills.sh/b/rakhaviantoni/craftmotion?style=flat-square)](https://skills.sh/rakhaviantoni/craftmotion)
 [![MIT license](https://img.shields.io/badge/license-MIT-c45d3c?style=flat-square)](LICENSE)
 [![Agents](https://img.shields.io/badge/agents-Antigravity%20%7C%20Claude%20%7C%20Cursor%20%7C%20Codex-171614?style=flat-square)](#install)
 
@@ -18,13 +18,13 @@
 
 ---
 
-**craft-motion-patterns** gives AI coding agents both halves of high-craft frontend engineering. Negative anti-slop filters remove bad defaults and stop there; this skill pairs **3-tier anti-slop rule gates** with **70+ named interaction patterns**, custom easing curves, copy-paste GPU-composited CSS and React primitives, and a mandatory `PASS / FAIL` delivery report. It does not force a brand palette or layout direction: copy `DESIGN.example.md` into your repo as `DESIGN.md` to supply your own taste.
+**craftmotion** gives AI coding agents the engineering and taste required to build interfaces that actually feel crafted when you hover, scroll, resize, or open an overlay. It pairs **3-tier rule gates** with **70+ named interaction patterns**, custom easing curves, copy-paste GPU-composited CSS and React primitives, real broken-vs-fixed snippets, and a mandatory `PASS / FAIL` delivery report. Copy `DESIGN.example.md` into your repo as `DESIGN.md` to supply your own brand direction.
 
 ## Before and after
 
-Most AI-generated UI looks acceptable in a static screenshot and falls apart the moment you hover, scroll, resize, or open a modal. The table below summarizes the concrete fixes this skill enforces.
+Most generated UI looks acceptable in a static screenshot and falls apart the moment a user interacts with it.
 
-| Area | Before (default AI output) | After (with `craft-motion-patterns`) |
+| Area | Before (default output) | After (with `craftmotion`) |
 |---|---|---|
 | **Transitions** | `transition: all 0.3s ease` animating width, height, and padding | GPU-composited `transform`, `opacity`, and `clip-path` with custom `--ease-out`, `--ease-in-out`, and `--ease-drawer` curves |
 | **Modals & palettes** | `position: fixed` trapped inside a sticky `backdrop-filter` header | Portaled directly to `document.body` via `BodyPortal` with `Escape` and backdrop dismissal |
@@ -32,7 +32,7 @@ Most AI-generated UI looks acceptable in a static screenshot and falls apart the
 | **Sticky layouts** | `transform` on a page wrapper silently breaks `position: sticky` | Opacity-only / clip-path route transitions with zero transformed ancestors |
 | **Accordions** | JS height measurement or `max-height: 500px` lag | Pure CSS Grid `grid-template-rows: 0fr -> 1fr` expansion |
 | **Destructive actions** | `window.confirm('Delete?')` or unconfirmed link revocations | Accessible `role="alertdialog"` confirmation modal with consequence copy and busy state |
-| **Visuals & copy** | Purple/blue gradients, eyebrow pills, fake `10,000+` stats, em-dashes | Neutral surfaces, hairline borders, one intentional accent, honest data, plain labels |
+| **Visuals & copy** | Generic gradients, eyebrow pills, fake `10,000+` stats, em-dashes | Neutral surfaces, hairline borders, one intentional accent, honest data, plain labels |
 
 <details>
 <summary>Inspect broken vs. fixed code snippets</summary>
@@ -55,7 +55,7 @@ Most AI-generated UI looks acceptable in a static screenshot and falls apart the
 |---|---|
 | `<div style={{ maxHeight: open ? '500px' : '0px' }}>` | `.fold-content { display: grid; grid-template-rows: 0fr; }` toggling to `1fr` |
 
-Full production snippets live in [skills/craft-motion-patterns/references/anti-patterns.md](skills/craft-motion-patterns/references/anti-patterns.md).
+Full production snippets live in [skills/craftmotion/references/anti-patterns.md](skills/craftmotion/references/anti-patterns.md).
 
 </details>
 
@@ -64,43 +64,39 @@ Full production snippets live in [skills/craft-motion-patterns/references/anti-p
 ### skills.sh (recommended)
 
 ```bash
-npx skills add rakhaviantoni/craft-motion-patterns
+npx skills add rakhaviantoni/craftmotion
 ```
 
 ### Antigravity
 
-Copy or link the skill folder into your global skills directory:
-
 ```bash
-git clone https://github.com/rakhaviantoni/craft-motion-patterns.git
-cp -R craft-motion-patterns/skills/craft-motion-patterns ~/.gemini/config/skills/
+git clone https://github.com/rakhaviantoni/craftmotion.git
+cp -R craftmotion/skills/craftmotion ~/.gemini/config/skills/
 ```
 
 ### Claude Code / Cursor / Codex / Gemini CLI
 
-Use the `skills.sh` installer above, or point your agent's project skills folder at `skills/craft-motion-patterns/`.
+Use the `skills.sh` installer above, or copy `skills/craftmotion/` into your agent's project skills folder.
 
 ### Single file (paste into any chat)
 
-No folders or CLI required. Download and paste directly into any conversation:
-
 ```bash
-curl -o craft-motion-patterns.md https://raw.githubusercontent.com/rakhaviantoni/craft-motion-patterns/main/skills/craft-motion-patterns/SKILL.md
+curl -o craftmotion.md https://raw.githubusercontent.com/rakhaviantoni/craftmotion/main/skills/craftmotion/SKILL.md
 ```
 
 ## Contents
 
 | File | Covers | Pick it for |
 |---|---|---|
-| [SKILL.md](skills/craft-motion-patterns/SKILL.md) | 3-tier rule gates (*Hard*, *Purpose*, *Quality*), 11-category pattern catalog, mandatory `PASS / FAIL` delivery gate | Every UI, landing page, or motion task |
-| [references/motion.css](skills/craft-motion-patterns/references/motion.css) | Keyframes, easing tokens, rollover buttons, arrow shifts, CSS Grid `0fr -> 1fr` accordions, scroll reveals, image zoom/swap, hover underlines, marquees, reduced-motion fallbacks | Drop-in stylesheet |
-| [references/primitives.tsx](skills/craft-motion-patterns/references/primitives.tsx) | `useScrollReveal`, `ScrollReveal`, `BodyPortal`, `SegmentedSwitch` | React and TypeScript projects |
-| [references/anti-patterns.md](skills/craft-motion-patterns/references/anti-patterns.md) | Concrete broken-vs-fixed snippets from production SaaS builds | Auditing and debugging UI jank or clipping |
-| [references/DESIGN.example.md](skills/craft-motion-patterns/references/DESIGN.example.md) | Minimal brand-direction starter template | Defining your own typography, color, and motion picks |
+| [SKILL.md](skills/craftmotion/SKILL.md) | 3-tier rule gates (*Hard*, *Purpose*, *Quality*), 11-category pattern catalog, mandatory `PASS / FAIL` delivery gate | Every UI, landing page, or motion task |
+| [references/motion.css](skills/craftmotion/references/motion.css) | Keyframes, easing tokens, rollover buttons, arrow shifts, CSS Grid `0fr -> 1fr` accordions, scroll reveals, image zoom/swap, hover underlines, marquees, reduced-motion fallbacks | Drop-in stylesheet |
+| [references/primitives.tsx](skills/craftmotion/references/primitives.tsx) | `useScrollReveal`, `ScrollReveal`, `BodyPortal`, `SegmentedSwitch` | React and TypeScript projects |
+| [references/anti-patterns.md](skills/craftmotion/references/anti-patterns.md) | Concrete broken-vs-fixed snippets from production SaaS builds | Auditing and debugging UI jank or clipping |
+| [references/DESIGN.example.md](skills/craftmotion/references/DESIGN.example.md) | Minimal brand-direction starter template | Defining your own typography, color, and motion picks |
 
 ## Pattern catalog
 
-11 curated categories inside [SKILL.md](skills/craft-motion-patterns/SKILL.md):
+11 curated categories inside [SKILL.md](skills/craftmotion/SKILL.md):
 
 1. **Page transitions** (Fade Entry, Clip Reveal, Color Stack, Diagonal Clip Reveal, Logo Cover, Bending Images, Blue Scribble)
 2. **Navigations** (Minimal Top Morph, Right-Side Mobile Drawer, Bottom Morphling, Layered Drawer, Page Drop)
@@ -135,22 +131,22 @@ Before finishing any UI or motion task, the agent must report:
 
 ## FAQ
 
-**Is this a replacement for `anti-slop`?**
-No. They complement each other. `anti-slop` is a strict negative filter across UI, copy, accessibility, mobile, and code comments; `craft-motion-patterns` goes deep on motion engineering, interactive primitives, and concrete pattern selection.
-
 **Does it force specific colors or fonts?**
-No. Bring your own brand direction in `DESIGN.md` using [DESIGN.example.md](skills/craft-motion-patterns/references/DESIGN.example.md).
+No. Bring your own brand direction in `DESIGN.md` using [DESIGN.example.md](skills/craftmotion/references/DESIGN.example.md).
 
 **Does it work without React?**
 Yes. `SKILL.md`, `references/motion.css`, and `references/anti-patterns.md` are pure CSS and framework-agnostic. `references/primitives.tsx` is optional for React/TypeScript apps.
 
+**Why focus on motion and interaction engineering?**
+Static layout rules prevent obvious clutter, but real product quality lives in transitions, easing curves, overlay physics, sticky behavior, and tactile controls.
+
 ## Contributing
 
-Found a new motion anti-pattern, a cleaner CSS primitive, or a pattern missing from the catalog? Open an [issue](https://github.com/rakhaviantoni/craft-motion-patterns/issues) or submit a pull request.
+Found a new motion failure mode, a cleaner CSS primitive, or a pattern missing from the catalog? Open an [issue](https://github.com/rakhaviantoni/craftmotion/issues) or submit a pull request.
 
 <hr>
 
-<p align="center"><em>“Filters remove the slop.<br>
+<p align="center"><em>“Restraint clears the noise.<br>
 Crafted motion makes software feel intentionally built.”</em></p>
 
 <hr>

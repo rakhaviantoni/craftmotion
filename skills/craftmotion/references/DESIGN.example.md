@@ -1,7 +1,7 @@
 # DESIGN.md (Starter Template)
 
 Copy this file into your project root and fill in your own brand direction.
-`craft-motion-patterns` enforces motion engineering and anti-slop guardrails;
+`craftmotion` enforces motion engineering and quality guardrails;
 this file supplies your intentional aesthetic taste.
 
 ## Positioning & Tone
