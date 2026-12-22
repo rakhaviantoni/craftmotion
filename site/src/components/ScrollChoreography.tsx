@@ -1,109 +1,130 @@
-import { Check, Code, Copy } from '@phosphor-icons/react';
+import { Check, Code, Copy, DownloadSimple, FileText, FolderSimple } from '@phosphor-icons/react';
 import { useEffect, useRef, useState } from 'react';
 
-const SCROLL_SNIPPET = `// 1. Expanding / contracting frame (GPU only)
-style={{ transform: \`scale(\${frameScale})\`, clipPath: \`inset(\${clipInset}% round 24px)\` }}
-
-// 2. Section-over-section sticky stack (NO overflow-hidden or transform on parent!)
-<div className="space-y-6">
-  <div className="sticky top-20 z-10" style={{ transform: \`scale(\${baseScale})\` }}>Layer 01</div>
-  <div className="relative z-20">Layer 02 slides up over Layer 01</div>
-</div>
-
-// 3. Scroll-linked SVG stroke path
-<path strokeDasharray={560} strokeDashoffset={560 * (1 - strokeProgress)} />`;
+const SCROLL_SNIPPET = `// Zero React re-renders: mutate transform/clipPath directly in one rAF loop
+let current = 0;
+function tick() {
+  const target = clamp((vh - rect.top) / (vh + rect.height * 0.4), 0, 1);
+  current += (target - current) * 0.14; // subtle easing inertia
+  frameEl.style.transform = \`scale(\${(0.9 + current * 0.1).toFixed(4)})\`;
+  frameEl.style.clipPath = \`inset(\${((1 - current) * 4).toFixed(2)}% round 24px)\`;
+  rafId = requestAnimationFrame(tick);
+}`;
 
 function clamp(n: number, min: number, max: number) {
   return Math.max(min, Math.min(max, n));
 }
 
 export function ScrollChoreography() {
-  const sectionRef = useRef<HTMLElement | null>(null);
-  const stackRef = useRef<HTMLDivElement | null>(null);
-  const strokeRef = useRef<HTMLDivElement | null>(null);
+  const expandRef = useRef<HTMLDivElement | null>(null);
+  const expandCardRef = useRef<HTMLDivElement | null>(null);
+  const stackWrapRef = useRef<HTMLDivElement | null>(null);
+  const stackBaseRef = useRef<HTMLDivElement | null>(null);
+  const strokeWrapRef = useRef<HTMLDivElement | null>(null);
+  const strokePathRef = useRef<SVGPathElement | null>(null);
+  const strokeLabelRef = useRef<HTMLSpanElement | null>(null);
+  const nodeRefs = useRef<Array<SVGCircleElement | null>>([]);
+  const stepRefs = useRef<Array<HTMLDivElement | null>>([]);
 
-  const [expandP, setExpandP] = useState(0);
-  const [stackP, setStackP] = useState(0);
-  const [strokeP, setStrokeP] = useState(0);
   const [brokenStack, setBrokenStack] = useState(false);
   const [showCode, setShowCode] = useState(false);
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const pathLen = 560;
+
     if (mq.matches) {
-      setExpandP(0.55);
-      setStackP(1);
-      setStrokeP(1);
+      if (expandCardRef.current) {
+        expandCardRef.current.style.transform = 'scale(1)';
+        expandCardRef.current.style.clipPath = 'inset(0% round 24px)';
+      }
+      if (strokePathRef.current) {
+        strokePathRef.current.style.strokeDashoffset = '0';
+      }
+      if (strokeLabelRef.current) {
+        strokeLabelRef.current.textContent = '100% complete';
+      }
       return;
     }
 
+    let curExpand = 0;
+    let curStack = 0;
+    let curStroke = 0;
     let rafId = 0;
-    const measure = () => {
+    let running = true;
+
+    const tick = () => {
+      if (!running) return;
       const vh = window.innerHeight || 1;
 
-      if (sectionRef.current) {
-        const r = sectionRef.current.getBoundingClientRect();
-        setExpandP(clamp((vh - r.top) / (vh + r.height * 0.4), 0, 1));
+      // 1. Expanding real UI card (lerped GPU scale + clip-path, zero React rerenders)
+      if (expandRef.current && expandCardRef.current) {
+        const r = expandRef.current.getBoundingClientRect();
+        const raw = clamp((vh * 0.92 - r.top) / (vh * 0.55), 0, 1);
+        curExpand += (raw - curExpand) * 0.14;
+        const scale = 0.91 + curExpand * 0.09;
+        const inset = (1 - curExpand) * 3.8;
+        expandCardRef.current.style.transform = `scale(${scale.toFixed(4)})`;
+        expandCardRef.current.style.clipPath = `inset(${inset.toFixed(2)}% round 24px)`;
       }
-      if (stackRef.current) {
-        const r = stackRef.current.getBoundingClientRect();
-        setStackP(clamp((-r.top + vh * 0.15) / Math.max(1, r.height - vh * 0.65), 0, 1));
+
+      // 2. Section-over-section sticky parallax recession
+      if (stackWrapRef.current && stackBaseRef.current) {
+        if (brokenStack) {
+          stackBaseRef.current.style.transform = 'none';
+          stackBaseRef.current.style.opacity = '1';
+        } else {
+          const r = stackWrapRef.current.getBoundingClientRect();
+          const raw = clamp((-r.top + vh * 0.15) / Math.max(1, r.height - vh * 0.5), 0, 1);
+          curStack += (raw - curStack) * 0.14;
+          const s = 1 - curStack * 0.045;
+          const o = 1 - curStack * 0.22;
+          stackBaseRef.current.style.transform = `scale(${s.toFixed(4)})`;
+          stackBaseRef.current.style.opacity = o.toFixed(3);
+        }
       }
-      if (strokeRef.current) {
-        const r = strokeRef.current.getBoundingClientRect();
-        setStrokeP(clamp((vh * 0.9 - r.top) / (vh * 0.65), 0, 1));
+
+      // 3. SVG stroke path draw along real delivery milestones
+      if (strokeWrapRef.current && strokePathRef.current) {
+        const r = strokeWrapRef.current.getBoundingClientRect();
+        const raw = clamp((vh * 0.88 - r.top) / (vh * 0.55), 0, 1);
+        curStroke += (raw - curStroke) * 0.12;
+        const dash = pathLen * (1 - curStroke);
+        strokePathRef.current.style.strokeDashoffset = dash.toFixed(1);
+        if (strokeLabelRef.current) {
+          strokeLabelRef.current.textContent = `${Math.round(curStroke * 100)}% complete`;
+        }
+        const thresholds = [0.05, 0.5, 0.9];
+        thresholds.forEach((t, i) => {
+          const active = curStroke >= t;
+          const node = nodeRefs.current[i];
+          if (node) node.setAttribute('fill', active ? '#ff5941' : 'var(--border-strong)');
+          const step = stepRefs.current[i];
+          if (step) step.dataset.active = active ? 'true' : 'false';
+        });
       }
+
+      rafId = requestAnimationFrame(tick);
     };
 
-    const onScroll = () => {
-      if (rafId) cancelAnimationFrame(rafId);
-      rafId = requestAnimationFrame(measure);
-    };
-
-    measure();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll, { passive: true });
+    rafId = requestAnimationFrame(tick);
     return () => {
-      if (rafId) cancelAnimationFrame(rafId);
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
+      running = false;
+      cancelAnimationFrame(rafId);
     };
-  }, []);
-
-  // 1. Expanding / contracting frame (peaks cleanly at center of viewport)
-  const expandT = expandP < 0.55 ? expandP / 0.55 : 1 - (expandP - 0.55) / 0.45;
-  const frameScale = 0.88 + clamp(expandT, 0, 1) * 0.12;
-  const clipInset = (1 - clamp(expandT, 0, 1)) * 5;
-
-  // 2. Section-over-section depth recession as next card slides over
-  const baseScale = 1 - stackP * 0.05;
-  const baseOpacity = 1 - stackP * 0.25;
-
-  // 3. Dedicated SVG stroke path draw
-  const pathLength = 560;
-  const dashOffset = pathLength * (1 - strokeP);
-
-  const milestones = [
-    { label: '01 Audit', active: strokeP > 0.15, note: 'Remove slop & layout jitter' },
-    { label: '02 Choreograph', active: strokeP > 0.52, note: 'Section stack, scale, stroke' },
-    { label: '03 Verify', active: strokeP > 0.86, note: 'PASS/FAIL delivery gate' },
-  ];
+  }, [brokenStack]);
 
   return (
-    <section
-      id="scroll"
-      ref={sectionRef}
-      className="border-b border-[var(--border)] bg-[var(--surface)]"
-    >
+    <section id="scroll" className="border-b border-[var(--border)] bg-[var(--surface)]">
       <div className="mx-auto max-w-[1220px] px-5 py-20 sm:border-x sm:border-[var(--border)] sm:px-10 lg:px-14">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <h2 className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">
-              Scroll-driven choreography
+              Scroll-driven UI scenarios
             </h2>
             <p className="mt-2 max-w-xl text-sm text-[var(--ink-muted)]">
-              Scroll through to see an expanding frame, a real section-over-section parallax stack, and a dedicated SVG stroke draw.
+              Zero React re-renders during scroll. Every transform, clip-path, and stroke update runs directly on DOM refs with smooth inertia.
             </p>
           </div>
           <button
@@ -119,7 +140,7 @@ export function ScrollChoreography() {
         {showCode && (
           <div className="mt-5 overflow-hidden rounded-2xl border border-[var(--border-strong)] bg-[var(--bg)]">
             <div className="flex items-center justify-between border-b border-[var(--border)] px-4 py-2">
-              <span className="font-mono text-[10px] text-[var(--ink-faint)]">ScrollChoreography.tsx</span>
+              <span className="font-mono text-[10px] text-[var(--ink-faint)]">Direct DOM ref loop</span>
               <button
                 type="button"
                 onClick={async () => {
@@ -139,67 +160,81 @@ export function ScrollChoreography() {
           </div>
         )}
 
-        {/* 1. Expanding / Contracting Section Frame (Before vs After) */}
-        <div className="mt-10 grid gap-5 lg:grid-cols-[0.75fr_1.25fr] lg:items-stretch">
+        {/* 1. REAL UI: Expanding Client Portal Frame (Before vs After) */}
+        <div ref={expandRef} className="mt-10 grid gap-5 lg:grid-cols-[0.72fr_1.28fr] lg:items-stretch">
           <div className="flex flex-col justify-between rounded-3xl border border-[var(--border)] bg-[var(--bg)] p-6 sm:p-7">
             <div>
               <span className="inline-flex rounded-full bg-red-500/15 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-red-600 dark:text-red-400">
                 Before (Static)
               </span>
               <h3 className="font-display mt-3 text-xl font-bold">
-                Flat box with no scroll rhythm.
+                Flat screenshot with zero entry rhythm.
               </h3>
               <p className="mt-2 text-xs leading-relaxed text-[var(--ink-muted)]">
-                Animating width or margin forces layout recalculation on every scroll frame. Leaving it static feels lifeless.
+                Most landing pages drop a stiff rectangle onto the page, or animate width and padding causing scroll jank.
               </p>
             </div>
             <div className="mt-5 rounded-xl border border-dashed border-[var(--border-strong)] bg-[var(--surface)] px-4 py-3 font-mono text-[11px] text-[var(--ink-faint)]">
-              width: 88% -&gt; 100% (layout thrash)
+              setState(scrollY) on every frame
             </div>
           </div>
 
           <div
-            style={{
-              transform: `scale(${frameScale.toFixed(4)})`,
-              clipPath: `inset(${clipInset.toFixed(2)}% round 24px)`,
-            }}
-            className="rounded-3xl border border-[var(--border-strong)] bg-[#0f0f11] p-7 text-[#f4f3ee] will-change-transform sm:p-9"
+            ref={expandCardRef}
+            style={{ transform: 'scale(0.91)', clipPath: 'inset(3.8% round 24px)' }}
+            className="flex flex-col justify-between rounded-3xl border border-[var(--border-strong)] bg-[#0f0f11] p-6 text-[#f4f3ee] will-change-transform sm:p-8"
           >
-            <div className="flex h-full flex-col justify-between gap-6">
-              <div>
-                <span className="inline-flex rounded-full bg-emerald-500/15 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-emerald-400">
-                  After (GPU scroll)
+            <div className="flex items-center justify-between border-b border-white/10 pb-4">
+              <div className="flex items-center gap-2.5">
+                <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-[#ff5941] text-white">
+                  <FolderSimple size={14} weight="fill" />
                 </span>
-                <h3 className="font-display mt-3 text-2xl leading-[1.06] font-extrabold tracking-tight sm:text-3xl">
-                  Scales smoothly as you enter and leave the band.
-                </h3>
-                <p className="mt-2 max-w-md text-xs leading-relaxed text-[#a1a09a]">
-                  Driven purely by GPU transform scale and clip-path inset inside one requestAnimationFrame loop.
-                </p>
-              </div>
-              <div className="grid grid-cols-2 gap-3">
-                <div className="rounded-2xl border border-white/12 bg-white/[0.04] p-3.5">
-                  <p className="font-mono text-[10px] text-[#a1a09a]">Frame scale</p>
-                  <p className="font-display mt-1 text-2xl font-extrabold tabular-nums">
-                    {frameScale.toFixed(2)}x
-                  </p>
-                </div>
-                <div className="rounded-2xl border border-white/12 bg-white/[0.04] p-3.5">
-                  <p className="font-mono text-[10px] text-[#a1a09a]">Clip inset</p>
-                  <p className="font-display mt-1 text-2xl font-extrabold tabular-nums">
-                    {clipInset.toFixed(1)}%
-                  </p>
+                <div>
+                  <p className="font-display text-sm font-bold">Northlight Rebrand</p>
+                  <p className="text-[11px] text-[#a1a09a]">Client portal / Final review</p>
                 </div>
               </div>
+              <span className="rounded-full bg-emerald-500/15 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-emerald-400">
+                Approved
+              </span>
+            </div>
+
+            <div className="my-5 space-y-2.5">
+              {[
+                { name: 'Brand Guidelines.pdf', ver: 'v3 final', size: '18.4 MB' },
+                { name: 'Homepage Hero Deck.fig', ver: 'v2 final', size: 'Figma link' },
+              ].map((file) => (
+                <div
+                  key={file.name}
+                  className="flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3"
+                >
+                  <div className="flex items-center gap-2.5">
+                    <FileText size={15} className="text-[#ff5941]" />
+                    <span className="text-xs font-medium">{file.name}</span>
+                  </div>
+                  <div className="flex items-center gap-3 font-mono text-[10px] text-[#a1a09a]">
+                    <span>{file.ver}</span>
+                    <span className="hidden sm:inline">{file.size}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <span className="text-xs text-[#a1a09a]">Signed off by Daniel on Dec 22</span>
+              <span className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#ff5941] px-4 text-xs font-semibold text-white">
+                <DownloadSimple size={14} weight="bold" />
+                Download package
+              </span>
             </div>
           </div>
         </div>
 
-        {/* 2. REAL Section-Over-Section Sticky Parallax Stack (with Broken vs Fixed toggle) */}
+        {/* 2. REAL UI: Section-Over-Section Sticky Stack */}
         <div className="mt-14">
           <div className="mb-3.5 flex flex-wrap items-center justify-between gap-3">
             <span className="text-xs font-medium text-[var(--ink-muted)]">
-              Compare how an ancestor transform silently breaks sticky stacking:
+              Scroll to watch the client handoff sheet glide over the pinned agency workspace:
             </span>
             <div className="inline-flex rounded-full border border-[var(--border)] bg-[var(--surface-subtle)] p-1">
               <button
@@ -224,108 +259,133 @@ export function ScrollChoreography() {
           </div>
 
           <div
-            ref={stackRef}
+            ref={stackWrapRef}
             style={brokenStack ? { transform: 'translateZ(0)' } : undefined}
             className="space-y-6 pb-4"
           >
+            {/* Base sticky screen: Agency workspace */}
             <div
-              style={{
-                transform: brokenStack ? 'none' : `scale(${baseScale.toFixed(4)})`,
-                opacity: brokenStack ? 1 : baseOpacity.toFixed(3),
-                transformOrigin: 'top center',
-              }}
-              className={`rounded-3xl border p-7 shadow-lg will-change-transform sm:p-11 ${
+              ref={stackBaseRef}
+              style={{ transformOrigin: 'top center' }}
+              className={`rounded-3xl border p-6 shadow-lg will-change-transform sm:p-9 ${
                 brokenStack
                   ? 'relative border-red-500/45 bg-[var(--bg)]'
                   : 'sticky top-20 z-10 border-[var(--border-strong)] bg-[var(--bg)]'
               }`}
             >
-              <p className={`font-mono text-[11px] font-semibold ${brokenStack ? 'text-red-500' : 'text-[var(--accent)]'}`}>
-                {brokenStack ? 'LAYER 01 (BROKEN: PARENT HAS TRANSFORM)' : 'LAYER 01 (PINNED BASE)'}
-              </p>
-              <h3 className="font-display mt-2.5 text-2xl leading-[1.08] font-extrabold tracking-tight sm:text-4xl">
-                {brokenStack
-                  ? 'Scrolls away instead of pinning cleanly.'
-                  : 'This section stays pinned while the next slides up over it.'}
-              </h3>
-              <p className="mt-3 max-w-lg text-xs leading-relaxed text-[var(--ink-muted)] sm:text-sm">
-                {brokenStack
-                  ? 'Because the wrapper applies transform: translateZ(0), position: sticky breaks silently and Layer 02 never overlaps it.'
-                  : 'Zero transform or overflow-hidden on its parent container, so position: sticky holds cleanly while it gently scales back for depth.'}
-              </p>
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-4">
+                <div>
+                  <span className={`font-mono text-[10px] font-semibold ${brokenStack ? 'text-red-500' : 'text-[var(--accent)]'}`}>
+                    {brokenStack ? 'BROKEN: ANCESTOR HAS TRANSFORM' : 'AGENCY WORKSPACE (PINNED)'}
+                  </span>
+                  <h3 className="font-display mt-1 text-2xl font-extrabold">Active client projects</h3>
+                </div>
+                <span className="rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1 font-mono text-[10px] text-[var(--ink-muted)]">
+                  3 active
+                </span>
+              </div>
+              <div className="mt-4 divide-y divide-[var(--border)]">
+                {[
+                  { name: 'Tax Lawyers Australia', stage: 'In review', dot: 'bg-amber-400' },
+                  { name: 'Northlight Studio', stage: 'Approved', dot: 'bg-emerald-400' },
+                  { name: 'Kopi Senja Launch', stage: 'Revision', dot: 'bg-[#ff5941]' },
+                ].map((row) => (
+                  <div key={row.name} className="flex items-center justify-between py-3.5 text-sm">
+                    <span className="font-semibold text-[var(--ink)]">{row.name}</span>
+                    <span className="inline-flex items-center gap-2 text-xs text-[var(--ink-muted)]">
+                      <span className={`h-2 w-2 rounded-full ${row.dot}`} />
+                      {row.stage}
+                    </span>
+                  </div>
+                ))}
+              </div>
             </div>
 
-            <div className="relative z-20 rounded-3xl border border-[var(--accent)]/50 bg-[#0f0f11] p-7 text-[#f4f3ee] shadow-2xl sm:p-11">
-              <p className="font-mono text-[11px] font-semibold text-[#ff5941]">
-                LAYER 02 (SLIDING SHEET)
-              </p>
-              <h3 className="font-display mt-2.5 text-2xl leading-[1.08] font-extrabold tracking-tight sm:text-4xl">
-                Real section-over-section parallax stacking.
-              </h3>
-              <p className="mt-3 max-w-lg text-xs leading-relaxed text-[#a1a09a] sm:text-sm">
-                Same editorial rhythm you see on flagship marketing sites: crisp solid surface, hairline rim, and real physical overlap as you scroll.
-              </p>
+            {/* Sliding top sheet: Final payment handoff */}
+            <div className="relative z-20 rounded-3xl border border-[var(--accent)]/50 bg-[#0f0f11] p-6 text-[#f4f3ee] shadow-2xl sm:p-9">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-4">
+                <div>
+                  <span className="font-mono text-[10px] font-semibold text-[#ff5941]">
+                    CLIENT PORTAL (SLIDES OVER)
+                  </span>
+                  <h3 className="font-display mt-1 text-2xl font-extrabold">Final handoff unlocked</h3>
+                </div>
+                <span className="rounded-full bg-emerald-500/15 px-3 py-1 font-mono text-[10px] font-semibold text-emerald-400">
+                  Paid via Stripe
+                </span>
+              </div>
+              <div className="mt-5 grid gap-3 sm:grid-cols-3">
+                {[
+                  { label: 'Approved assets', val: '12 files' },
+                  { label: 'Invoice status', val: 'Settled' },
+                  { label: 'Share access', val: 'PIN active' },
+                ].map((item) => (
+                  <div key={item.label} className="rounded-2xl border border-white/10 bg-white/[0.04] p-4">
+                    <p className="text-[11px] text-[#a1a09a]">{item.label}</p>
+                    <p className="font-display mt-1 text-lg font-bold">{item.val}</p>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </div>
 
-        {/* 3. Dedicated Scroll-Linked SVG Stroke Path */}
+        {/* 3. REAL UI: Scroll-Drawn Studio Delivery Flow */}
         <div
-          ref={strokeRef}
-          className="mt-12 rounded-3xl border border-[var(--border)] bg-[var(--bg)] p-7 sm:p-10"
+          ref={strokeWrapRef}
+          className="mt-12 rounded-3xl border border-[var(--border)] bg-[var(--bg)] p-6 sm:p-9"
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <span className="inline-flex rounded-full bg-emerald-500/15 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-emerald-600 dark:text-emerald-400">
-                After (Scroll-linked draw)
+                After (Scroll-drawn flow)
               </span>
-              <h3 className="font-display mt-2 text-2xl font-bold">Continuous SVG stroke path</h3>
+              <h3 className="font-display mt-2 text-2xl font-bold">From raw brief to paid handoff</h3>
             </div>
-            <span className="font-mono text-[11px] text-[var(--ink-muted)] tabular-nums">
-              {Math.round(strokeP * 100)}% drawn
+            <span
+              ref={strokeLabelRef}
+              className="font-mono text-[11px] text-[var(--ink-muted)] tabular-nums"
+            >
+              0% complete
             </span>
           </div>
 
           <div className="mt-5 overflow-hidden">
-            <svg
-              viewBox="0 0 600 96"
-              fill="none"
-              className="h-20 w-full sm:h-24"
-              aria-hidden="true"
-            >
+            <svg viewBox="0 0 600 84" fill="none" className="h-18 w-full sm:h-22" aria-hidden="true">
               <path
-                d="M16 74 C 120 74, 150 20, 290 20 C 420 20, 460 74, 584 22"
+                d="M16 66 C 120 66, 150 18, 290 18 C 420 18, 460 66, 584 20"
                 stroke="var(--border-strong)"
                 strokeWidth="4"
                 strokeLinecap="round"
               />
               <path
-                d="M16 74 C 120 74, 150 20, 290 20 C 420 20, 460 74, 584 22"
-                stroke="var(--accent)"
+                ref={strokePathRef}
+                d="M16 66 C 120 66, 150 18, 290 18 C 420 18, 460 66, 584 20"
+                stroke="#ff5941"
                 strokeWidth="4.5"
                 strokeLinecap="round"
-                strokeDasharray={pathLength}
-                strokeDashoffset={dashOffset}
+                strokeDasharray="560"
+                strokeDashoffset="560"
               />
-              <circle cx="16" cy="74" r="6" fill={strokeP > 0.04 ? 'var(--accent)' : 'var(--border-strong)'} />
-              <circle cx="290" cy="20" r="6" fill={strokeP > 0.5 ? 'var(--accent)' : 'var(--border-strong)'} />
-              <circle cx="584" cy="22" r="6" fill={strokeP > 0.9 ? 'var(--accent)' : 'var(--border-strong)'} />
+              <circle ref={(el) => { nodeRefs.current[0] = el; }} cx="16" cy="66" r="6" fill="var(--border-strong)" />
+              <circle ref={(el) => { nodeRefs.current[1] = el; }} cx="290" cy="18" r="6" fill="var(--border-strong)" />
+              <circle ref={(el) => { nodeRefs.current[2] = el; }} cx="584" cy="20" r="6" fill="var(--border-strong)" />
             </svg>
           </div>
 
           <div className="mt-4 grid gap-3 sm:grid-cols-3">
-            {milestones.map((m) => (
+            {[
+              { title: '01 Paste brief', note: 'Turn rough messages into structured deliverables.' },
+              { title: '02 Client reviews', note: 'Version-locked approvals without forcing logins.' },
+              { title: '03 Unlock & download', note: 'Webhook confirms payment and releases final files.' },
+            ].map((m, idx) => (
               <div
-                key={m.label}
-                className={`rounded-xl border p-3.5 transition-colors duration-200 ${
-                  m.active
-                    ? 'border-[var(--accent)]/60 bg-[var(--accent-soft)]'
-                    : 'border-[var(--border)] bg-[var(--surface)]'
-                }`}
+                key={m.title}
+                ref={(el) => { stepRefs.current[idx] = el; }}
+                data-active="false"
+                className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 transition-colors duration-200 data-[active=true]:border-[var(--accent)]/60 data-[active=true]:bg-[var(--accent-soft)]"
               >
-                <p className={`font-mono text-xs font-semibold ${m.active ? 'text-[var(--accent)]' : 'text-[var(--ink-muted)]'}`}>
-                  {m.label}
-                </p>
+                <p className="font-mono text-xs font-semibold text-[var(--ink)]">{m.title}</p>
                 <p className="mt-1 text-xs text-[var(--ink-muted)]">{m.note}</p>
               </div>
             ))}
