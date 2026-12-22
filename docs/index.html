@@ -1040,7 +1040,7 @@
           <a class="editorial-link" href="#sandbox">Before and After</a>
           <a class="editorial-link" href="#easing">Easing</a>
           <a class="editorial-link" href="#catalog">Patterns</a>
-          <a class="editorial-link" href="#gate">Delivery Gate</a>
+          <a class="editorial-link" href="#generator">DESIGN.md</a>
           <a class="editorial-link" href="install.html">Install</a>
         </nav>
 
@@ -1194,25 +1194,7 @@
       </div>
     </section>
 
-    <section id="gate" class="band surface">
-      <div class="frame band-pad">
-        <div style="display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 14px">
-          <div class="scroll-reveal">
-            <h2 class="section-title font-display">Mandatory Delivery Gate</h2>
-            <p class="section-desc">
-              Toggle each gate to simulate a pre-ship review, then copy the markdown report straight into your pull request.
-            </p>
-          </div>
-          <div style="display: flex; align-items: center; gap: 12px">
-            <span class="font-mono" id="gateScore" style="font-size: 13px; font-weight: 600; color: var(--accent)">7 / 7 PASS</span>
-            <button class="btn-premium secondary" id="copyReport" type="button">Copy report</button>
-          </div>
-        </div>
-        <div class="gate-list scroll-reveal" id="gateList"></div>
-      </div>
-    </section>
-
-    <section id="generator" class="band">
+    <section id="generator" class="band surface">
       <div class="frame band-pad">
         <div style="display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px">
           <div class="scroll-reveal">
@@ -1334,7 +1316,6 @@
             <a href="#sandbox" style="color: #a1a09a; text-decoration: none">Before and After</a>
             <a href="#easing" style="color: #a1a09a; text-decoration: none">Easing Curves</a>
             <a href="#catalog" style="color: #a1a09a; text-decoration: none">Pattern Catalog</a>
-            <a href="#gate" style="color: #a1a09a; text-decoration: none">Delivery Gate</a>
             <a href="#generator" style="color: #a1a09a; text-decoration: none">DESIGN.md Generator</a>
           </div>
           <div style="display: flex; flex-direction: column; gap: 10px; font-size: 13px">
@@ -1642,27 +1623,70 @@
 
       function openSnippetModal(item) {
         const backdrop = document.createElement('div');
-        backdrop.style.cssText = 'position:fixed;inset:0;z-index:100;background:rgba(0,0,0,0.55);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:20px';
+        backdrop.style.cssText = 'position:fixed;inset:0;z-index:100;background:rgba(0,0,0,0.58);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:20px';
         const box = document.createElement('div');
         box.setAttribute('role', 'dialog');
         box.setAttribute('aria-modal', 'true');
-        box.style.cssText = 'width:100%;max-width:520px;border-radius:20px;border:1px solid var(--border-strong);background:var(--surface);padding:26px;color:var(--ink)';
+        box.style.cssText = 'width:100%;max-width:580px;border-radius:22px;border:1px solid var(--border-strong);background:var(--surface);padding:28px;color:var(--ink);box-shadow:0 24px 60px rgba(0,0,0,0.35)';
         box.innerHTML = `
           <div style="display:flex;justify-content:space-between;align-items:start;gap:12px">
             <div>
               <span class="font-mono" style="font-size:10.5px;color:var(--accent)">${item.cat.toUpperCase()}</span>
-              <h3 class="font-display" style="margin:4px 0 0;font-size:22px">${item.title}</h3>
+              <h3 class="font-display" style="margin:4px 0 0;font-size:24px">${item.title}</h3>
             </div>
             <button type="button" class="chip-btn" id="closeMod">Close</button>
           </div>
-          <p style="margin:10px 0 16px;font-size:13.5px;color:var(--ink-muted)">${item.desc}</p>
-          <pre class="font-mono" style="padding:16px;font-size:11.5px">${item.snippet.replace(/</g, '&lt;')}</pre>
-          <div style="margin-top:14px;display:flex;justify-content:flex-end">
+          <p style="margin:8px 0 18px;font-size:13.5px;color:var(--ink-muted)">${item.desc}</p>
+          <div id="liveStage" style="border:1px solid var(--border);background:var(--bg);border-radius:16px;padding:24px;min-height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px"></div>
+          <div style="margin-top:16px;display:flex;align-items:center;justify-content:space-between;gap:10px">
+            <button type="button" class="chip-btn" id="toggleCode">Show code</button>
             <button type="button" class="btn-premium accent" id="copyMod" style="height:38px;padding:0 18px">Copy snippet</button>
           </div>
+          <pre id="modCode" class="font-mono" hidden style="margin-top:12px;padding:14px;font-size:11.5px">${item.snippet.replace(/</g, '&lt;')}</pre>
         `;
         backdrop.appendChild(box);
         document.body.appendChild(backdrop);
+
+        const stage = box.querySelector('#liveStage');
+        if (item.cat === 'Buttons' && item.title.includes('Rollover')) {
+          stage.innerHTML = `<button type="button" class="btn-premium accent"><span class="roll-mask"><span class="roll-a">Hover and press me</span><span class="roll-b" aria-hidden="true">Hover and press me</span></span></button>`;
+        } else if (item.cat === 'Buttons') {
+          stage.innerHTML = `<a class="editorial-link" href="#catalog" onclick="event.preventDefault()" style="font-size:18px;color:var(--ink)">Hover across this link to see the sweep</a>`;
+        } else if (item.title.includes('Folding Rows')) {
+          stage.style.alignItems = 'stretch';
+          stage.innerHTML = `<div class="fold-item" data-open="false" style="border:1px solid var(--border);border-radius:12px;padding:0 16px;background:var(--surface)"><button type="button" class="fold-trigger" style="padding:14px 0;font-size:14px"><span>Click to expand smoothly</span><span class="fold-plus">+</span></button><div class="fold-content"><div class="fold-inner"><p style="margin:0 0 14px;font-size:13px">Pure CSS Grid 0fr to 1fr expansion with zero height measurement.</p></div></div></div>`;
+          const fi = stage.querySelector('.fold-item');
+          stage.querySelector('.fold-trigger').addEventListener('click', () => fi.setAttribute('data-open', fi.getAttribute('data-open') === 'true' ? 'false' : 'true'));
+        } else if (item.title.includes('Image Trio')) {
+          stage.style.alignItems = 'stretch';
+          stage.innerHTML = `<div style="display:flex;gap:8px;height:110px">${['One', 'Two', 'Three'].map((n) => `<div class="trio-card" style="padding:14px;justify-content:end"><strong class="font-display">${n}</strong></div>`).join('')}</div>`;
+        } else if (item.title.includes('Dropdown')) {
+          stage.innerHTML = `<div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:center"><div class="clip-box" style="width:170px;height:74px"><button type="button" class="chip-btn">Clipped</button><div class="sample-menu" style="top:46px;left:12px;width:140px"><div>Option A</div><div>Option B</div></div></div><button type="button" class="chip-btn on" id="stagePortal">Portaled (works)</button></div>`;
+          const sp = stage.querySelector('#stagePortal');
+          sp.addEventListener('click', () => {
+            const r = sp.getBoundingClientRect();
+            const m = document.createElement('div');
+            m.className = 'sample-menu';
+            m.style.cssText = `position:fixed;z-index:120;top:${r.bottom + 8}px;left:${Math.max(8, r.left)}px;width:160px`;
+            m.innerHTML = '<div>Option A (clear)</div><div>Option B (clear)</div><div>Option C (clear)</div>';
+            document.body.appendChild(m);
+            setTimeout(() => m.remove(), 2200);
+          });
+        } else {
+          stage.innerHTML = `<div id="replayBox" style="padding:18px 28px;border-radius:14px;border:1px solid var(--accent);background:var(--accent-soft);font-weight:700" class="font-display">${item.title}</div><button type="button" class="chip-btn" id="replayStage">Replay transition</button>`;
+          stage.querySelector('#replayStage').addEventListener('click', () => {
+            const rb = stage.querySelector('#replayBox');
+            rb.style.transition = 'none';
+            rb.style.opacity = '0';
+            rb.style.transform = item.title.includes('Bold') ? 'translateY(16px)' : 'scale(0.94)';
+            requestAnimationFrame(() => requestAnimationFrame(() => {
+              rb.style.transition = 'transform 460ms var(--ease-out), opacity 400ms var(--ease-out)';
+              rb.style.opacity = '1';
+              rb.style.transform = 'translateY(0) scale(1)';
+            }));
+          });
+        }
+
         const close = () => {
           backdrop.remove();
           document.removeEventListener('keydown', onKey);
@@ -1671,6 +1695,11 @@
         document.addEventListener('keydown', onKey);
         backdrop.addEventListener('mousedown', (e) => { if (e.target === backdrop) close(); });
         box.querySelector('#closeMod').addEventListener('click', close);
+        box.querySelector('#toggleCode').addEventListener('click', (e) => {
+          const pre = box.querySelector('#modCode');
+          pre.hidden = !pre.hidden;
+          e.target.textContent = pre.hidden ? 'Show code' : 'Hide code';
+        });
         box.querySelector('#copyMod').addEventListener('click', async (e) => {
           await navigator.clipboard.writeText(item.snippet);
           e.target.textContent = 'Copied';
@@ -1700,7 +1729,7 @@
           card.style.cursor = 'pointer';
           card.style.fontFamily = 'inherit';
           card.style.color = 'inherit';
-          card.innerHTML = `<h3>${item.title}</h3><p>${item.desc}</p><span class="font-mono" style="display:inline-block;margin-top:12px;font-size:10.5px;color:var(--accent)">Inspect snippet</span>`;
+          card.innerHTML = `<h3>${item.title}</h3><p>${item.desc}</p><span class="font-mono" style="display:inline-block;margin-top:12px;font-size:10.5px;color:var(--accent)">Try live demo</span>`;
           card.addEventListener('click', () => openSnippetModal(item));
           gridEl.appendChild(card);
         });
@@ -1725,43 +1754,6 @@
           const item = btn.parentElement;
           item.setAttribute('data-open', item.getAttribute('data-open') === 'true' ? 'false' : 'true');
         });
-      });
-
-      // Delivery gate + markdown copy
-      const GATES = [
-        'GPU-only motion (no transition: all)',
-        'prefers-reduced-motion handled',
-        'Sticky safe and overlays portaled',
-        'Light and dark mode contrast verified',
-        'Custom confirm dialogs on destructive actions',
-        'No fake stats, gradients, or eyebrow clutter',
-        'Clean copy (no em-dashes or middle-dots)',
-      ];
-      const gateState = GATES.map(() => true);
-      const gateList = document.getElementById('gateList');
-      const gateScore = document.getElementById('gateScore');
-      function renderGates() {
-        gateList.innerHTML = '';
-        GATES.forEach((label, i) => {
-          const row = document.createElement('div');
-          row.className = 'gate-row';
-          row.innerHTML = `<span>${label}</span><span class="state-label font-mono ${gateState[i] ? 'ok' : 'bad'}">${gateState[i] ? 'PASS' : 'FAIL'}</span>`;
-          row.addEventListener('click', () => {
-            gateState[i] = !gateState[i];
-            renderGates();
-          });
-          gateList.appendChild(row);
-        });
-        gateScore.textContent = `${gateState.filter(Boolean).length} / ${GATES.length} PASS`;
-      }
-      renderGates();
-
-      document.getElementById('copyReport').addEventListener('click', async (e) => {
-        const rows = GATES.map((g, i) => `| ${g} | ${gateState[i] ? 'PASS' : 'FAIL'} |`).join('\n');
-        const md = `| Gate | Status |\n|---|---|\n${rows}`;
-        await navigator.clipboard.writeText(md);
-        e.target.textContent = 'Copied';
-        setTimeout(() => (e.target.textContent = 'Copy report'), 1600);
       });
 
       // DESIGN.md generator with custom portaled dropdowns
