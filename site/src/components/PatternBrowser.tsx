@@ -67,12 +67,24 @@ export function PatternBrowser() {
   return (
     <section id="catalog" className="border-b border-[var(--border)] bg-[var(--surface)]">
       <div className="mx-auto max-w-[1220px] px-5 py-20 sm:border-x sm:border-[var(--border)] sm:px-10 lg:px-14">
-        <h2 className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">
-          Interactive pattern catalog
-        </h2>
-        <p className="mt-2.5 max-w-xl text-sm text-[var(--ink-muted)] sm:text-base">
-          19 live interactive demos pulled from the 11-category catalog inside SKILL.md. Click any card to test it and copy the snippet.
-        </p>
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <h2 className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">
+              Interactive pattern catalog
+            </h2>
+            <p className="mt-2.5 max-w-xl text-sm text-[var(--ink-muted)] sm:text-base">
+              19 live interactive demos pulled from the 11-category catalog inside SKILL.md. Click any card to test it and copy the snippet.
+            </p>
+          </div>
+          <a
+            href="https://github.com/rakhaviantoni/craftmotion/blob/main/skills/craftmotion/SKILL.md#pattern-catalog--best-fit-guide"
+            target="_blank"
+            rel="noreferrer"
+            className="editorial-link inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--ink)]"
+          >
+            View all 11 categories in SKILL.md
+          </a>
+        </div>
 
         <div className="mt-6 flex flex-wrap gap-2">
           {CATS.map((c) => {
@@ -251,7 +263,10 @@ export function PatternBrowser() {
 
               <div className="flex flex-1 flex-col justify-between p-4">
                 <div>
-                  <p className="font-display text-sm font-bold text-[var(--ink)]">{item.title}</p>
+                  <span className="font-mono text-[9px] font-semibold tracking-[0.06em] text-[var(--ink-faint)] uppercase">
+                    {item.cat}
+                  </span>
+                  <p className="font-display mt-1 text-sm font-bold text-[var(--ink)]">{item.title}</p>
                   <p className="mt-1 text-[11px] leading-relaxed text-[var(--ink-muted)]">{item.desc}</p>
                 </div>
                 <p className="mt-3 font-mono text-[10px] font-medium text-[var(--accent)]">
