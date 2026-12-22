@@ -65,7 +65,7 @@ export function PatternBrowser() {
   const filtered = ITEMS.filter((i) => cat === 'All' || i.cat === cat);
 
   return (
-    <section id="catalog" className="border-b border-[var(--border)] bg-[var(--bg)]">
+    <section id="catalog" className="border-b border-[var(--border)] bg-[var(--surface)]">
       <div className="mx-auto max-w-[1220px] px-5 py-20 sm:border-x sm:border-[var(--border)] sm:px-10 lg:px-14">
         <h2 className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">
           Interactive pattern catalog

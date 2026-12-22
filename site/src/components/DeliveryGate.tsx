@@ -32,7 +32,7 @@ export function DeliveryGate() {
   }
 
   return (
-    <section id="gate" className="border-b border-[var(--border)] bg-[var(--bg)]">
+    <section id="gate" className="border-b border-[var(--border)] bg-[var(--surface)]">
       <div className="mx-auto max-w-[1220px] px-5 py-20 sm:border-x sm:border-[var(--border)] sm:px-10 lg:px-14">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>

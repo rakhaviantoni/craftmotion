@@ -94,7 +94,7 @@ export function CommunityStage() {
   }
 
   return (
-    <section className="border-b border-[var(--border)] bg-[var(--surface)]">
+    <section className="border-b border-[var(--border)] bg-[var(--bg)]">
       <div className="mx-auto max-w-[1220px] px-5 py-20 sm:border-x sm:border-[var(--border)] sm:px-10 lg:px-14">
         <div className="overflow-hidden rounded-3xl border border-[var(--border-strong)] bg-[var(--bg)]">
           <div className="grid lg:grid-cols-[1.15fr_0.85fr]">

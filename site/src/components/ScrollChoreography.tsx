@@ -110,7 +110,7 @@ export function ScrollChoreography() {
     <section
       id="scroll"
       ref={sectionRef}
-      className="relative border-b border-[var(--border)] bg-[var(--surface)]"
+      className="relative border-b border-[var(--border)] bg-[var(--bg)]"
     >
       {/* Full-section curling background SVG stroke path (toggleable, bold width, clearly visible) */}
       <svg

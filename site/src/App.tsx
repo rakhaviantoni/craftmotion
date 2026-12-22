@@ -318,6 +318,8 @@ export function App() {
             </div>
           </section>
 
+          <AllInOneCoverage />
+
           <ShowcaseGallery />
 
           <BeforeAfterPillars />
@@ -330,8 +332,12 @@ export function App() {
 
           <DesignGenerator />
 
+          <DeliveryGate />
+
+          <CommunityStage />
+
           {/* FAQ */}
-          <section id="faq" className="border-b border-[var(--border)] bg-[var(--bg)]">
+          <section id="faq" className="border-b border-[var(--border)] bg-[var(--surface)]">
             <div className="mx-auto max-w-[1220px] px-5 py-20 sm:border-x sm:border-[var(--border)] sm:px-10 lg:px-14">
               <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
                 <div className="lg:sticky lg:top-24">
@@ -388,12 +394,6 @@ export function App() {
               </div>
             </div>
           </section>
-
-          <AllInOneCoverage />
-
-          <DeliveryGate />
-
-          <CommunityStage />
         </main>
       )}
 
