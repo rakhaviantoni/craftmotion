@@ -1,5 +1,6 @@
 import { Check, Copy } from '@phosphor-icons/react';
 import { useState } from 'react';
+import { AgentIcon } from './AgentIcon';
 
 const AGENTS = [
   { id: 'antigravity', name: 'Antigravity', sub: 'Google DeepMind IDE', projectPath: './.agents/skills/craftmotion', globalPath: '~/.gemini/config/skills/craftmotion', projectCmd: 'npx craftmotion', globalCmd: 'npx craftmotion --global' },
@@ -83,25 +84,41 @@ export function InstallView({ initialTab = 'installers' }: { initialTab?: 'insta
                 key={a.id}
                 type="button"
                 onClick={() => setAgentId(a.id)}
-                className={`cursor-pointer rounded-2xl border p-4 text-left transition-colors ${
+                className={`flex cursor-pointer items-center gap-3 rounded-2xl border p-4 text-left transition-colors ${
                   a.id === agentId
                     ? 'border-[var(--accent)] bg-[var(--accent-soft)]'
                     : 'border-[var(--border)] bg-[var(--surface)] hover:border-[var(--border-strong)]'
                 }`}
               >
-                <p className="font-display text-sm font-bold">{a.name}</p>
-                <p className="mt-0.5 text-xs text-[var(--ink-muted)]">{a.sub}</p>
+                <span
+                  className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border ${
+                    a.id === agentId
+                      ? 'border-[var(--accent)]/40 bg-[var(--accent)] text-white'
+                      : 'border-[var(--border)] bg-[var(--bg)] text-[var(--ink)]'
+                  }`}
+                >
+                  <AgentIcon id={a.id} size={17} />
+                </span>
+                <div>
+                  <p className="font-display text-sm font-bold">{a.name}</p>
+                  <p className="mt-0.5 text-xs text-[var(--ink-muted)]">{a.sub}</p>
+                </div>
               </button>
             ))}
           </div>
 
           <div className="rounded-2xl border border-[var(--border-strong)] bg-[var(--surface)] p-6">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <div>
-                <h2 className="font-display text-xl font-bold">{agent.name}</h2>
-                <code className="mt-1 block font-mono text-xs text-[var(--accent)]">
-                  {scope === 'project' ? agent.projectPath : agent.globalPath}
-                </code>
+              <div className="flex items-center gap-3">
+                <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--accent)]/35 bg-[var(--accent-soft)] text-[var(--accent)]">
+                  <AgentIcon id={agent.id} size={20} />
+                </span>
+                <div>
+                  <h2 className="font-display text-xl font-bold">{agent.name}</h2>
+                  <code className="mt-0.5 block font-mono text-xs text-[var(--accent)]">
+                    {scope === 'project' ? agent.projectPath : agent.globalPath}
+                  </code>
+                </div>
               </div>
               <div className="inline-flex gap-1.5">
                 {(['project', 'global'] as const).map((s) => (

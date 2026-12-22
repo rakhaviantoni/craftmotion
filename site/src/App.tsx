@@ -68,6 +68,9 @@ export function App() {
   const [genAccent, setGenAccent] = useState('#ff5941 (coral terracotta)');
   const [genFont, setGenFont] = useState('Cabinet Grotesk + Switzer + JetBrains Mono');
   const [genHero, setGenHero] = useState('Bold Typography Reveal + Expanding Card');
+  const [genTab, setGenTab] = useState<'preview' | 'markdown'>('preview');
+
+  const accentHex = genAccent.match(/#[0-9a-fA-F]{3,6}/)?.[0] ?? '#ff5941';
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
@@ -387,9 +390,72 @@ export function App() {
                     />
                   </div>
                 </div>
-                <pre className="overflow-x-auto rounded-2xl border border-[var(--border)] bg-[var(--bg)] p-6 font-mono text-xs leading-relaxed">
-                  {designMd}
-                </pre>
+                <div className="flex flex-col overflow-hidden rounded-2xl border border-[var(--border-strong)] bg-[var(--bg)]">
+                  <div className="flex items-center justify-between border-b border-[var(--border)] px-4 py-2.5">
+                    <div className="inline-flex rounded-full border border-[var(--border)] bg-[var(--surface)] p-0.5">
+                      {(['preview', 'markdown'] as const).map((t) => (
+                        <button
+                          key={t}
+                          type="button"
+                          onClick={() => setGenTab(t)}
+                          className={`cursor-pointer rounded-full px-3 py-1 text-[11px] font-semibold capitalize transition-colors ${
+                            genTab === t ? 'bg-[var(--accent)] text-white' : 'text-[var(--ink-muted)] hover:text-[var(--ink)]'
+                          }`}
+                        >
+                          {t}
+                        </button>
+                      ))}
+                    </div>
+                    <span className="font-mono text-[10px] text-[var(--ink-faint)]">
+                      {genTab === 'preview' ? 'Live output' : 'DESIGN.md'}
+                    </span>
+                  </div>
+
+                  {genTab === 'preview' ? (
+                    <div className="flex flex-1 flex-col justify-between bg-[#0f0f11] p-6 text-[#f4f3ee] sm:p-7">
+                      <div className="flex items-center justify-between border-b border-white/10 pb-3.5">
+                        <span className="font-display flex items-center gap-2 text-sm font-extrabold">
+                          <span
+                            className="inline-block h-2.5 w-2.5 rounded-full"
+                            style={{ backgroundColor: accentHex }}
+                          />
+                          {genName || 'My Studio'}
+                        </span>
+                        <span className="font-mono text-[10px] text-[#a1a09a]">
+                          {genFont.split('+')[0].trim()}
+                        </span>
+                      </div>
+
+                      <div className="my-6">
+                        <p className="font-display text-2xl leading-[1.05] font-extrabold tracking-tight sm:text-3xl">
+                          Crafted interfaces for{' '}
+                          <span style={{ color: accentHex }}>
+                            {genName || 'your product'}.
+                          </span>
+                        </p>
+                        <p className="mt-2.5 text-xs leading-relaxed text-[#a1a09a]">
+                          Hero pattern: {genHero}
+                        </p>
+                      </div>
+
+                      <div className="flex flex-wrap items-center gap-2.5">
+                        <span
+                          className="inline-flex h-9 items-center rounded-full px-4 text-xs font-semibold text-white"
+                          style={{ backgroundColor: accentHex }}
+                        >
+                          Get started
+                        </span>
+                        <span className="inline-flex h-9 items-center rounded-full border border-white/20 px-4 text-xs font-medium text-[#f4f3ee]">
+                          View specs
+                        </span>
+                      </div>
+                    </div>
+                  ) : (
+                    <pre className="flex-1 overflow-x-auto p-6 font-mono text-xs leading-relaxed">
+                      {designMd}
+                    </pre>
+                  )}
+                </div>
               </div>
             </div>
           </section>

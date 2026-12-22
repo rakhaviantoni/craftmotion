@@ -1,5 +1,6 @@
 import { ArrowRight, Check, Copy, Terminal } from '@phosphor-icons/react';
 import { useState } from 'react';
+import { AgentIcon } from './AgentIcon';
 
 interface AgentOption {
   id: string;
@@ -40,10 +41,16 @@ const AGENTS: AgentOption[] = [
     note: 'Available inside Agent mode alongside your DESIGN.md.',
   },
   {
-    id: 'gemini',
+    id: 'gemini-cli',
     name: 'Gemini CLI',
     command: 'npx skills add rakhaviantoni/craftmotion -a gemini-cli',
     note: 'Enforces GPU-only motion and zero-slop copy hygiene.',
+  },
+  {
+    id: 'opencode',
+    name: 'OpenCode',
+    command: 'npx skills add rakhaviantoni/craftmotion -a opencode',
+    note: 'Works inside terminal coding sessions with SKILL.md.',
   },
 ];
 
@@ -82,12 +89,13 @@ export function CommunityStage() {
                         setSelected(agent);
                         setCopied(false);
                       }}
-                      className={`cursor-pointer rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors ${
+                      className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors ${
                         active
                           ? 'border-[var(--accent)] bg-[var(--accent)] text-white'
                           : 'border-[var(--border)] bg-[var(--surface)] text-[var(--ink-muted)] hover:border-[var(--border-strong)] hover:text-[var(--ink)]'
                       }`}
                     >
+                      <AgentIcon id={agent.id} size={13} />
                       {agent.name}
                     </button>
                   );
