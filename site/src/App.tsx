@@ -8,6 +8,7 @@ import {
   GithubLogo,
   List,
   Moon,
+  Path,
   Plus,
   Robot,
   SlidersHorizontal,
@@ -27,6 +28,7 @@ import { EasingVisualizer } from './components/EasingVisualizer';
 import { InstallView } from './components/InstallView';
 import { NavDropdown } from './components/NavDropdown';
 import { PatternBrowser } from './components/PatternBrowser';
+import { ScrollChoreography } from './components/ScrollChoreography';
 import { ShowcaseGallery } from './components/ShowcaseGallery';
 import { SplitCurtain } from './components/SplitCurtain';
 
@@ -159,6 +161,13 @@ export function App() {
                   desc: 'Inspect cubic-bezier graphs and timing',
                   href: '#easing',
                   icon: <BezierCurve size={14} weight="bold" />,
+                  onSelect: () => setRoute('home'),
+                },
+                {
+                  label: 'Scroll Motion',
+                  desc: 'Expanding frame, parallax, stroke path',
+                  href: '#scroll',
+                  icon: <Path size={14} weight="bold" />,
                   onSelect: () => setRoute('home'),
                 },
                 {
@@ -314,6 +323,8 @@ export function App() {
 
           <EasingVisualizer />
 
+          <ScrollChoreography />
+
           <PatternBrowser />
 
           <DesignGenerator />
@@ -416,6 +427,7 @@ export function App() {
               <a href="#showcases" onClick={() => setRoute('home')} className="block text-[#b4b2ab] transition-colors hover:text-white">Drag Showcases</a>
               <a href="#sandbox" onClick={() => setRoute('home')} className="block text-[#b4b2ab] transition-colors hover:text-white">Live Sandbox</a>
               <a href="#easing" onClick={() => setRoute('home')} className="block text-[#b4b2ab] transition-colors hover:text-white">Easing Curves</a>
+              <a href="#scroll" onClick={() => setRoute('home')} className="block text-[#b4b2ab] transition-colors hover:text-white">Scroll Motion</a>
               <a href="#catalog" onClick={() => setRoute('home')} className="block text-[#b4b2ab] transition-colors hover:text-white">Pattern Catalog</a>
               <a href="#generator" onClick={() => setRoute('home')} className="block text-[#b4b2ab] transition-colors hover:text-white">DESIGN.md</a>
             </div>
