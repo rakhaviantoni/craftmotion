@@ -1,4 +1,17 @@
+import { Check, Code, Copy } from '@phosphor-icons/react';
 import { useEffect, useRef, useState } from 'react';
+
+const SCROLL_SNIPPET = `// 1. Expanding / contracting frame (GPU only)
+style={{ transform: \`scale(\${frameScale})\`, clipPath: \`inset(\${clipInset}% round 24px)\` }}
+
+// 2. Section-over-section sticky stack (NO overflow-hidden or transform on parent!)
+<div className="space-y-6">
+  <div className="sticky top-20 z-10" style={{ transform: \`scale(\${baseScale})\` }}>Layer 01</div>
+  <div className="relative z-20">Layer 02 slides up over Layer 01</div>
+</div>
+
+// 3. Scroll-linked SVG stroke path
+<path strokeDasharray={560} strokeDashoffset={560 * (1 - strokeProgress)} />`;
 
 function clamp(n: number, min: number, max: number) {
   return Math.max(min, Math.min(max, n));
@@ -12,6 +25,9 @@ export function ScrollChoreography() {
   const [expandP, setExpandP] = useState(0);
   const [stackP, setStackP] = useState(0);
   const [strokeP, setStrokeP] = useState(0);
+  const [brokenStack, setBrokenStack] = useState(false);
+  const [showCode, setShowCode] = useState(false);
+  const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -90,10 +106,43 @@ export function ScrollChoreography() {
               Scroll through to see an expanding frame, a real section-over-section parallax stack, and a dedicated SVG stroke draw.
             </p>
           </div>
-          <span className="rounded-full border border-[var(--border-strong)] bg-[var(--bg)] px-3.5 py-1.5 font-mono text-xs font-semibold tabular-nums text-[var(--accent)]">
-            {Math.round(stackP * 100)}% stack
-          </span>
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="rounded-full border border-[var(--border-strong)] bg-[var(--bg)] px-3.5 py-1.5 font-mono text-xs font-semibold tabular-nums text-[var(--accent)]">
+              {Math.round(stackP * 100)}% stack
+            </span>
+            <button
+              type="button"
+              onClick={() => setShowCode((v) => !v)}
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg)] px-3.5 py-1.5 text-xs font-semibold text-[var(--ink)] transition-colors hover:border-[var(--accent)]"
+            >
+              <Code size={14} weight="bold" />
+              {showCode ? 'Hide snippet' : 'View snippet'}
+            </button>
+          </div>
         </div>
+
+        {showCode && (
+          <div className="mt-5 overflow-hidden rounded-2xl border border-[var(--border-strong)] bg-[var(--bg)]">
+            <div className="flex items-center justify-between border-b border-[var(--border)] px-4 py-2">
+              <span className="font-mono text-[10px] text-[var(--ink-faint)]">ScrollChoreography.tsx</span>
+              <button
+                type="button"
+                onClick={async () => {
+                  await navigator.clipboard.writeText(SCROLL_SNIPPET);
+                  setCopied(true);
+                  setTimeout(() => setCopied(false), 1500);
+                }}
+                className="inline-flex cursor-pointer items-center gap-1 rounded-full bg-[var(--accent)] px-3 py-1 text-[10px] font-semibold text-white"
+              >
+                {copied ? <Check size={11} weight="bold" /> : <Copy size={11} />}
+                {copied ? 'Copied' : 'Copy'}
+              </button>
+            </div>
+            <pre className="overflow-x-auto p-5 font-mono text-xs leading-relaxed text-[var(--ink)]">
+              {SCROLL_SNIPPET}
+            </pre>
+          </div>
+        )}
 
         {/* 1. Expanding / Contracting Section Frame */}
         <div className="mt-10">
@@ -134,37 +183,77 @@ export function ScrollChoreography() {
           </div>
         </div>
 
-        {/* 2. REAL Section-Over-Section Sticky Parallax Stack (zero overflow/transform on parent) */}
-        <div ref={stackRef} className="mt-14 space-y-6 pb-4">
-          <div
-            style={{
-              transform: `scale(${baseScale.toFixed(4)})`,
-              opacity: baseOpacity.toFixed(3),
-              transformOrigin: 'top center',
-            }}
-            className="sticky top-20 z-10 rounded-3xl border border-[var(--border-strong)] bg-[var(--bg)] p-7 shadow-lg will-change-transform sm:p-11"
-          >
-            <p className="font-mono text-[11px] font-semibold text-[var(--accent)]">
-              LAYER 01 (PINNED BASE)
-            </p>
-            <h3 className="font-display mt-2.5 text-2xl leading-[1.08] font-extrabold tracking-tight sm:text-4xl">
-              This section stays pinned while the next slides up over it.
-            </h3>
-            <p className="mt-3 max-w-lg text-xs leading-relaxed text-[var(--ink-muted)] sm:text-sm">
-              Zero transform or overflow-hidden on its parent container, so position: sticky holds cleanly while it gently scales back for depth.
-            </p>
+        {/* 2. REAL Section-Over-Section Sticky Parallax Stack (with Broken vs Fixed toggle) */}
+        <div className="mt-14">
+          <div className="mb-3.5 flex flex-wrap items-center justify-between gap-3">
+            <span className="text-xs font-medium text-[var(--ink-muted)]">
+              Compare how an ancestor transform silently breaks sticky stacking:
+            </span>
+            <div className="inline-flex rounded-full border border-[var(--border)] bg-[var(--surface-subtle)] p-1">
+              <button
+                type="button"
+                onClick={() => setBrokenStack(false)}
+                className={`cursor-pointer rounded-full px-3 py-1 text-xs font-semibold transition-colors ${
+                  !brokenStack ? 'bg-[var(--surface)] text-[var(--ink)] shadow-xs' : 'text-[var(--ink-muted)]'
+                }`}
+              >
+                Fixed (sticky holds)
+              </button>
+              <button
+                type="button"
+                onClick={() => setBrokenStack(true)}
+                className={`cursor-pointer rounded-full px-3 py-1 text-xs font-semibold transition-colors ${
+                  brokenStack ? 'bg-red-600 text-white shadow-xs' : 'text-[var(--ink-muted)]'
+                }`}
+              >
+                Broken (transform parent)
+              </button>
+            </div>
           </div>
 
-          <div className="relative z-20 rounded-3xl border border-[var(--accent)]/50 bg-[#0f0f11] p-7 text-[#f4f3ee] shadow-2xl sm:p-11">
-            <p className="font-mono text-[11px] font-semibold text-[#ff5941]">
-              LAYER 02 (SLIDING SHEET)
-            </p>
-            <h3 className="font-display mt-2.5 text-2xl leading-[1.08] font-extrabold tracking-tight sm:text-4xl">
-              Real section-over-section parallax stacking.
-            </h3>
-            <p className="mt-3 max-w-lg text-xs leading-relaxed text-[#a1a09a] sm:text-sm">
-              Same editorial rhythm you see on flagship marketing sites: crisp solid surface, hairline rim, and real physical overlap as you scroll.
-            </p>
+          <div
+            ref={stackRef}
+            style={brokenStack ? { transform: 'translateZ(0)' } : undefined}
+            className="space-y-6 pb-4"
+          >
+            <div
+              style={{
+                transform: brokenStack ? 'none' : `scale(${baseScale.toFixed(4)})`,
+                opacity: brokenStack ? 1 : baseOpacity.toFixed(3),
+                transformOrigin: 'top center',
+              }}
+              className={`rounded-3xl border p-7 shadow-lg will-change-transform sm:p-11 ${
+                brokenStack
+                  ? 'relative border-red-500/45 bg-[var(--bg)]'
+                  : 'sticky top-20 z-10 border-[var(--border-strong)] bg-[var(--bg)]'
+              }`}
+            >
+              <p className={`font-mono text-[11px] font-semibold ${brokenStack ? 'text-red-500' : 'text-[var(--accent)]'}`}>
+                {brokenStack ? 'LAYER 01 (BROKEN: PARENT HAS TRANSFORM)' : 'LAYER 01 (PINNED BASE)'}
+              </p>
+              <h3 className="font-display mt-2.5 text-2xl leading-[1.08] font-extrabold tracking-tight sm:text-4xl">
+                {brokenStack
+                  ? 'Scrolls away instead of pinning cleanly.'
+                  : 'This section stays pinned while the next slides up over it.'}
+              </h3>
+              <p className="mt-3 max-w-lg text-xs leading-relaxed text-[var(--ink-muted)] sm:text-sm">
+                {brokenStack
+                  ? 'Because the wrapper applies transform: translateZ(0), position: sticky breaks silently and Layer 02 never overlaps it.'
+                  : 'Zero transform or overflow-hidden on its parent container, so position: sticky holds cleanly while it gently scales back for depth.'}
+              </p>
+            </div>
+
+            <div className="relative z-20 rounded-3xl border border-[var(--accent)]/50 bg-[#0f0f11] p-7 text-[#f4f3ee] shadow-2xl sm:p-11">
+              <p className="font-mono text-[11px] font-semibold text-[#ff5941]">
+                LAYER 02 (SLIDING SHEET)
+              </p>
+              <h3 className="font-display mt-2.5 text-2xl leading-[1.08] font-extrabold tracking-tight sm:text-4xl">
+                Real section-over-section parallax stacking.
+              </h3>
+              <p className="mt-3 max-w-lg text-xs leading-relaxed text-[#a1a09a] sm:text-sm">
+                Same editorial rhythm you see on flagship marketing sites: crisp solid surface, hairline rim, and real physical overlap as you scroll.
+              </p>
+            </div>
           </div>
         </div>
 

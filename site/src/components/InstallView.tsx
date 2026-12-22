@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { AgentIcon } from './AgentIcon';
 
 const AGENTS = [
-  { id: 'antigravity', name: 'Antigravity', sub: 'Google DeepMind IDE', projectPath: './.agents/skills/craftmotion', globalPath: '~/.gemini/config/skills/craftmotion', projectCmd: 'npx craftmotion', globalCmd: 'npx craftmotion --global' },
+  { id: 'antigravity', name: 'Antigravity', sub: 'Google DeepMind IDE', projectPath: './.agents/skills/craftmotion', globalPath: '~/.gemini/config/skills/craftmotion', projectCmd: 'npx skills add rakhaviantoni/craftmotion -a antigravity', globalCmd: 'npx skills add rakhaviantoni/craftmotion -a antigravity -g' },
   { id: 'claude-code', name: 'Claude Code', sub: 'Anthropic CLI', projectPath: './.claude/skills/craftmotion', globalPath: '~/.claude/skills/craftmotion', projectCmd: 'npx skills add rakhaviantoni/craftmotion -a claude-code', globalCmd: 'npx skills add rakhaviantoni/craftmotion -a claude-code -g' },
   { id: 'cursor', name: 'Cursor', sub: 'AI code editor', projectPath: './.cursor/skills/craftmotion', globalPath: '~/.cursor/skills/craftmotion', projectCmd: 'npx skills add rakhaviantoni/craftmotion -a cursor', globalCmd: 'npx skills add rakhaviantoni/craftmotion -a cursor -g' },
   { id: 'codex', name: 'Codex', sub: 'OpenAI CLI', projectPath: './.codex/skills/craftmotion', globalPath: '~/.codex/skills/craftmotion', projectCmd: 'npx skills add rakhaviantoni/craftmotion -a codex', globalCmd: 'npx skills add rakhaviantoni/craftmotion -a codex -g' },
@@ -57,9 +57,9 @@ export function InstallView({ initialTab = 'installers' }: { initialTab?: 'insta
       {tab === 'installers' && (
         <div className="mt-6 space-y-4">
           {[
-            { title: 'skills.sh (recommended)', desc: 'Installs cleanly across Antigravity, Claude Code, Cursor, Codex, and Gemini CLI.', command: 'npx skills add rakhaviantoni/craftmotion' },
-            { title: 'craftmotion CLI', desc: 'Install locally into the current repository.', command: 'npx craftmotion' },
-            { title: 'Starter DESIGN.md', desc: 'Drop a brand-direction template into your repo root.', command: 'npx craftmotion --design' },
+            { title: 'skills.sh (recommended)', desc: 'Installs cleanly across Antigravity, Claude Code, Cursor, Codex, Gemini CLI, and OpenCode.', command: 'npx skills add rakhaviantoni/craftmotion' },
+            { title: 'Global install', desc: 'Make craftmotion available across every repository on your machine.', command: 'npx skills add rakhaviantoni/craftmotion -g' },
+            { title: 'Starter DESIGN.md', desc: 'Download the brand-direction template into your repo root.', command: 'curl -o DESIGN.md https://raw.githubusercontent.com/rakhaviantoni/craftmotion/main/skills/craftmotion/references/DESIGN.example.md' },
           ].map((row) => (
             <div key={row.command} className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6">
               <h2 className="font-display text-lg font-bold">{row.title}</h2>
