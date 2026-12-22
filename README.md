@@ -31,7 +31,7 @@ Open [rakhaviantoni.github.io/craftmotion](https://rakhaviantoni.github.io/craft
 - **8 draggable before/after curtains** across Landing Hero, Pricing Cards, Dashboard, Sign-in Form, Navigation, Empty States, Alerts, and Approval Receipts (pointer + keyboard `ArrowLeft`/`ArrowRight`).
 - **Interactive Sandbox** with a `Side by side / Drag curtain` toggle comparing broken vs fixed motion physics, portaled table dropdowns, sticky columns, and accessible confirm dialogs.
 - **SVG Cubic-Bezier Easing Visualizer** with live curve slope inspector, control handles, race tracks, token copy, and reduced-motion toggle.
-- **16 live interactive pattern demos** across Transitions, Hero, Buttons, Scroll, and Overlays (each card renders a live animated mini-stage and opens a working modal with copyable code).
+- **19 live interactive pattern demos** across Transitions, Hero, Buttons, Scroll, and Overlays (each card renders a live animated mini-stage and opens a working modal with copyable code).
 - **Live `DESIGN.md` Generator** with real font-loaded pairings (`Cabinet Grotesk`, `Instrument Serif`, `Fraunces`), custom color picker + presets, 3 structurally different hero layouts, replay button, and light/dark preview toggle.
 - **Interactive Mandatory Delivery Gate** checklist that exports a copyable `PASS / FAIL` markdown report for PRs and agent chats.
 - **Portaled navbar dropdowns & mobile drawer** plus official inline SVG icons for **Claude Code**, **Codex**, **Cursor**, **Gemini CLI**, **Antigravity**, and **OpenCode**.
@@ -111,12 +111,12 @@ curl -o craftmotion.md https://raw.githubusercontent.com/rakhaviantoni/craftmoti
 11 curated non-slop categories inside [SKILL.md](skills/craftmotion/SKILL.md):
 
 1. **Page transitions** (Fade Entry, Clip Reveal, Curtain Lift, Color Stack, Diagonal Clip Reveal, Logo Cover)
-2. **Navigations** (Minimal Top Morph, Portaled Dropdowns, Right-Side Mobile Drawer, Layered Drawer, Page Drop)
-3. **Hero sections** (Bold Typography Reveal, Expanding Media Frame, Minimal Hero Reveal, Shrinking Hero, Masked Hover List)
-4. **Buttons & controls** (Rollover + Arrow Shift, Editorial Link Sweep, Portaled Select Dropdown, Segmented Pill Switch, Tactile Press Scale)
+2. **Navigations** (Minimal Top Morph, Portaled Dropdowns, Right-Side Mobile Drawer, Command Palette `Cmd+K`, Layered Drawer, Page Drop)
+3. **Hero sections** (Bold Typography Reveal, Expanding Media Frame, Minimal Hero Reveal, Shrinking Hero, Masked Hover List, 3D Tilt Media Card)
+4. **Buttons & controls** (Rollover + Arrow Shift, Editorial Link Sweep, Portaled Select Dropdown, Segmented Pill Switch, Tactile Press Scale, Toast Stack)
 5. **Features & services** (Folding Rows `0fr -> 1fr`, Hover List, Stacking Cards, Playing Cards, Notepad Cards)
 6. **How it works** (Sticky Narrative List, Stacking Cards, Dial, Spotlight, Staircase, Tilted Cards)
-7. **Scroll animations** (Up / Clip / Diagonal Scroll Reveal, Reading Progress Rail, Staggered List Entry, Expanding Card, Parallax Hero)
+7. **Scroll animations** (Up / Clip / Diagonal Scroll Reveal, Expanding / Contracting Frame, Section-Over-Section Sticky Stack, Curling Scroll Stroke Path, Reading Progress Rail, Staggered List Entry)
 8. **Image sections** (Flexible Image Trio, Zoom Reveal, Floating Gallery, Exploding Grid, Edge to Edge)
 9. **Comparisons & proof** (Draggable Split Curtain, Two-in-One Comparison Panel, Clip Reveal, Masked Panels, Diagonal Slider)
 10. **Preloaders** (*Purpose Gate: media-heavy sites only*: Curtain Lift Preloader, Sliced Letters, Gradient Sweep)

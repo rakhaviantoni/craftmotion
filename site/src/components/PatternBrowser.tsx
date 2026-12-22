@@ -71,7 +71,7 @@ export function PatternBrowser() {
           Interactive pattern catalog
         </h2>
         <p className="mt-2.5 max-w-xl text-sm text-[var(--ink-muted)] sm:text-base">
-          Click any pattern to open a live working demo in a portaled stage.
+          19 live interactive demos pulled from the 11-category catalog inside SKILL.md. Click any card to test it and copy the snippet.
         </p>
 
         <div className="mt-6 flex flex-wrap gap-2">
