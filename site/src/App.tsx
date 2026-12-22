@@ -13,10 +13,10 @@ import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { BeforeAfterPillars } from './components/BeforeAfterPillars';
 import { CommunityStage } from './components/CommunityStage';
+import { DesignGenerator } from './components/DesignGenerator';
 import { EasingVisualizer } from './components/EasingVisualizer';
 import { InstallView } from './components/InstallView';
 import { PatternBrowser } from './components/PatternBrowser';
-import { SelectDropdown } from './components/SelectDropdown';
 import { ShowcaseGallery } from './components/ShowcaseGallery';
 import { SplitCurtain } from './components/SplitCurtain';
 
@@ -54,18 +54,8 @@ export function App() {
   const [theme, setTheme] = useState<'dark' | 'light'>('dark');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [copiedCmd, setCopiedCmd] = useState(false);
-  const [copiedDesign, setCopiedDesign] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [progress, setProgress] = useState(0);
-
-  // DESIGN.md generator state
-  const [genName, setGenName] = useState('My Studio');
-  const [genAccent, setGenAccent] = useState('#ff5941 (coral terracotta)');
-  const [genFont, setGenFont] = useState('Cabinet Grotesk + Switzer + JetBrains Mono');
-  const [genHero, setGenHero] = useState('Bold Typography Reveal + Expanding Card');
-  const [genTab, setGenTab] = useState<'preview' | 'markdown'>('preview');
-
-  const accentHex = genAccent.match(/#[0-9a-fA-F]{3,6}/)?.[0] ?? '#ff5941';
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
@@ -98,24 +88,6 @@ export function App() {
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
   }, [mobileMenuOpen]);
-
-  const designMd = `# DESIGN.md
-
-## Brand
-- Product: ${genName || 'My Studio'}
-- Typography: ${genFont}
-- Accent: ${genAccent}
-
-## Signature Motion
-- Hero: ${genHero}
-- Buttons: Rollover and Arrow Shift
-- Accordions: CSS Grid 0fr -> 1fr
-- Overlays and dropdowns: Portaled to document.body
-
-## Rules
-- GPU-only motion (transform, opacity, clip-path)
-- Light and dark parity + prefers-reduced-motion
-- Zero fake metrics or unprompted gradients`;
 
   async function copyInstall() {
     await navigator.clipboard.writeText('npx skills add rakhaviantoni/craftmotion');
@@ -269,145 +241,7 @@ export function App() {
 
           <PatternBrowser />
 
-          {/* DESIGN.MD GENERATOR */}
-          <section id="generator" className="border-b border-[var(--border)] bg-[var(--surface)]">
-            <div className="mx-auto max-w-[1220px] px-5 py-20 sm:border-x sm:border-[var(--border)] sm:px-10 lg:px-14">
-              <div className="flex flex-wrap items-end justify-between gap-4">
-                <div>
-                  <h2 className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">
-                    DESIGN.md Generator
-                  </h2>
-                  <p className="mt-2 max-w-xl text-sm text-[var(--ink-muted)]">
-                    Define your brand taste once. craftmotion enforces the motion engineering and quality gates.
-                  </p>
-                </div>
-                <button
-                  type="button"
-                  onClick={async () => {
-                    await navigator.clipboard.writeText(designMd);
-                    setCopiedDesign(true);
-                    setTimeout(() => setCopiedDesign(false), 1500);
-                  }}
-                  className="btn-roll h-10 rounded-full bg-[var(--accent)] px-5 text-xs font-semibold text-white"
-                >
-                  {copiedDesign ? 'Copied' : 'Copy DESIGN.md'}
-                </button>
-              </div>
-
-              <div className="mt-8 grid gap-6 lg:grid-cols-2">
-                <div className="space-y-4">
-                  <div>
-                    <label className="mb-1.5 block text-xs font-medium text-[var(--ink-muted)]">Product name</label>
-                    <input
-                      value={genName}
-                      onChange={(e) => setGenName(e.target.value)}
-                      className="w-full rounded-xl border border-[var(--border-strong)] bg-[var(--bg)] px-3.5 py-2.5 text-xs text-[var(--ink)]"
-                    />
-                  </div>
-                  <div>
-                    <label className="mb-1.5 block text-xs font-medium text-[var(--ink-muted)]">Typography pairing</label>
-                    <SelectDropdown
-                      ariaLabel="Typography pairing"
-                      value={genFont}
-                      onChange={setGenFont}
-                      options={[
-                        'Cabinet Grotesk + Switzer + JetBrains Mono',
-                        'Instrument Serif + General Sans + JetBrains Mono',
-                        'Fraunces + Geist + IBM Plex Mono',
-                      ]}
-                    />
-                  </div>
-                  <div>
-                    <label className="mb-1.5 block text-xs font-medium text-[var(--ink-muted)]">Single signature accent</label>
-                    <input
-                      value={genAccent}
-                      onChange={(e) => setGenAccent(e.target.value)}
-                      className="w-full rounded-xl border border-[var(--border-strong)] bg-[var(--bg)] px-3.5 py-2.5 text-xs text-[var(--ink)]"
-                    />
-                  </div>
-                  <div>
-                    <label className="mb-1.5 block text-xs font-medium text-[var(--ink-muted)]">Hero reveal pattern</label>
-                    <SelectDropdown
-                      ariaLabel="Hero reveal pattern"
-                      value={genHero}
-                      onChange={setGenHero}
-                      options={[
-                        'Bold Typography Reveal + Expanding Card',
-                        'Minimal Hero Reveal',
-                        'Shrinking Hero',
-                      ]}
-                    />
-                  </div>
-                </div>
-                <div className="flex flex-col overflow-hidden rounded-2xl border border-[var(--border-strong)] bg-[var(--bg)]">
-                  <div className="flex items-center justify-between border-b border-[var(--border)] px-4 py-2.5">
-                    <div className="inline-flex rounded-full border border-[var(--border)] bg-[var(--surface)] p-0.5">
-                      {(['preview', 'markdown'] as const).map((t) => (
-                        <button
-                          key={t}
-                          type="button"
-                          onClick={() => setGenTab(t)}
-                          className={`cursor-pointer rounded-full px-3 py-1 text-[11px] font-semibold capitalize transition-colors ${
-                            genTab === t ? 'bg-[var(--accent)] text-white' : 'text-[var(--ink-muted)] hover:text-[var(--ink)]'
-                          }`}
-                        >
-                          {t}
-                        </button>
-                      ))}
-                    </div>
-                    <span className="font-mono text-[10px] text-[var(--ink-faint)]">
-                      {genTab === 'preview' ? 'Live output' : 'DESIGN.md'}
-                    </span>
-                  </div>
-
-                  {genTab === 'preview' ? (
-                    <div className="flex flex-1 flex-col justify-between bg-[#0f0f11] p-6 text-[#f4f3ee] sm:p-7">
-                      <div className="flex items-center justify-between border-b border-white/10 pb-3.5">
-                        <span className="font-display flex items-center gap-2 text-sm font-extrabold">
-                          <span
-                            className="inline-block h-2.5 w-2.5 rounded-full"
-                            style={{ backgroundColor: accentHex }}
-                          />
-                          {genName || 'My Studio'}
-                        </span>
-                        <span className="font-mono text-[10px] text-[#a1a09a]">
-                          {genFont.split('+')[0].trim()}
-                        </span>
-                      </div>
-
-                      <div className="my-6">
-                        <p className="font-display text-2xl leading-[1.05] font-extrabold tracking-tight sm:text-3xl">
-                          Crafted interfaces for{' '}
-                          <span style={{ color: accentHex }}>
-                            {genName || 'your product'}.
-                          </span>
-                        </p>
-                        <p className="mt-2.5 text-xs leading-relaxed text-[#a1a09a]">
-                          Hero pattern: {genHero}
-                        </p>
-                      </div>
-
-                      <div className="flex flex-wrap items-center gap-2.5">
-                        <span
-                          className="inline-flex h-9 items-center rounded-full px-4 text-xs font-semibold text-white"
-                          style={{ backgroundColor: accentHex }}
-                        >
-                          Get started
-                        </span>
-                        <span className="inline-flex h-9 items-center rounded-full border border-white/20 px-4 text-xs font-medium text-[#f4f3ee]">
-                          View specs
-                        </span>
-                      </div>
-                    </div>
-                  ) : (
-                    <pre className="flex-1 overflow-x-auto p-6 font-mono text-xs leading-relaxed">
-                      {designMd}
-                    </pre>
-                  )}
-                </div>
-              </div>
-            </div>
-          </section>
+          <DesignGenerator />
 
           {/* FAQ */}
           <section id="faq" className="border-b border-[var(--border)] bg-[var(--bg)]">
