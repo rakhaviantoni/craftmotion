@@ -1033,12 +1033,14 @@
           <a class="editorial-link" href="#easing">Easing</a>
           <a class="editorial-link" href="#catalog">Patterns</a>
           <a class="editorial-link" href="#gate">Delivery Gate</a>
-          <a class="editorial-link" href="#generator">DESIGN.md</a>
+          <a class="editorial-link" href="install.html">Install</a>
         </nav>
 
         <div class="nav-actions">
-          <button class="chip-btn" id="reducedToggle" type="button">Reduced motion</button>
-          <button class="chip-btn" id="themeToggle" type="button">Light</button>
+          <button class="chip-btn" id="themeToggle" type="button" aria-label="Toggle light and dark theme" style="width: 34px; height: 34px; padding: 0; display: inline-flex; align-items: center; justify-content: center"></button>
+          <a class="chip-btn" href="https://github.com/rakhaviantoni/craftmotion" target="_blank" rel="noreferrer" aria-label="craftmotion on GitHub" style="width: 34px; height: 34px; padding: 0; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; color: var(--ink)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/></svg>
+          </a>
         </div>
       </div>
     </header>
@@ -1078,6 +1080,10 @@
           <code class="font-mono">npx skills add rakhaviantoni/craftmotion</code>
           <button class="cmd-copy" id="copyInstall" type="button">Copy</button>
         </div>
+        <p style="margin: 12px 0 0; font-size: 13px; color: var(--ink-muted)">
+          Need plugins or other agents?
+          <a class="editorial-link" href="install.html" style="color: var(--ink); font-weight: 600">Install craftmotion</a>
+        </p>
       </div>
     </section>
 
@@ -1131,7 +1137,8 @@
               Identical distance and duration. Hit Replay to feel why custom curves replace generic CSS ease.
             </p>
           </div>
-          <div style="display: flex; gap: 10px; flex-wrap: wrap">
+          <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center">
+            <button class="chip-btn" id="reducedToggle" type="button">Simulate reduced motion</button>
             <button class="btn-premium secondary" id="copyTokens" type="button">Copy CSS tokens</button>
             <button class="btn-premium accent" id="replayEasing" type="button">Replay curves</button>
           </div>
@@ -1288,16 +1295,59 @@
       </div>
     </section>
 
+    <!-- Community Stage -->
+    <section class="band">
+      <div class="frame band-pad">
+        <div class="scroll-reveal" style="border: 1px solid var(--border-strong); background: var(--surface); border-radius: 24px; padding: 40px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px">
+          <div style="max-width: 560px">
+            <h2 class="section-title font-display" style="font-size: clamp(1.7rem, 3vw, 2.3rem)">Built in the open with developers who care about feel</h2>
+            <p class="section-desc" style="margin-top: 8px">
+              Found a motion failure mode, a cleaner CSS primitive, or a pattern worth sharing? Open an issue or send a pull request on GitHub.
+            </p>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 12px">
+            <a class="btn-premium accent" href="https://github.com/rakhaviantoni/craftmotion/issues" target="_blank" rel="noreferrer">
+              <span class="roll-mask"><span class="roll-a">Contribute a pattern</span><span class="roll-b" aria-hidden="true">Contribute a pattern</span></span>
+            </a>
+            <a class="btn-premium secondary" href="install.html?tab=single">
+              <span class="roll-mask"><span class="roll-a">Single file</span><span class="roll-b" aria-hidden="true">Single file</span></span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <footer>
       <div class="frame" style="border-color: rgba(244, 243, 238, 0.08)">
-        <div class="footer-top">
+        <div class="footer-top" style="display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 32px">
           <div>
             <p class="font-display" style="margin: 0; font-size: 20px; font-weight: 800">craftmotion</p>
-            <p style="margin: 6px 0 0; font-size: 13px; color: #a1a09a">Motion and layout craft for AI coding agents. MIT licensed.</p>
+            <p style="margin: 8px 0 18px; max-width: 280px; font-size: 13px; line-height: 1.6; color: #a1a09a">Motion and layout craft for AI coding agents. MIT licensed.</p>
+            <div style="display: inline-flex; align-items: center; gap: 10px; padding: 8px 8px 8px 14px; border-radius: 999px; border: 1px solid rgba(244, 243, 238, 0.16); background: rgba(255, 255, 255, 0.04); font-size: 11.5px">
+              <code class="font-mono" style="color: #f4f3ee">npx skills add rakhaviantoni/craftmotion</code>
+              <button id="footerCopyInstall" type="button" style="cursor: pointer; border: 0; background: #ff5941; color: #fff; font-size: 11px; font-weight: 600; padding: 5px 11px; border-radius: 999px">Copy</button>
+            </div>
           </div>
-          <div style="display: flex; gap: 22px; align-items: center; font-size: 13px">
+          <div style="display: flex; flex-direction: column; gap: 10px; font-size: 13px">
+            <strong style="font-size: 11px; font-family: 'JetBrains Mono', monospace; color: #6f6e69; margin-bottom: 4px">PLAYGROUND</strong>
+            <a href="#sandbox" style="color: #a1a09a; text-decoration: none">Before and After</a>
+            <a href="#easing" style="color: #a1a09a; text-decoration: none">Easing Curves</a>
+            <a href="#catalog" style="color: #a1a09a; text-decoration: none">Pattern Catalog</a>
+            <a href="#gate" style="color: #a1a09a; text-decoration: none">Delivery Gate</a>
+            <a href="#generator" style="color: #a1a09a; text-decoration: none">DESIGN.md Generator</a>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 10px; font-size: 13px">
+            <strong style="font-size: 11px; font-family: 'JetBrains Mono', monospace; color: #6f6e69; margin-bottom: 4px">INSTALL</strong>
+            <a href="install.html?tab=installers" style="color: #a1a09a; text-decoration: none">Installers &amp; CLI</a>
+            <a href="install.html?tab=plugins" style="color: #a1a09a; text-decoration: none">Plugins &amp; Agents</a>
+            <a href="install.html?tab=single" style="color: #a1a09a; text-decoration: none">Single file</a>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 10px; font-size: 13px">
+            <strong style="font-size: 11px; font-family: 'JetBrains Mono', monospace; color: #6f6e69; margin-bottom: 4px">RESOURCES</strong>
             <a href="https://github.com/rakhaviantoni/craftmotion" target="_blank" rel="noreferrer" style="color: #f4f3ee; text-decoration: none">GitHub</a>
             <a href="https://skills.sh/rakhaviantoni/craftmotion" target="_blank" rel="noreferrer" style="color: #a1a09a; text-decoration: none">skills.sh</a>
+            <a href="https://github.com/rakhaviantoni/craftmotion/issues" target="_blank" rel="noreferrer" style="color: #a1a09a; text-decoration: none">Issues</a>
+            <a href="#faq" style="color: #a1a09a; text-decoration: none">FAQ</a>
           </div>
         </div>
         <div class="footer-wordmark font-display">CRAFTMOTION</div>
@@ -1426,11 +1476,27 @@
       );
       document.querySelectorAll('.scroll-reveal').forEach((el) => io.observe(el));
 
+      const SUN_ICON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
+      const MOON_ICON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+      function renderThemeIcon() {
+        themeToggle.innerHTML = root.getAttribute('data-theme') === 'dark' ? SUN_ICON : MOON_ICON;
+      }
+      renderThemeIcon();
+
       themeToggle.addEventListener('click', () => {
         const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
         root.setAttribute('data-theme', next);
-        themeToggle.textContent = next === 'dark' ? 'Light' : 'Dark';
+        renderThemeIcon();
       });
+
+      const footerCopyBtn = document.getElementById('footerCopyInstall');
+      if (footerCopyBtn) {
+        footerCopyBtn.addEventListener('click', async () => {
+          await navigator.clipboard.writeText('npx skills add rakhaviantoni/craftmotion');
+          footerCopyBtn.textContent = 'Copied';
+          setTimeout(() => (footerCopyBtn.textContent = 'Copy'), 1600);
+        });
+      }
 
       reducedToggle.addEventListener('click', () => {
         const on = root.getAttribute('data-reduced') === 'true';
