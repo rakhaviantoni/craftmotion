@@ -14,7 +14,6 @@
 
 [Live Playground](https://rakhaviantoni.github.io/craftmotion/) / [Install](#install) / [Before &amp; After](#before-and-after) / [Patterns](#pattern-catalog) / [Delivery Gate](#delivery-gate) / [FAQ](#faq)
 
-[![skills.sh](https://skills.sh/b/rakhaviantoni/craftmotion?style=flat-square)](https://skills.sh/rakhaviantoni/craftmotion)
 [![MIT license](https://img.shields.io/badge/license-MIT-c45d3c?style=flat-square)](LICENSE)
 [![Agents](https://img.shields.io/badge/agents-Antigravity%20%7C%20Claude%20%7C%20Cursor%20%7C%20Codex%20%7C%20Gemini%20%7C%20OpenCode-171614?style=flat-square)](#install)
 
