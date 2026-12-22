@@ -26,15 +26,15 @@
 
 ## What's inside the live playground
 
-Open [craftmotion.rakhaviantoni.com](https://craftmotion.rakhaviantoni.com/) to test everything directly in the browser:
+Open [craftmotion.rakhaviantoni.com](https://craftmotion.rakhaviantoni.com/) to explore everything directly in the browser:
 
-- **8 draggable before/after curtains** across Landing Hero, Pricing Cards, Dashboard, Sign-in Form, Navigation, Empty States, Alerts, and Approval Receipts (pointer + keyboard `ArrowLeft`/`ArrowRight`).
-- **Interactive Sandbox** with a `Side by side / Drag curtain` toggle comparing broken vs fixed motion physics, portaled table dropdowns, sticky columns, and accessible confirm dialogs.
-- **SVG Cubic-Bezier Easing Visualizer** with live curve slope inspector, control handles, race tracks, token copy, and reduced-motion toggle.
-- **19 live interactive pattern demos** across Transitions, Hero, Buttons, Scroll, and Overlays (each card renders a live animated mini-stage and opens a working modal with copyable code).
-- **Live `DESIGN.md` Generator** with real font-loaded pairings (`Cabinet Grotesk`, `Instrument Serif`, `Fraunces`), custom color picker + presets, 3 structurally different hero layouts, replay button, and light/dark preview toggle.
-- **Interactive Mandatory Delivery Gate** checklist that exports a copyable `PASS / FAIL` markdown report for PRs and agent chats.
-- **Portaled navbar dropdowns & mobile drawer** plus official inline SVG icons for **Claude Code**, **Codex**, **Cursor**, **Gemini CLI**, **Antigravity**, and **OpenCode**.
+- **8 draggable before/after comparisons** across heroes, pricing, dashboards, sign-in forms, navigation, empty states, alerts, and status receipts.
+- **Interactive sandbox** to test hover physics, table menus, sticky layouts, and confirmation dialogs side by side or with a drag slider.
+- **Easing visualizer** comparing custom motion curves against browser defaults, with live slope previews and reduced-motion simulation.
+- **19 interactive pattern demos** you can preview, replay, and copy across transitions, heroes, buttons, scroll, and overlays.
+- **Live `DESIGN.md` builder** with real font pairings, a custom color picker, three distinct hero layouts, and light/dark preview switching.
+- **Delivery checklist** to verify every quality rule before shipping and copy a clean summary report.
+- **Quick navigation** with floating scroll morphing, instant keyboard jump (`Cmd+K`), and agent-specific install guides.
 
 ## All-in-one coverage
 
