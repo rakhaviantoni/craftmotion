@@ -183,26 +183,26 @@ export function ScrollChoreography() {
         <div
           ref={expandBgRef}
           style={{ clipPath: 'inset(14% 22% round 30px)' }}
-          className="absolute inset-0 bg-[#0f0f11]/88 backdrop-blur-md will-change-[clip-path]"
+          className="absolute inset-0 border-y border-[var(--border-strong)] bg-[var(--surface)]/92 backdrop-blur-md will-change-[clip-path]"
         />
-        <div className="relative z-10 mx-auto max-w-2xl px-6 text-center text-[#f4f3ee]">
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 font-mono text-[11px] text-[#ff5941]">
+        <div className="relative z-10 mx-auto max-w-2xl px-6 text-center text-[var(--ink)]">
+          <span className="inline-flex items-center gap-2 rounded-full border border-[var(--accent)]/35 bg-[var(--accent-soft)] px-3 py-1 font-mono text-[11px] font-medium text-[var(--accent)]">
             <GitBranch size={13} weight="bold" />
             Design System v2.4
           </span>
           <h3 className="font-display mt-5 text-3xl leading-[1.04] font-extrabold tracking-tight sm:text-5xl">
             From a focused frame to full-bleed immersion.
           </h3>
-          <p className="mx-auto mt-4 max-w-lg text-sm leading-relaxed text-[#a1a09a]">
+          <p className="mx-auto mt-4 max-w-lg text-sm leading-relaxed text-[var(--ink-muted)]">
             Starts as a centered rounded square, expands smoothly edge to edge as you scroll in, and contracts cleanly as you scroll past.
           </p>
           <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
-            <span className="inline-flex h-10 items-center gap-1.5 rounded-full bg-[#ff5941] px-5 text-xs font-semibold text-white">
+            <span className="inline-flex h-10 items-center gap-1.5 rounded-full bg-[var(--accent)] px-5 text-xs font-semibold text-white">
               View changelog
               <ArrowUpRight size={13} weight="bold" />
             </span>
-            <span className="inline-flex h-10 items-center gap-2 rounded-full border border-white/20 px-5 font-mono text-xs text-[#e7e5df]">
-              <FileCode size={14} className="text-[#ff5941]" />
+            <span className="inline-flex h-10 items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--bg)] px-5 font-mono text-xs text-[var(--ink)]">
+              <FileCode size={14} className="text-[var(--accent)]" />
               tokens.css
             </span>
           </div>
