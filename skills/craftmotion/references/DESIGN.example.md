@@ -31,6 +31,24 @@ this file supplies your intentional aesthetic taste.
 - FAQ: (e.g. Folding Rows)
 - Footer: (e.g. Stretching Letters Footer)
 
+## Measured CSS Token Block
+Paste and adjust directly into your global stylesheet:
+
+```css
+:root {
+  --bg: #f6f5f1;
+  --surface: #ffffff;
+  --ink: #0f0f10;
+  --ink-muted: #585753;
+  --border: rgba(15, 15, 16, 0.1);
+  --accent: #e04a33;
+  --radius-card: 16px;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+```
+
 ## Hard Rules for This Repo
 - Zero placeholder metrics or fake customer quotes
 - Zero `transition: all`

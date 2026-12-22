@@ -1,0 +1,6 @@
+{
+  "name": "craftmotion",
+  "version": "1.1.0",
+  "description": "GPU-composited motion patterns, easing curves, anti-slop UI gates, and a scoped PASS/FAIL delivery gate.",
+  "skills": ["skills/craftmotion"]
+}

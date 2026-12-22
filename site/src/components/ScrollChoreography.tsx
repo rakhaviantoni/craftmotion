@@ -2,11 +2,11 @@ import { ArrowUpRight, Check, Code, Copy, FileCode, GitBranch } from '@phosphor-
 import { useEffect, useRef, useState } from 'react';
 import { CompareCurtain } from './CompareCurtain';
 
-const SCROLL_SNIPPET = `// Medium rounded square expanding to full-bleed viewport width on scroll
-const peak = p < 0.5 ? p / 0.5 : 1 - (p - 0.5) / 0.5;
-const insetX = (1 - peak) * 24; // 24% -> 0% -> 24%
-const insetY = (1 - peak) * 14; // 14% -> 0% -> 14%
-const radius = (1 - peak) * 32; // 32px -> 0px -> 32px
+const SCROLL_SNIPPET = `// One-way scroll expand: rounded square -> full-bleed (reverses only when scrolling back up)
+const t = clamp((vh * 0.85 - rect.top) / (vh * 0.55), 0, 1);
+const insetX = (1 - t) * 22; // 22% -> 0%
+const insetY = (1 - t) * 14; // 14% -> 0%
+const radius = (1 - t) * 30; // 30px -> 0px
 bgEl.style.clipPath = \`inset(\${insetY}% \${insetX}% round \${radius}px)\`;`;
 
 function clamp(n: number, min: number, max: number) {
@@ -52,16 +52,14 @@ export function ScrollChoreography() {
       if (!running) return;
       const vh = window.innerHeight || 1;
 
-      // 1. Medium rounded square expanding to full-bleed background and contracting back
+      // 1. One-way expand: rounded square -> full-bleed on scroll down, reverses on scroll back up
       if (expandBandRef.current && expandBgRef.current) {
         const r = expandBandRef.current.getBoundingClientRect();
-        const raw = clamp((vh - r.top) / (vh + r.height), 0, 1);
+        const raw = clamp((vh * 0.85 - r.top) / (vh * 0.55), 0, 1);
         curExpand += (raw - curExpand) * 0.14;
-        // Peak cleanly at 0.5 (center of viewport)
-        const peak = clamp(1 - Math.abs(curExpand - 0.5) / 0.32, 0, 1);
-        const insetX = (1 - peak) * 22;
-        const insetY = (1 - peak) * 14;
-        const radius = (1 - peak) * 30;
+        const insetX = (1 - curExpand) * 22;
+        const insetY = (1 - curExpand) * 14;
+        const radius = (1 - curExpand) * 30;
         expandBgRef.current.style.clipPath = `inset(${insetY.toFixed(2)}% ${insetX.toFixed(2)}% round ${radius.toFixed(1)}px)`;
       }
 
@@ -223,47 +221,48 @@ export function ScrollChoreography() {
         </div>
 
         <CompareCurtain
-          heightClass="h-[290px] sm:h-[310px]"
+          heightClass="h-[300px] sm:h-[320px]"
           beforeLabel="Before (Flat)"
           afterLabel="After (Layered)"
           ariaLabel="Drag to compare flat static scroll against layered parallax scroll"
           before={
-            <div className="flex h-full flex-col justify-center bg-[var(--surface)]/90 p-7 backdrop-blur-sm sm:p-10">
-              <div className="mx-auto w-full max-w-xl space-y-3">
-                <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg)] p-4">
-                  <p className="font-mono text-[10px] text-red-500">BROKEN: STATIC BLOCK</p>
-                  <p className="font-display mt-1 text-lg font-bold text-[var(--ink)]">
-                    Build pipeline scrolls away immediately
+            <div className="flex h-full items-center bg-[var(--surface)]/75 px-6 pt-10 pb-6 backdrop-blur-md sm:px-10">
+              <div className="w-[46%] min-w-[200px] space-y-2.5">
+                <div className="rounded-2xl border border-red-500/30 bg-[var(--bg)]/85 p-4">
+                  <p className="font-mono text-[10px] font-semibold text-red-500">FLAT BLOCK</p>
+                  <p className="font-display mt-1 text-base font-bold text-[var(--ink)] sm:text-lg">
+                    Scrolls away abruptly
                   </p>
                 </div>
-                <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg)] p-4 opacity-80">
-                  <p className="font-mono text-[10px] text-[var(--ink-faint)]">NEXT SECTION</p>
-                  <p className="mt-1 text-xs text-[var(--ink-muted)]">
-                    No overlap, no depth, and abrupt hard edges between sections.
+                <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg)]/75 p-4">
+                  <p className="text-xs leading-relaxed text-[var(--ink-muted)]">
+                    No overlap, no depth, hard horizontal break between sections.
                   </p>
                 </div>
               </div>
             </div>
           }
           after={
-            <div className="relative flex h-full flex-col justify-center bg-[#0f0f11]/88 p-7 text-[#f4f3ee] backdrop-blur-md sm:p-10">
-              <div className="mx-auto w-full max-w-xl">
-                <div className="translate-y-2 scale-[0.94] rounded-2xl border border-white/10 bg-white/[0.04] p-4 opacity-60">
-                  <p className="font-mono text-[10px] text-[#a1a09a]">BUILD PIPELINE (PINNED BASE)</p>
-                  <p className="font-display mt-1 text-base font-bold">Services queued for release</p>
+            <div className="flex h-full items-center justify-end bg-[#0f0f11]/76 px-6 pt-10 pb-6 text-[#f4f3ee] backdrop-blur-md sm:px-10">
+              <div className="w-[46%] min-w-[200px]">
+                <div className="translate-y-2 scale-[0.95] rounded-2xl border border-white/12 bg-white/[0.06] p-3.5 opacity-65">
+                  <p className="font-mono text-[10px] text-[#a1a09a]">PINNED BASE</p>
+                  <p className="font-display mt-0.5 text-sm font-bold">Build pipeline</p>
                 </div>
-                <div className="relative z-10 -mt-5 rounded-2xl border border-[#ff5941]/50 bg-[#17171b] p-5 shadow-2xl">
-                  <div className="flex items-center justify-between">
+                <div className="relative z-10 -mt-4 rounded-2xl border border-[#ff5941]/50 bg-[#17171b]/95 p-4 shadow-2xl">
+                  <div className="flex items-center justify-between gap-2">
                     <span className="font-mono text-[10px] font-semibold text-[#ff5941]">
-                      PRODUCTION (GLIDES OVER)
+                      SLIDES OVER
                     </span>
-                    <span className="rounded-full bg-emerald-500/15 px-2 py-0.5 font-mono text-[10px] text-emerald-400">
-                      Healthy
+                    <span className="rounded-full bg-emerald-500/15 px-2 py-0.5 font-mono text-[9px] text-emerald-400">
+                      Live
                     </span>
                   </div>
-                  <p className="font-display mt-1.5 text-xl font-extrabold">Release v2.4.0 live</p>
-                  <p className="mt-1 text-xs text-[#a1a09a]">
-                    Solid surface glides cleanly over the receding base layer.
+                  <p className="font-display mt-1 text-base font-extrabold sm:text-lg">
+                    Release v2.4.0
+                  </p>
+                  <p className="mt-0.5 text-[11px] text-[#a1a09a]">
+                    Glides cleanly over the receding base.
                   </p>
                 </div>
               </div>

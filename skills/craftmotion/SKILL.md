@@ -46,12 +46,14 @@ One install covers every core frontend craft pillar without juggling separate sk
 6. **Descender-safe masked reveals & zero collisions:**
    - Never wrap tight display headings (`line-height < 1.08`) in bare `overflow: hidden` without bottom clearance (`pb-[0.14em] -mb-[0.14em]`) or descenders (`g, j, p, q, y`) clip.
    - Avoid `position: absolute` badges inside compact cards or hero previews where wrapping titles can collide; place them in normal flex flow (`flex flex-col justify-between`).
+7. **No Placebo Controls:** Every button, toggle, filter pill, or link must perform its real action. Dead `href="#"` targets or empty `onClick={() => {}}` handlers are an automatic `FAIL`.
 
 ### Tier 2 — Purpose Gates (Require an Explicit Reason)
 1. **Preloaders:** Use only on media-heavy sites where assets visibly benefit from staged entry; skip on fast B2B apps.
 2. **Badges, pills & eyebrow labels:** Omit unless they communicate real live state (e.g. `Active`, `Pro`, `Live`, `Expired`).
 3. **Gradients & glassmorphism:** Skip unprompted purple/blue AI gradients and nested frosted cards; use solid neutral surfaces and hairline borders by default.
 4. **Icons:** Use one consistent icon library and weight across the app. Never use emojis as UI icons.
+5. **No Nested Boxes:** Avoid card-inside-card-inside-card border stacking. Flatten hierarchy with generous spacing and single hairlines instead of triple-nested rounded borders.
 
 ### Tier 3 — Quality Locks (Consistency & Taste)
 1. **Custom easing curves** (from [references/motion.css](references/motion.css)):
@@ -65,6 +67,7 @@ One install covers every core frontend craft pillar without juggling separate sk
 6. **Upfront UX gating:** Disable or explain plan/limit restrictions before the user fills out a form, never after they hit submit.
 7. **Tailwind v4 `@layer components` discipline:** Wrap custom helper classes like `.font-display` or `.font-mono` inside `@layer components` so utility overrides (`tracking-*`, `leading-*`, hover states) keep working.
 8. **Show, don't tell:** On showcase or documentation pages, prefer draggable before/after curtains, live interactive mini-previews, real font-loaded mockups, and SVG curve visualizers over text-only cards.
+9. **Comment hygiene:** Never leave changelog comments (`// Added dark mode`, `// Fixed bug`, `// NEW:`) or excuse comments (`// Simplified for brevity`) in generated source files.
 
 ---
 
@@ -134,9 +137,11 @@ One install covers every core frontend craft pillar without juggling separate sk
 
 ---
 
-## Mandatory Delivery Gate
+## Mandatory Delivery Gate (Scoped)
 
-Before finishing any frontend build or UI review, verify and report this compact status table:
+Match the report size to the task:
+- **Full Gate** for new pages, screens, redesigns, and full UI audits.
+- **Compact Gate** for bounded edits (one component, tweak, or copy pass): list only the rules the edit touched.
 
 | Gate | Status | Notes |
 |---|---|---|
@@ -147,6 +152,8 @@ Before finishing any frontend build or UI review, verify and report this compact
 | Custom confirm dialogs on destructive actions | PASS / FAIL | |
 | No clipped descenders or colliding badges | PASS / FAIL | |
 | Segmented thumbs positioned outside grid flow | PASS / FAIL | |
+| No placebo controls or dead `href="#"` links | PASS / FAIL | |
+| No triple-nested boxes or changelog/excuse comments | PASS / FAIL | |
 | No fake stats, slop gradients, or eyebrow clutter | PASS / FAIL | |
 | Clean copy (no em-dashes or middle-dots) | PASS / FAIL | |
 
