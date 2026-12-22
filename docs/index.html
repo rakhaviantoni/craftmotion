@@ -3,343 +3,218 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>craftmotion — Interactive Motion &amp; Layout Lab</title>
+    <title>craftmotion — Motion &amp; Layout Craft for AI Coding Agents</title>
     <meta
       name="description"
-      content="Live interactive playground for GPU-composited web motion patterns, easing curves, 3-tier craft rules, and a DESIGN.md generator."
+      content="70+ curated GPU-composited motion patterns, 3-tier quality gates, broken-vs-fixed production snippets, and copy-paste CSS/React primitives for AI coding agents."
     />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="craftmotion — Interactive Motion &amp; Layout Lab" />
+    <meta property="og:title" content="craftmotion — Motion &amp; Layout Craft for AI Coding Agents" />
     <meta
       property="og:description"
-      content="GPU-composited easing curves, tactile controls, CSS Grid accordions, 3-tier craft rules, and a DESIGN.md generator for AI coding agents."
+      content="Interactive playground for GPU-composited easing curves, tactile controls, broken-vs-fixed sandboxes, and a DESIGN.md generator."
     />
     <meta
       property="og:image"
       content="https://raw.githubusercontent.com/rakhaviantoni/craftmotion/main/assets/cover.svg"
     />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="craftmotion — Interactive Motion &amp; Layout Lab" />
+    <meta name="twitter:title" content="craftmotion — Motion &amp; Layout Craft for AI Coding Agents" />
     <meta
       name="twitter:description"
-      content="Live interactive playground for GPU-composited web motion patterns and 3-tier UI craft rules."
+      content="Interactive playground for GPU-composited easing curves, tactile controls, and 3-tier UI craft gates."
     />
     <meta
       name="twitter:image"
       content="https://raw.githubusercontent.com/rakhaviantoni/craftmotion/main/assets/cover.svg"
     />
+    <link rel="preconnect" href="https://api.fontshare.com" />
+    <link
+      href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700,800&f[]=switzer@400,500,600&display=swap"
+      rel="stylesheet"
+    />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Space+Mono&display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
     <style>
       :root {
-        --bg: #f6f4ef;
+        --bg: #f6f5f1;
         --surface: #ffffff;
-        --surface-subtle: #ede9e1;
-        --ink: #171614;
-        --ink-muted: #5b5851;
-        --ink-faint: #848077;
-        --border: rgba(23, 22, 20, 0.12);
-        --border-strong: rgba(23, 22, 20, 0.24);
-        --accent: #c45d3c;
-        --accent-soft: rgba(196, 93, 60, 0.12);
-        --ok: #1f8a5b;
-        --bad: #c43c3c;
+        --surface-subtle: #eeece6;
+        --surface-translucent: rgba(255, 255, 255, 0.86);
+        --ink: #0f0f10;
+        --ink-muted: #585753;
+        --ink-faint: #86847d;
+        --border: rgba(15, 15, 16, 0.1);
+        --border-strong: rgba(15, 15, 16, 0.22);
+        --accent: #e04a33;
+        --accent-hover: #c93d28;
+        --accent-soft: rgba(224, 74, 51, 0.1);
+        --btn-primary-bg: #0f0f10;
+        --btn-primary-ink: #f6f5f1;
+        --ok: #15803d;
+        --bad: #dc2626;
         --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
         --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
         --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
-        --motion-scale: 1;
+        --motion: 1;
       }
 
       [data-theme='dark'] {
-        --bg: #0f0f0e;
-        --surface: #171715;
-        --surface-subtle: #20201d;
-        --ink: #f3f1eb;
-        --ink-muted: #a6a298;
-        --ink-faint: #757168;
-        --border: rgba(243, 241, 235, 0.12);
-        --border-strong: rgba(243, 241, 235, 0.24);
-        --accent: #d96f4c;
-        --accent-soft: rgba(217, 111, 76, 0.14);
-        --ok: #3cbb82;
-        --bad: #e36565;
+        --bg: #09090b;
+        --surface: #111113;
+        --surface-subtle: #18181b;
+        --surface-translucent: rgba(17, 17, 19, 0.84);
+        --ink: #f4f3ee;
+        --ink-muted: #a1a09a;
+        --ink-faint: #6f6e69;
+        --border: rgba(244, 243, 238, 0.1);
+        --border-strong: rgba(244, 243, 238, 0.22);
+        --accent: #ff5941;
+        --accent-hover: #ff6e59;
+        --accent-soft: rgba(255, 89, 65, 0.12);
+        --btn-primary-bg: #f4f3ee;
+        --btn-primary-ink: #09090b;
+        --ok: #4ade80;
+        --bad: #f87171;
       }
 
       [data-reduced='true'] {
-        --motion-scale: 0;
+        --motion: 0;
       }
 
-      * {
+      *,
+      *::before,
+      *::after {
         box-sizing: border-box;
       }
 
-      html,
+      html {
+        scroll-behavior: smooth;
+      }
+
       body {
         margin: 0;
-        padding: 0;
         background: var(--bg);
         color: var(--ink);
-        font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+        font-family: 'Switzer', -apple-system, BlinkMacSystemFont, sans-serif;
         -webkit-font-smoothing: antialiased;
         transition:
-          background-color calc(220ms * var(--motion-scale)) var(--ease-out),
-          color calc(220ms * var(--motion-scale)) var(--ease-out);
+          background-color calc(220ms * var(--motion)) var(--ease-out),
+          color calc(220ms * var(--motion)) var(--ease-out);
       }
 
-      .display {
-        font-family: 'Instrument Serif', Georgia, serif;
-        font-weight: 400;
-        letter-spacing: -0.025em;
+      .font-display {
+        font-family: 'Cabinet Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+        letter-spacing: -0.03em;
       }
 
-      .mono {
-        font-family: 'JetBrains Mono', ui-monospace, monospace;
+      .font-mono {
+        font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
       }
 
+      /* Scroll progress hairline */
+      #scrollProgress {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: var(--accent);
+        transform-origin: left;
+        transform: scaleX(0);
+        z-index: 60;
+        pointer-events: none;
+      }
+
+      /* Architectural side-rail frame */
+      .band {
+        border-bottom: 1px solid var(--border);
+        background: var(--bg);
+      }
+
+      .band.surface {
+        background: var(--surface);
+      }
+
+      .frame {
+        max-width: 1180px;
+        margin: 0 auto;
+        border-left: 1px solid var(--border);
+        border-right: 1px solid var(--border);
+        padding: 0 28px;
+      }
+
+      @media (max-width: 640px) {
+        .frame {
+          border-left: 0;
+          border-right: 0;
+          padding: 0 20px;
+        }
+      }
+
+      /* Minimal top morph navbar */
       header {
         position: sticky;
         top: 0;
-        z-index: 30;
+        z-index: 40;
         border-bottom: 1px solid var(--border);
-        background: color-mix(in srgb, var(--surface) 88%, transparent);
-        backdrop-filter: blur(10px);
+        background: var(--surface-translucent);
+        backdrop-filter: blur(12px);
       }
 
-      .container {
-        max-width: 1080px;
-        margin: 0 auto;
-        padding: 0 24px;
-      }
-
-      .nav {
+      .nav-inner {
         height: 56px;
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 12px;
+        gap: 16px;
       }
 
       .brand {
         display: inline-flex;
         align-items: center;
-        gap: 10px;
-        font-size: 13px;
-        font-weight: 600;
-      }
-
-      .dot {
-        width: 8px;
-        height: 8px;
-        border-radius: 999px;
-        background: var(--accent);
-      }
-
-      .controls {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        flex-wrap: wrap;
-      }
-
-      .pill-btn {
-        cursor: pointer;
-        border: 1px solid var(--border);
-        background: var(--surface);
+        gap: 9px;
+        text-decoration: none;
         color: var(--ink);
-        padding: 6px 12px;
-        border-radius: 999px;
-        font-size: 12px;
+        font-size: 16px;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+      }
+
+      .brand-mark {
+        width: 20px;
+        height: 20px;
+        border-radius: 6px;
+        background: var(--accent);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 22px;
+        font-size: 13px;
         font-weight: 500;
-        transition:
-          border-color calc(160ms * var(--motion-scale)) var(--ease-out),
-          transform calc(140ms * var(--motion-scale)) var(--ease-out),
-          background-color calc(160ms * var(--motion-scale)) var(--ease-out);
       }
 
-      .pill-btn:hover {
-        border-color: var(--border-strong);
-      }
-
-      .pill-btn:active {
-        transform: scale(0.97);
-      }
-
-      .pill-btn.active {
-        background: var(--accent);
-        border-color: var(--accent);
-        color: #fff;
-      }
-
-      main {
-        padding: 64px 0 96px;
-        display: flex;
-        flex-direction: column;
-        gap: 56px;
-      }
-
-      .hero h1 {
-        margin: 0;
-        font-size: clamp(2.8rem, 6.5vw, 5.2rem);
-        line-height: 0.98;
-      }
-
-      .hero p {
-        margin: 18px 0 0;
-        max-width: 600px;
-        color: var(--ink-muted);
-        font-size: 15px;
-        line-height: 1.6;
-      }
-
-      .install-bar {
-        margin-top: 24px;
-        display: inline-flex;
-        align-items: center;
-        gap: 12px;
-        padding: 10px 12px 10px 16px;
-        border: 1px solid var(--border-strong);
-        background: var(--surface);
-        border-radius: 999px;
-        font-size: 12px;
-      }
-
-      .section {
-        border: 1px solid var(--border);
-        background: var(--surface);
-        border-radius: 20px;
-        padding: 28px;
-      }
-
-      .section-head {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: baseline;
-        justify-content: space-between;
-        gap: 12px;
-        margin-bottom: 20px;
-      }
-
-      .section h2 {
-        margin: 0;
-        font-size: 20px;
-        letter-spacing: -0.02em;
-      }
-
-      .section-sub {
-        margin: 4px 0 0;
-        font-size: 13px;
-        color: var(--ink-muted);
-      }
-
-      /* Easing visualizer */
-      .tracks {
-        display: flex;
-        flex-direction: column;
-        gap: 14px;
-      }
-
-      .track-row {
-        display: grid;
-        grid-template-columns: 180px 1fr;
-        gap: 16px;
-        align-items: center;
-      }
-
-      @media (max-width: 640px) {
-        .track-row {
-          grid-template-columns: 1fr;
-          gap: 6px;
+      @media (max-width: 760px) {
+        .nav-links {
+          display: none;
         }
-      }
-
-      .track-rail {
-        height: 36px;
-        border-radius: 999px;
-        background: var(--surface-subtle);
-        border: 1px solid var(--border);
-        padding: 4px;
-        position: relative;
-        overflow: hidden;
-      }
-
-      .track-puck {
-        width: 26px;
-        height: 26px;
-        border-radius: 999px;
-        background: var(--accent);
-        transform: translateX(0);
-      }
-
-      .track-puck.generic {
-        background: var(--ink-faint);
-      }
-
-      /* Buttons Lab */
-      .btn-lab {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 14px;
-        align-items: center;
-      }
-
-      .btn-roll {
-        position: relative;
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        height: 44px;
-        padding: 0 22px;
-        border-radius: 999px;
-        border: 1px solid var(--accent);
-        background: var(--accent);
-        color: #fff;
-        font-size: 13px;
-        font-weight: 600;
-        cursor: pointer;
-        overflow: hidden;
-        transition: transform calc(140ms * var(--motion-scale)) var(--ease-out);
-      }
-
-      .btn-roll:active {
-        transform: scale(0.97);
-      }
-
-      .roll-mask {
-        display: inline-grid;
-        overflow: hidden;
-        height: 1.25em;
-        line-height: 1.25em;
-      }
-
-      .roll-mask > span {
-        grid-area: 1 / 1;
-        transition: transform calc(260ms * var(--motion-scale)) var(--ease-out);
-      }
-
-      .roll-b {
-        transform: translateY(110%);
-      }
-
-      .btn-roll:hover .roll-a {
-        transform: translateY(-110%);
-      }
-
-      .btn-roll:hover .roll-b {
-        transform: translateY(0);
       }
 
       .editorial-link {
         position: relative;
-        display: inline-block;
-        font-size: 14px;
-        font-weight: 500;
-        color: var(--ink);
+        color: var(--ink-muted);
         text-decoration: none;
         padding-bottom: 2px;
+        transition: color calc(160ms * var(--motion)) var(--ease-out);
       }
 
       .editorial-link::after {
@@ -352,18 +227,273 @@
         background: var(--accent);
         transform: scaleX(0);
         transform-origin: left;
-        transition: transform calc(240ms * var(--motion-scale)) var(--ease-out);
+        transition: transform calc(240ms * var(--motion)) var(--ease-out);
+      }
+
+      .editorial-link:hover {
+        color: var(--ink);
       }
 
       .editorial-link:hover::after {
         transform: scaleX(1);
       }
 
-      /* Segmented Switch */
+      .nav-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .chip-btn {
+        cursor: pointer;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--ink-muted);
+        border-radius: 999px;
+        padding: 6px 12px;
+        font-size: 12px;
+        font-weight: 500;
+        transition:
+          border-color calc(160ms * var(--motion)) var(--ease-out),
+          color calc(160ms * var(--motion)) var(--ease-out),
+          transform calc(130ms * var(--motion)) var(--ease-out),
+          background-color calc(160ms * var(--motion)) var(--ease-out);
+      }
+
+      .chip-btn:hover {
+        border-color: var(--border-strong);
+        color: var(--ink);
+      }
+
+      .chip-btn:active {
+        transform: scale(0.97);
+      }
+
+      .chip-btn.on {
+        border-color: var(--accent);
+        background: var(--accent-soft);
+        color: var(--accent);
+      }
+
+      /* Rollover + Arrow Shift Primary Button */
+      .btn-premium {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        height: 44px;
+        padding: 0 22px;
+        border-radius: 999px;
+        border: 0;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+        background: var(--btn-primary-bg);
+        color: var(--btn-primary-ink);
+        transition:
+          transform calc(140ms * var(--motion)) var(--ease-out),
+          background-color calc(180ms * var(--motion)) var(--ease-out);
+      }
+
+      .btn-premium.accent {
+        background: var(--accent);
+        color: #fff;
+      }
+
+      .btn-premium.accent:hover {
+        background: var(--accent-hover);
+      }
+
+      .btn-premium.secondary {
+        background: var(--surface);
+        color: var(--ink);
+        border: 1px solid var(--border-strong);
+      }
+
+      .btn-premium:active {
+        transform: scale(0.97);
+      }
+
+      .roll-mask {
+        display: inline-grid;
+        overflow: hidden;
+        height: 1.25em;
+        line-height: 1.25em;
+      }
+
+      .roll-mask > span {
+        grid-area: 1 / 1;
+        transition: transform calc(260ms * var(--motion)) var(--ease-out);
+      }
+
+      .roll-b {
+        transform: translateY(115%);
+      }
+
+      .btn-premium:hover .roll-a {
+        transform: translateY(-115%);
+      }
+
+      .btn-premium:hover .roll-b {
+        transform: translateY(0);
+      }
+
+      .arrow-wrap {
+        display: inline-grid;
+        overflow: hidden;
+        width: 14px;
+        height: 14px;
+      }
+
+      .arrow-wrap > svg {
+        grid-area: 1 / 1;
+        transition: transform calc(240ms * var(--motion)) var(--ease-out);
+      }
+
+      .arrow-wrap .a2 {
+        transform: translateX(-140%);
+      }
+
+      .btn-premium:hover .arrow-wrap .a1 {
+        transform: translateX(140%);
+      }
+
+      .btn-premium:hover .arrow-wrap .a2 {
+        transform: translateX(0);
+      }
+
+      /* Hero reveal */
+      .hero-pad {
+        padding: 84px 0 64px;
+      }
+
+      .reveal-mask {
+        overflow: hidden;
+        display: block;
+      }
+
+      @keyframes riseLine {
+        from {
+          transform: translateY(108%);
+          opacity: 0;
+        }
+        to {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+
+      .reveal-line {
+        display: block;
+        animation: riseLine calc(680ms * var(--motion)) var(--ease-out) both;
+      }
+
+      .reveal-line.delay-1 {
+        animation-delay: calc(90ms * var(--motion));
+      }
+
+      .hero h1 {
+        margin: 0;
+        font-size: clamp(3rem, 7vw, 5.8rem);
+        font-weight: 800;
+        line-height: 0.96;
+        letter-spacing: -0.04em;
+      }
+
+      .hero h1 .accent {
+        color: var(--accent);
+      }
+
+      .hero-sub {
+        margin: 22px 0 0;
+        max-width: 600px;
+        font-size: 17px;
+        line-height: 1.58;
+        color: var(--ink-muted);
+      }
+
+      .hero-ctas {
+        margin-top: 30px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: center;
+      }
+
+      .cmd-pill {
+        margin-top: 26px;
+        display: inline-flex;
+        align-items: center;
+        gap: 14px;
+        padding: 10px 10px 10px 18px;
+        border-radius: 999px;
+        border: 1px solid var(--border-strong);
+        background: var(--surface);
+        font-size: 12.5px;
+      }
+
+      .cmd-copy {
+        cursor: pointer;
+        border: 0;
+        background: var(--accent);
+        color: #fff;
+        font-size: 11.5px;
+        font-weight: 600;
+        padding: 7px 14px;
+        border-radius: 999px;
+        transition:
+          background-color calc(160ms * var(--motion)) var(--ease-out),
+          transform calc(130ms * var(--motion)) var(--ease-out);
+      }
+
+      .cmd-copy:hover {
+        background: var(--accent-hover);
+      }
+
+      .cmd-copy:active {
+        transform: scale(0.96);
+      }
+
+      /* Section spacing */
+      .band-pad {
+        padding: 76px 0;
+      }
+
+      .section-title {
+        margin: 0;
+        font-size: clamp(1.9rem, 3.6vw, 2.7rem);
+        font-weight: 800;
+        line-height: 1.06;
+        letter-spacing: -0.03em;
+      }
+
+      .section-desc {
+        margin: 10px 0 0;
+        max-width: 580px;
+        font-size: 15px;
+        line-height: 1.6;
+        color: var(--ink-muted);
+      }
+
+      /* Scroll reveal */
+      .scroll-reveal {
+        opacity: 0;
+        transform: translateY(18px);
+        transition:
+          opacity calc(520ms * var(--motion)) var(--ease-out),
+          transform calc(520ms * var(--motion)) var(--ease-out);
+      }
+
+      .scroll-reveal[data-shown='true'] {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Segmented switch */
       .seg {
         position: relative;
         display: inline-grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
         padding: 4px;
         border-radius: 999px;
         border: 1px solid var(--border);
@@ -375,11 +505,10 @@
         top: 4px;
         bottom: 4px;
         left: 4px;
-        width: calc((100% - 8px) / 3);
         border-radius: 999px;
         background: var(--surface);
-        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14);
-        transition: transform calc(220ms * var(--motion-scale)) var(--ease-out);
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
+        transition: transform calc(220ms * var(--motion)) var(--ease-out);
       }
 
       .seg button {
@@ -390,17 +519,187 @@
         color: var(--ink-muted);
         padding: 7px 16px;
         font-size: 12px;
-        font-weight: 500;
+        font-weight: 600;
         cursor: pointer;
         border-radius: 999px;
+        white-space: nowrap;
       }
 
       .seg button[aria-selected='true'] {
         color: var(--ink);
       }
 
+      /* Before/After interactive sandbox */
+      .sandbox-grid {
+        margin-top: 28px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+      }
+
+      @media (max-width: 820px) {
+        .sandbox-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .sandbox-card {
+        border: 1px solid var(--border);
+        background: var(--bg);
+        border-radius: 18px;
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .sandbox-card.fixed {
+        border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+        background: var(--surface);
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        width: fit-content;
+        padding: 4px 10px;
+        border-radius: 999px;
+        font-size: 10.5px;
+        font-weight: 600;
+      }
+
+      .badge.bad {
+        background: color-mix(in srgb, var(--bad) 14%, transparent);
+        color: var(--bad);
+      }
+
+      .badge.ok {
+        background: color-mix(in srgb, var(--ok) 14%, transparent);
+        color: var(--ok);
+      }
+
+      .clip-box {
+        border: 1px dashed var(--border-strong);
+        border-radius: 12px;
+        padding: 16px;
+        height: 82px;
+        overflow: hidden;
+        position: relative;
+        background: var(--surface-subtle);
+      }
+
+      .fake-menu {
+        position: absolute;
+        top: 52px;
+        left: 16px;
+        width: 190px;
+        padding: 6px;
+        border-radius: 10px;
+        border: 1px solid var(--border-strong);
+        background: var(--surface);
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+        font-size: 12px;
+      }
+
+      .fake-menu div {
+        padding: 6px 10px;
+        border-radius: 6px;
+      }
+
+      .fake-menu div:first-child {
+        background: var(--accent-soft);
+        color: var(--ink);
+        font-weight: 600;
+      }
+
+      /* Easing tracks */
+      .easing-list {
+        margin-top: 28px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .easing-row {
+        display: grid;
+        grid-template-columns: 230px 1fr;
+        gap: 18px;
+        align-items: center;
+      }
+
+      @media (max-width: 680px) {
+        .easing-row {
+          grid-template-columns: 1fr;
+          gap: 6px;
+        }
+      }
+
+      .rail {
+        height: 40px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: var(--surface-subtle);
+        padding: 5px;
+        overflow: hidden;
+      }
+
+      .puck {
+        width: 28px;
+        height: 28px;
+        border-radius: 999px;
+        background: var(--accent);
+        transform: translateX(0);
+      }
+
+      .puck.muted {
+        background: var(--ink-faint);
+      }
+
+      /* Flexible Image Trio */
+      .trio {
+        margin-top: 28px;
+        display: flex;
+        gap: 12px;
+        height: 220px;
+      }
+
+      @media (max-width: 700px) {
+        .trio {
+          flex-direction: column;
+          height: auto;
+        }
+      }
+
+      .trio-card {
+        flex: 1;
+        border-radius: 18px;
+        border: 1px solid var(--border);
+        background: var(--bg);
+        padding: 22px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        cursor: pointer;
+        transition:
+          flex calc(380ms * var(--motion)) var(--ease-out),
+          border-color calc(200ms * var(--motion)) var(--ease-out);
+      }
+
+      .trio-card:hover {
+        flex: 1.75;
+        border-color: var(--accent);
+      }
+
+      @media (max-width: 700px) {
+        .trio-card:hover {
+          flex: 1;
+        }
+      }
+
       /* Accordion */
       .fold-list {
+        margin-top: 28px;
         border-top: 1px solid var(--border);
       }
 
@@ -413,27 +712,30 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
-        padding: 16px 0;
+        gap: 16px;
+        padding: 20px 0;
         border: 0;
         background: transparent;
         color: var(--ink);
-        font-size: 14px;
-        font-weight: 600;
+        font-size: 16px;
+        font-weight: 700;
         cursor: pointer;
         text-align: left;
       }
 
       .fold-plus {
-        display: inline-flex;
-        width: 26px;
-        height: 26px;
-        align-items: center;
-        justify-content: center;
+        width: 28px;
+        height: 28px;
         border-radius: 999px;
         border: 1px solid var(--border);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
         transition:
-          transform calc(240ms * var(--motion-scale)) var(--ease-out),
-          background-color calc(200ms * var(--motion-scale)) var(--ease-out);
+          transform calc(260ms * var(--motion)) var(--ease-out),
+          background-color calc(200ms * var(--motion)) var(--ease-out),
+          border-color calc(200ms * var(--motion)) var(--ease-out);
       }
 
       .fold-item[data-open='true'] .fold-plus {
@@ -446,7 +748,7 @@
       .fold-content {
         display: grid;
         grid-template-rows: 0fr;
-        transition: grid-template-rows calc(280ms * var(--motion-scale)) var(--ease-out);
+        transition: grid-template-rows calc(300ms * var(--motion)) var(--ease-out);
       }
 
       .fold-item[data-open='true'] .fold-content {
@@ -458,14 +760,16 @@
       }
 
       .fold-inner p {
-        margin: 0 0 16px;
+        margin: 0 0 20px;
+        max-width: 680px;
+        font-size: 14px;
+        line-height: 1.65;
         color: var(--ink-muted);
-        font-size: 13px;
-        line-height: 1.6;
       }
 
-      /* Delivery Gate */
+      /* Delivery gate */
       .gate-list {
+        margin-top: 24px;
         display: flex;
         flex-direction: column;
         gap: 8px;
@@ -474,243 +778,350 @@
       .gate-row {
         display: flex;
         align-items: center;
+        justify-content: space-between;
         gap: 12px;
-        padding: 10px 14px;
+        padding: 13px 16px;
         border-radius: 12px;
         border: 1px solid var(--border);
         background: var(--bg);
         cursor: pointer;
-        font-size: 13px;
+        font-size: 13.5px;
+        transition: border-color calc(160ms * var(--motion)) var(--ease-out);
       }
 
-      .gate-status {
-        margin-left: auto;
-        font-size: 10px;
-        font-weight: 600;
-        padding: 3px 8px;
-        border-radius: 999px;
-      }
-
-      .gate-status.pass {
-        background: color-mix(in srgb, var(--ok) 16%, transparent);
-        color: var(--ok);
-      }
-
-      .gate-status.fail {
-        background: color-mix(in srgb, var(--bad) 16%, transparent);
-        color: var(--bad);
+      .gate-row:hover {
+        border-color: var(--border-strong);
       }
 
       /* Generator */
       .gen-grid {
+        margin-top: 26px;
         display: grid;
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: 1fr 1.15fr;
         gap: 20px;
       }
 
-      @media (max-width: 760px) {
+      @media (max-width: 820px) {
         .gen-grid {
           grid-template-columns: 1fr;
         }
       }
 
-      .gen-field label {
+      .field label {
         display: block;
-        font-size: 11px;
+        font-size: 11.5px;
+        font-weight: 500;
         color: var(--ink-muted);
         margin-bottom: 6px;
       }
 
-      .gen-field select,
-      .gen-field input {
+      .field input,
+      .field select {
         width: 100%;
-        padding: 9px 12px;
+        padding: 10px 12px;
         border-radius: 10px;
         border: 1px solid var(--border-strong);
         background: var(--bg);
         color: var(--ink);
         font-size: 13px;
+        font-family: inherit;
       }
 
       pre {
         margin: 0;
-        padding: 16px;
+        padding: 20px;
         border-radius: 14px;
         border: 1px solid var(--border);
         background: var(--bg);
         color: var(--ink);
-        font-size: 11.5px;
-        line-height: 1.55;
+        font-size: 12px;
+        line-height: 1.6;
         overflow-x: auto;
+      }
+
+      /* Architectural Stretching Wordmark Footer */
+      footer {
+        background: #09090b;
+        color: #f4f3ee;
+        padding: 64px 0 36px;
+      }
+
+      .footer-top {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 28px;
+        padding-bottom: 40px;
+        border-bottom: 1px solid rgba(244, 243, 238, 0.1);
+      }
+
+      .footer-wordmark {
+        margin-top: 40px;
+        text-align: center;
+        font-weight: 800;
+        font-size: clamp(2.8rem, 11vw, 9.2rem);
+        line-height: 0.88;
+        letter-spacing: 0.08em;
+        color: rgba(244, 243, 238, 0.16);
+        user-select: none;
+        transition:
+          letter-spacing calc(480ms * var(--motion)) var(--ease-out),
+          color calc(480ms * var(--motion)) var(--ease-out);
+      }
+
+      .footer-wordmark:hover {
+        letter-spacing: 0.14em;
+        color: rgba(244, 243, 238, 0.3);
       }
     </style>
   </head>
   <body>
+    <div id="scrollProgress"></div>
+
     <header>
-      <div class="container nav">
-        <div class="brand">
-          <span class="dot"></span>
-          <span>craftmotion</span>
-        </div>
-        <div class="controls">
-          <button class="pill-btn" id="reducedToggle" type="button">
-            Simulate reduced motion
-          </button>
-          <button class="pill-btn" id="themeToggle" type="button">
-            Light mode
-          </button>
+      <div class="frame nav-inner">
+        <a href="#" class="brand font-display">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+              <path d="M2 10 C4 2, 6 2, 10 2" stroke="#fff" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+          </span>
+          craftmotion
+        </a>
+
+        <nav class="nav-links">
+          <a class="editorial-link" href="#sandbox">Before &amp; After</a>
+          <a class="editorial-link" href="#easing">Easing</a>
+          <a class="editorial-link" href="#controls">Controls</a>
+          <a class="editorial-link" href="#gate">Delivery Gate</a>
+          <a class="editorial-link" href="#generator">DESIGN.md</a>
+        </nav>
+
+        <div class="nav-actions">
+          <button class="chip-btn" id="reducedToggle" type="button">Reduced motion</button>
+          <button class="chip-btn" id="themeToggle" type="button">Light</button>
         </div>
       </div>
     </header>
 
-    <main class="container">
-      <section class="hero">
-        <h1 class="display">Motion you can feel, rules agents obey.</h1>
-        <p>
-          An interactive playground for GPU-composited easing curves, tactile
-          controls, CSS Grid accordions, 3-tier anti-slop gates, and a
-          ready-to-drop DESIGN.md generator.
+    <!-- 1. Hero -->
+    <section class="band surface hero">
+      <div class="frame hero-pad">
+        <h1 class="font-display">
+          <span class="reveal-mask"><span class="reveal-line">Motion you can feel.</span></span>
+          <span class="reveal-mask"><span class="reveal-line delay-1">Rules agents <span class="accent">actually obey.</span></span></span>
+        </h1>
+        <p class="hero-sub">
+          70+ named GPU-composited interaction patterns, custom easing curves,
+          broken-vs-fixed production snippets, React primitives, and a mandatory
+          PASS/FAIL delivery gate built for AI coding agents.
         </p>
-        <div class="install-bar">
-          <code class="mono">npx skills add rakhaviantoni/craftmotion</code>
-          <button class="pill-btn active" id="copyInstall" type="button">Copy</button>
-        </div>
-      </section>
 
-      <!-- 1. Easing Visualizer -->
-      <section class="section">
-        <div class="section-head">
-          <div>
-            <h2>Easing Curve Visualizer</h2>
-            <p class="section-sub">
-              Same distance and duration. Compare custom curves against default CSS ease.
-            </p>
-          </div>
-          <button class="pill-btn active" id="replayEasing" type="button">Replay</button>
-        </div>
-        <div class="tracks">
-          <div class="track-row">
-            <span class="mono" style="font-size: 11px; color: var(--ink-muted)">--ease-out (0.23,1,0.32,1)</span>
-            <div class="track-rail"><div class="track-puck" data-ease="cubic-bezier(0.23, 1, 0.32, 1)"></div></div>
-          </div>
-          <div class="track-row">
-            <span class="mono" style="font-size: 11px; color: var(--ink-muted)">--ease-in-out (0.77,0,0.175,1)</span>
-            <div class="track-rail"><div class="track-puck" data-ease="cubic-bezier(0.77, 0, 0.175, 1)"></div></div>
-          </div>
-          <div class="track-row">
-            <span class="mono" style="font-size: 11px; color: var(--ink-muted)">--ease-drawer (0.32,0.72,0,1)</span>
-            <div class="track-rail"><div class="track-puck" data-ease="cubic-bezier(0.32, 0.72, 0, 1)"></div></div>
-          </div>
-          <div class="track-row">
-            <span class="mono" style="font-size: 11px; color: var(--ink-faint)">default CSS ease</span>
-            <div class="track-rail"><div class="track-puck generic" data-ease="ease"></div></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 2. Controls Lab -->
-      <section class="section">
-        <div class="section-head">
-          <div>
-            <h2>Buttons &amp; Controls Lab</h2>
-            <p class="section-sub">
-              GPU-only hover rollovers, directional underline sweeps, and sliding-thumb controls.
-            </p>
-          </div>
-        </div>
-        <div class="btn-lab">
-          <button class="btn-roll" type="button">
+        <div class="hero-ctas">
+          <a class="btn-premium accent" href="#generator">
             <span class="roll-mask">
-              <span class="roll-a">Rollover button</span>
-              <span class="roll-b" aria-hidden="true">Rollover button</span>
+              <span class="roll-a">Build your DESIGN.md</span>
+              <span class="roll-b" aria-hidden="true">Build your DESIGN.md</span>
+            </span>
+            <span class="arrow-wrap" aria-hidden="true">
+              <svg class="a1" width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <svg class="a2" width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </a>
+          <a class="btn-premium secondary" href="https://github.com/rakhaviantoni/craftmotion" target="_blank" rel="noreferrer">
+            <span class="roll-mask">
+              <span class="roll-a">View on GitHub</span>
+              <span class="roll-b" aria-hidden="true">View on GitHub</span>
+            </span>
+          </a>
+        </div>
+
+        <div class="cmd-pill">
+          <code class="font-mono">npx skills add rakhaviantoni/craftmotion</code>
+          <button class="cmd-copy" id="copyInstall" type="button">Copy</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Interactive Before / After Sandbox -->
+    <section id="sandbox" class="band">
+      <div class="frame band-pad">
+        <div class="scroll-reveal">
+          <h2 class="section-title font-display">Why default generated UI breaks in production</h2>
+          <p class="section-desc">
+            Static screenshots hide interaction bugs. Compare the exact failure modes
+            craftmotion catches and replaces.
+          </p>
+        </div>
+
+        <div class="sandbox-grid scroll-reveal">
+          <div class="sandbox-card">
+            <span class="badge bad font-mono">BEFORE · CLIPPED</span>
+            <strong class="font-display" style="font-size: 18px">Dropdown inside overflow container</strong>
+            <div class="clip-box">
+              <button class="chip-btn" type="button">Plan: Pro ▾</button>
+              <div class="fake-menu">
+                <div>Pro ($15/mo)</div>
+                <div>Agency ($39/mo)</div>
+                <div>Free ($0)</div>
+              </div>
+            </div>
+            <p style="margin: 0; font-size: 12.5px; color: var(--ink-muted)">
+              Table wrappers with <code>overflow-x-auto</code> slice absolute menus right in half.
+            </p>
+          </div>
+
+          <div class="sandbox-card fixed">
+            <span class="badge ok font-mono">AFTER · PORTALED</span>
+            <strong class="font-display" style="font-size: 18px">Viewport-aware BodyPortal menu</strong>
+            <div class="clip-box" style="overflow: visible">
+              <button class="chip-btn on" id="demoPortalBtn" type="button">Plan: Pro ▾ (click me)</button>
+            </div>
+            <p style="margin: 0; font-size: 12.5px; color: var(--ink-muted)">
+              Rendered directly to <code>document.body</code> with auto-flip upward and Escape dismissal.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Easing Curve Visualizer -->
+    <section id="easing" class="band surface">
+      <div class="frame band-pad">
+        <div style="display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px">
+          <div class="scroll-reveal">
+            <h2 class="section-title font-display">Custom cubic-bezier easing, side by side</h2>
+            <p class="section-desc">
+              Identical distance and duration. Hit Replay to feel why custom curves replace generic CSS ease.
+            </p>
+          </div>
+          <button class="btn-premium accent" id="replayEasing" type="button">Replay curves</button>
+        </div>
+
+        <div class="easing-list scroll-reveal">
+          <div class="easing-row">
+            <span class="font-mono" style="font-size: 11.5px; color: var(--ink)">--ease-out (0.23, 1, 0.32, 1)</span>
+            <div class="rail"><div class="puck" data-ease="cubic-bezier(0.23, 1, 0.32, 1)"></div></div>
+          </div>
+          <div class="easing-row">
+            <span class="font-mono" style="font-size: 11.5px; color: var(--ink)">--ease-in-out (0.77, 0, 0.175, 1)</span>
+            <div class="rail"><div class="puck" data-ease="cubic-bezier(0.77, 0, 0.175, 1)"></div></div>
+          </div>
+          <div class="easing-row">
+            <span class="font-mono" style="font-size: 11.5px; color: var(--ink)">--ease-drawer (0.32, 0.72, 0, 1)</span>
+            <div class="rail"><div class="puck" data-ease="cubic-bezier(0.32, 0.72, 0, 1)"></div></div>
+          </div>
+          <div class="easing-row">
+            <span class="font-mono" style="font-size: 11.5px; color: var(--ink-faint)">default CSS ease</span>
+            <div class="rail"><div class="puck muted" data-ease="ease"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Controls & Flexible Trio -->
+    <section id="controls" class="band">
+      <div class="frame band-pad">
+        <div class="scroll-reveal">
+          <h2 class="section-title font-display">Tactile controls &amp; flexible hover cards</h2>
+          <p class="section-desc">
+            Every interaction animates only transform, opacity, or clip-path at 60fps.
+          </p>
+        </div>
+
+        <div style="margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 18px" class="scroll-reveal">
+          <button class="btn-premium accent" type="button">
+            <span class="roll-mask">
+              <span class="roll-a">Hover &amp; press me</span>
+              <span class="roll-b" aria-hidden="true">Hover &amp; press me</span>
             </span>
           </button>
 
-          <a class="editorial-link" href="#generator">Editorial sweep link</a>
+          <a class="editorial-link" href="#faq" style="font-size: 14px">Editorial underline sweep</a>
 
-          <div class="seg" role="tablist" id="segSwitch">
-            <span class="seg-thumb" id="segThumb"></span>
+          <div class="seg" role="tablist" id="segSwitch" style="grid-template-columns: repeat(3, minmax(0, 1fr))">
+            <span class="seg-thumb" id="segThumb" style="width: calc((100% - 8px) / 3)"></span>
             <button type="button" role="tab" aria-selected="true" data-idx="0">List</button>
             <button type="button" role="tab" aria-selected="false" data-idx="1">Board</button>
             <button type="button" role="tab" aria-selected="false" data-idx="2">Calendar</button>
           </div>
         </div>
-      </section>
 
-      <!-- 3. CSS Grid Accordion -->
-      <section class="section">
-        <div class="section-head">
-          <div>
-            <h2>CSS Grid Folding Rows</h2>
-            <p class="section-sub">Pure grid-template-rows 0fr to 1fr expansion. Zero JavaScript height measurement.</p>
+        <div class="trio scroll-reveal">
+          <div class="trio-card">
+            <span class="font-mono" style="font-size: 11px; color: var(--accent)">01</span>
+            <div>
+              <h3 class="font-display" style="margin: 0; font-size: 22px">Page &amp; Scroll</h3>
+              <p style="margin: 6px 0 0; font-size: 13px; color: var(--ink-muted)">Sticky-safe fade entries, clip reveals, and IntersectionObserver choreography.</p>
+            </div>
+          </div>
+          <div class="trio-card">
+            <span class="font-mono" style="font-size: 11px; color: var(--accent)">02</span>
+            <div>
+              <h3 class="font-display" style="margin: 0; font-size: 22px">Buttons &amp; Overlays</h3>
+              <p style="margin: 6px 0 0; font-size: 13px; color: var(--ink-muted)">Dual-layer rollovers, arrow shifts, portaled dialogs, and unclipped dropdowns.</p>
+            </div>
+          </div>
+          <div class="trio-card">
+            <span class="font-mono" style="font-size: 11px; color: var(--accent)">03</span>
+            <div>
+              <h3 class="font-display" style="margin: 0; font-size: 22px">3-Tier Quality Gates</h3>
+              <p style="margin: 6px 0 0; font-size: 13px; color: var(--ink-muted)">Hard, Purpose, and Quality rules closing with a mandatory PASS/FAIL report.</p>
+            </div>
           </div>
         </div>
-        <div class="fold-list">
-          <div class="fold-item" data-open="true">
-            <button class="fold-trigger" type="button">
-              <span>Why avoid transition: all?</span>
-              <span class="fold-plus">+</span>
-            </button>
-            <div class="fold-content"><div class="fold-inner"><p>It accidentally animates layout and paint properties such as width, height, and padding. Stick to transform, opacity, and clip-path for predictable 60fps transitions.</p></div></div>
-          </div>
-          <div class="fold-item" data-open="false">
-            <button class="fold-trigger" type="button">
-              <span>Why do fixed modals break inside sticky headers?</span>
-              <span class="fold-plus">+</span>
-            </button>
-            <div class="fold-content"><div class="fold-inner"><p>Any ancestor with backdrop-filter, filter, or transform creates a new containing block. Portal modals, drawers, and dropdowns directly to document.body.</p></div></div>
-          </div>
-          <div class="fold-item" data-open="false">
-            <button class="fold-trigger" type="button">
-              <span>How does craftmotion work with DESIGN.md?</span>
-              <span class="fold-plus">+</span>
-            </button>
-            <div class="fold-content"><div class="fold-inner"><p>craftmotion enforces GPU-composited motion engineering and 3-tier quality gates. DESIGN.md supplies your brand typography, palette, and signature motion picks.</p></div></div>
-          </div>
-        </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- 4. Interactive Delivery Gate -->
-      <section class="section">
-        <div class="section-head">
-          <div>
-            <h2>Delivery Gate Scorer</h2>
-            <p class="section-sub">Click each gate to verify readiness before shipping.</p>
+    <!-- 5. Delivery Gate -->
+    <section id="gate" class="band surface">
+      <div class="frame band-pad">
+        <div style="display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px">
+          <div class="scroll-reveal">
+            <h2 class="section-title font-display">Mandatory Delivery Gate</h2>
+            <p class="section-desc">
+              Toggle each gate to simulate a pre-ship report. Fix every FAIL before shipping.
+            </p>
           </div>
-          <span class="mono" id="gateScore" style="font-size: 12px; font-weight: 600; color: var(--accent)">7 / 7 PASS</span>
+          <span class="font-mono" id="gateScore" style="font-size: 13px; font-weight: 600; color: var(--accent)">7 / 7 PASS</span>
         </div>
-        <div class="gate-list" id="gateList"></div>
-      </section>
+        <div class="gate-list scroll-reveal" id="gateList"></div>
+      </div>
+    </section>
 
-      <!-- 5. DESIGN.md Generator -->
-      <section class="section" id="generator">
-        <div class="section-head">
-          <div>
-            <h2>DESIGN.md Generator</h2>
-            <p class="section-sub">Define your taste once, then let craft-motion-patterns enforce the engineering.</p>
+    <!-- 6. DESIGN.md Generator -->
+    <section id="generator" class="band">
+      <div class="frame band-pad">
+        <div style="display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px">
+          <div class="scroll-reveal">
+            <h2 class="section-title font-display">DESIGN.md Generator</h2>
+            <p class="section-desc">
+              Bring your own brand taste in one file. craftmotion enforces the engineering and quality gates.
+            </p>
           </div>
-          <button class="pill-btn active" id="copyDesign" type="button">Copy DESIGN.md</button>
+          <button class="btn-premium accent" id="copyDesign" type="button">Copy DESIGN.md</button>
         </div>
-        <div class="gen-grid">
-          <div style="display: flex; flex-direction: column; gap: 12px">
-            <div class="gen-field">
+
+        <div class="gen-grid scroll-reveal">
+          <div style="display: flex; flex-direction: column; gap: 14px">
+            <div class="field">
               <label for="genName">Product name</label>
               <input id="genName" value="My Studio" />
             </div>
-            <div class="gen-field">
-              <label for="genFont">Display + body pairing</label>
+            <div class="field">
+              <label for="genFont">Typography pairing</label>
               <select id="genFont">
                 <option value="Cabinet Grotesk + Switzer + JetBrains Mono">Cabinet Grotesk + Switzer + JetBrains Mono</option>
                 <option value="Instrument Serif + General Sans + JetBrains Mono">Instrument Serif + General Sans + JetBrains Mono</option>
                 <option value="Fraunces + Geist + IBM Plex Mono">Fraunces + Geist + IBM Plex Mono</option>
               </select>
             </div>
-            <div class="gen-field">
+            <div class="field">
               <label for="genAccent">Single signature accent</label>
-              <input id="genAccent" value="#c45d3c (terracotta)" />
+              <input id="genAccent" value="#ff5941 (coral terracotta)" />
             </div>
-            <div class="gen-field">
-              <label for="genHero">Hero motion pattern</label>
+            <div class="field">
+              <label for="genHero">Hero reveal pattern</label>
               <select id="genHero">
                 <option value="Bold Typography Reveal + Expanding Card">Bold Typography Reveal + Expanding Card</option>
                 <option value="Minimal Hero Reveal">Minimal Hero Reveal</option>
@@ -718,48 +1129,157 @@
               </select>
             </div>
           </div>
-          <pre id="designOutput" class="mono"></pre>
+          <pre id="designOutput" class="font-mono"></pre>
         </div>
-      </section>
-    </main>
+      </div>
+    </section>
+
+    <!-- 7. Folding Rows FAQ -->
+    <section id="faq" class="band surface">
+      <div class="frame band-pad">
+        <h2 class="section-title font-display scroll-reveal">Frequently asked questions</h2>
+        <div class="fold-list scroll-reveal">
+          <div class="fold-item" data-open="true">
+            <button class="fold-trigger font-display" type="button">
+              <span>Why pure CSS Grid 0fr to 1fr for accordions?</span>
+              <span class="fold-plus">+</span>
+            </button>
+            <div class="fold-content"><div class="fold-inner"><p>No JavaScript height measurement, no arbitrary max-height hacks, and smooth frame timing even when web fonts finish loading or text wraps on mobile.</p></div></div>
+          </div>
+          <div class="fold-item" data-open="false">
+            <button class="fold-trigger font-display" type="button">
+              <span>Does craftmotion work without React?</span>
+              <span class="fold-plus">+</span>
+            </button>
+            <div class="fold-content"><div class="fold-inner"><p>Yes. SKILL.md, references/motion.css, and references/anti-patterns.md are pure CSS and framework-agnostic. references/primitives.tsx is optional for React and TypeScript projects.</p></div></div>
+          </div>
+          <div class="fold-item" data-open="false">
+            <button class="fold-trigger font-display" type="button">
+              <span>Does it force a specific color palette or font?</span>
+              <span class="fold-plus">+</span>
+            </button>
+            <div class="fold-content"><div class="fold-inner"><p>Never. Copy DESIGN.example.md into your repo as DESIGN.md and define your own typography, color tokens, and signature motion picks.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="frame" style="border-color: rgba(244, 243, 238, 0.08)">
+        <div class="footer-top">
+          <div>
+            <p class="font-display" style="margin: 0; font-size: 20px; font-weight: 800">craftmotion</p>
+            <p style="margin: 6px 0 0; font-size: 13px; color: #a1a09a">Motion &amp; layout craft for AI coding agents. MIT licensed.</p>
+          </div>
+          <div style="display: flex; gap: 22px; align-items: center; font-size: 13px">
+            <a href="https://github.com/rakhaviantoni/craftmotion" target="_blank" rel="noreferrer" style="color: #f4f3ee; text-decoration: none">GitHub</a>
+            <a href="https://skills.sh/rakhaviantoni/craftmotion" target="_blank" rel="noreferrer" style="color: #a1a09a; text-decoration: none">skills.sh</a>
+          </div>
+        </div>
+        <div class="footer-wordmark font-display">CRAFTMOTION</div>
+      </div>
+    </footer>
 
     <script>
       const root = document.documentElement;
-      const themeBtn = document.getElementById('themeToggle');
-      const reducedBtn = document.getElementById('reducedToggle');
+      const themeToggle = document.getElementById('themeToggle');
+      const reducedToggle = document.getElementById('reducedToggle');
+      const progress = document.getElementById('scrollProgress');
 
-      themeBtn.addEventListener('click', () => {
+      // Scroll progress hairline
+      window.addEventListener(
+        'scroll',
+        () => {
+          const h = document.documentElement.scrollHeight - window.innerHeight;
+          const pct = h > 0 ? window.scrollY / h : 0;
+          progress.style.transform = `scaleX(${Math.min(1, Math.max(0, pct))})`;
+        },
+        { passive: true },
+      );
+
+      // IntersectionObserver ScrollReveal
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.setAttribute('data-shown', 'true');
+              io.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12 },
+      );
+      document.querySelectorAll('.scroll-reveal').forEach((el) => io.observe(el));
+
+      // Theme & Reduced motion toggles
+      themeToggle.addEventListener('click', () => {
         const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
         root.setAttribute('data-theme', next);
-        themeBtn.textContent = next === 'dark' ? 'Light mode' : 'Dark mode';
+        themeToggle.textContent = next === 'dark' ? 'Light' : 'Dark';
       });
 
-      reducedBtn.addEventListener('click', () => {
-        const isReduced = root.getAttribute('data-reduced') === 'true';
-        root.setAttribute('data-reduced', isReduced ? 'false' : 'true');
-        reducedBtn.classList.toggle('active', !isReduced);
+      reducedToggle.addEventListener('click', () => {
+        const on = root.getAttribute('data-reduced') === 'true';
+        root.setAttribute('data-reduced', on ? 'false' : 'true');
+        reducedToggle.classList.toggle('on', !on);
       });
 
+      // Copy install command
       document.getElementById('copyInstall').addEventListener('click', async (e) => {
         await navigator.clipboard.writeText('npx skills add rakhaviantoni/craftmotion');
         e.target.textContent = 'Copied';
         setTimeout(() => (e.target.textContent = 'Copy'), 1600);
       });
 
+      // Live Portaled Dropdown Demo
+      let portalMenu = null;
+      const demoBtn = document.getElementById('demoPortalBtn');
+      function closePortalMenu() {
+        if (portalMenu) {
+          portalMenu.remove();
+          portalMenu = null;
+        }
+      }
+      demoBtn.addEventListener('click', () => {
+        if (portalMenu) {
+          closePortalMenu();
+          return;
+        }
+        const rect = demoBtn.getBoundingClientRect();
+        portalMenu = document.createElement('div');
+        portalMenu.className = 'fake-menu';
+        portalMenu.style.position = 'fixed';
+        portalMenu.style.zIndex = '90';
+        portalMenu.style.top = `${rect.bottom + 8}px`;
+        portalMenu.style.left = `${rect.left}px`;
+        portalMenu.innerHTML = '<div>Pro ($15/mo)</div><div>Agency ($39/mo)</div><div>Free ($0)</div>';
+        portalMenu.querySelectorAll('div').forEach((row) => {
+          row.style.cursor = 'pointer';
+          row.addEventListener('click', () => {
+            demoBtn.textContent = `Plan: ${row.textContent.split(' ')[0]} ▾ (click me)`;
+            closePortalMenu();
+          });
+        });
+        document.body.appendChild(portalMenu);
+      });
+      window.addEventListener('scroll', closePortalMenu, true);
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closePortalMenu();
+      });
+
       // Easing visualizer
-      let toggled = false;
+      let dir = false;
       function replayEasing() {
         const reduced = root.getAttribute('data-reduced') === 'true';
-        toggled = !toggled;
-        document.querySelectorAll('.track-puck').forEach((puck) => {
-          const railWidth = puck.parentElement.clientWidth - 36;
-          const ease = puck.getAttribute('data-ease');
-          puck.style.transition = reduced ? 'none' : `transform 750ms ${ease}`;
-          puck.style.transform = `translateX(${toggled ? Math.max(0, railWidth) : 0}px)`;
+        dir = !dir;
+        document.querySelectorAll('.puck').forEach((puck) => {
+          const dist = Math.max(0, puck.parentElement.clientWidth - 40);
+          puck.style.transition = reduced ? 'none' : `transform 760ms ${puck.getAttribute('data-ease')}`;
+          puck.style.transform = `translateX(${dir ? dist : 0}px)`;
         });
       }
       document.getElementById('replayEasing').addEventListener('click', replayEasing);
-      setTimeout(replayEasing, 450);
+      setTimeout(replayEasing, 600);
 
       // Segmented switch
       const segThumb = document.getElementById('segThumb');
@@ -767,9 +1287,9 @@
         btn.addEventListener('click', () => {
           const idx = Number(btn.getAttribute('data-idx'));
           segThumb.style.transform = `translateX(${idx * 100}%)`;
-          document
-            .querySelectorAll('#segSwitch button')
-            .forEach((b) => b.setAttribute('aria-selected', b === btn ? 'true' : 'false'));
+          document.querySelectorAll('#segSwitch button').forEach((b) => {
+            b.setAttribute('aria-selected', b === btn ? 'true' : 'false');
+          });
         });
       });
 
@@ -777,12 +1297,11 @@
       document.querySelectorAll('.fold-trigger').forEach((btn) => {
         btn.addEventListener('click', () => {
           const item = btn.parentElement;
-          const isOpen = item.getAttribute('data-open') === 'true';
-          item.setAttribute('data-open', isOpen ? 'false' : 'true');
+          item.setAttribute('data-open', item.getAttribute('data-open') === 'true' ? 'false' : 'true');
         });
       });
 
-      // Delivery Gate
+      // Delivery gate
       const GATES = [
         'GPU-only motion (no transition: all)',
         'prefers-reduced-motion handled',
@@ -795,56 +1314,49 @@
       const gateState = GATES.map(() => true);
       const gateList = document.getElementById('gateList');
       const gateScore = document.getElementById('gateScore');
-
       function renderGates() {
         gateList.innerHTML = '';
         GATES.forEach((label, i) => {
           const row = document.createElement('div');
           row.className = 'gate-row';
-          row.innerHTML = `<span>${label}</span><span class="gate-status ${
-            gateState[i] ? 'pass' : 'fail'
-          }">${gateState[i] ? 'PASS' : 'FAIL'}</span>`;
+          row.innerHTML = `<span>${label}</span><span class="badge font-mono ${gateState[i] ? 'ok' : 'bad'}">${gateState[i] ? 'PASS' : 'FAIL'}</span>`;
           row.addEventListener('click', () => {
             gateState[i] = !gateState[i];
             renderGates();
           });
           gateList.appendChild(row);
         });
-        const passed = gateState.filter(Boolean).length;
-        gateScore.textContent = `${passed} / ${GATES.length} PASS`;
+        gateScore.textContent = `${gateState.filter(Boolean).length} / ${GATES.length} PASS`;
       }
       renderGates();
 
-      // DESIGN.md Generator
+      // DESIGN.md generator
       const genName = document.getElementById('genName');
       const genFont = document.getElementById('genFont');
       const genAccent = document.getElementById('genAccent');
       const genHero = document.getElementById('genHero');
       const designOutput = document.getElementById('designOutput');
-
-      function renderDesignMd() {
+      function renderDesign() {
         designOutput.textContent = `# DESIGN.md
 
 ## Brand
-- Product: ${genName.value || 'My Product'}
+- Product: ${genName.value || 'My Studio'}
 - Typography: ${genFont.value}
 - Accent: ${genAccent.value}
 
-## Motion Picks
+## Signature Motion
 - Hero: ${genHero.value}
 - Buttons: Rollover + Arrow Shift
 - Accordions: CSS Grid 0fr -> 1fr
-- Overlays: Portaled to document.body
+- Overlays & dropdowns: Portaled to document.body
 
 ## Rules
 - GPU-only motion (transform, opacity, clip-path)
 - Light & dark parity + prefers-reduced-motion
-- Zero fake metrics or generic AI gradients`;
+- Zero fake metrics or unprompted gradients`;
       }
-      [genName, genFont, genAccent, genHero].forEach((el) =>
-        el.addEventListener('input', renderDesignMd),
-      );
-      renderDesignMd();
+      [genName, genFont, genAccent, genHero].forEach((el) => el.addEventListener('input', renderDesign));
+      renderDesign();
 
       document.getElementById('copyDesign').addEventListener('click', async (e) => {
         await navigator.clipboard.writeText(designOutput.textContent);
