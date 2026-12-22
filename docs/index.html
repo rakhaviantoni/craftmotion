@@ -3,13 +3,13 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>craftmotion — Motion &amp; Layout Craft for AI Coding Agents</title>
+    <title>craftmotion | Motion and Layout Craft for AI Coding Agents</title>
     <meta
       name="description"
-      content="70+ curated GPU-composited motion patterns, 3-tier quality gates, broken-vs-fixed production snippets, and copy-paste CSS/React primitives for AI coding agents."
+      content="GPU-composited motion patterns, 3-tier quality gates, broken-vs-fixed snippets, and copy-paste CSS and React primitives for AI coding agents."
     />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="craftmotion — Motion &amp; Layout Craft for AI Coding Agents" />
+    <meta property="og:title" content="craftmotion | Motion and Layout Craft for AI Coding Agents" />
     <meta
       property="og:description"
       content="Interactive playground for GPU-composited easing curves, tactile controls, broken-vs-fixed sandboxes, and a DESIGN.md generator."
@@ -19,7 +19,7 @@
       content="https://raw.githubusercontent.com/rakhaviantoni/craftmotion/main/assets/cover.svg"
     />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="craftmotion — Motion &amp; Layout Craft for AI Coding Agents" />
+    <meta name="twitter:title" content="craftmotion | Motion and Layout Craft for AI Coding Agents" />
     <meta
       name="twitter:description"
       content="Interactive playground for GPU-composited easing curves, tactile controls, and 3-tier UI craft gates."
@@ -44,7 +44,7 @@
         --bg: #f6f5f1;
         --surface: #ffffff;
         --surface-subtle: #eeece6;
-        --surface-translucent: rgba(255, 255, 255, 0.86);
+        --surface-translucent: rgba(255, 255, 255, 0.88);
         --ink: #0f0f10;
         --ink-muted: #585753;
         --ink-faint: #86847d;
@@ -67,7 +67,7 @@
         --bg: #09090b;
         --surface: #111113;
         --surface-subtle: #18181b;
-        --surface-translucent: rgba(17, 17, 19, 0.84);
+        --surface-translucent: rgba(17, 17, 19, 0.86);
         --ink: #f4f3ee;
         --ink-muted: #a1a09a;
         --ink-faint: #6f6e69;
@@ -116,7 +116,6 @@
         font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
       }
 
-      /* Scroll progress hairline */
       #scrollProgress {
         position: fixed;
         top: 0;
@@ -130,7 +129,7 @@
         pointer-events: none;
       }
 
-      /* Architectural side-rail frame */
+      /* Architectural side-rail frame with generous inner breathing room */
       .band {
         border-bottom: 1px solid var(--border);
         background: var(--bg);
@@ -141,22 +140,30 @@
       }
 
       .frame {
-        max-width: 1180px;
+        max-width: 1220px;
         margin: 0 auto;
         border-left: 1px solid var(--border);
         border-right: 1px solid var(--border);
-        padding: 0 28px;
+        padding-left: 56px;
+        padding-right: 56px;
+      }
+
+      @media (max-width: 900px) {
+        .frame {
+          padding-left: 32px;
+          padding-right: 32px;
+        }
       }
 
       @media (max-width: 640px) {
         .frame {
           border-left: 0;
           border-right: 0;
-          padding: 0 20px;
+          padding-left: 20px;
+          padding-right: 20px;
         }
       }
 
-      /* Minimal top morph navbar */
       header {
         position: sticky;
         top: 0;
@@ -198,12 +205,12 @@
       .nav-links {
         display: flex;
         align-items: center;
-        gap: 22px;
+        gap: 24px;
         font-size: 13px;
         font-weight: 500;
       }
 
-      @media (max-width: 760px) {
+      @media (max-width: 820px) {
         .nav-links {
           display: none;
         }
@@ -250,7 +257,7 @@
         background: var(--surface);
         color: var(--ink-muted);
         border-radius: 999px;
-        padding: 6px 12px;
+        padding: 6px 13px;
         font-size: 12px;
         font-weight: 500;
         transition:
@@ -275,7 +282,87 @@
         color: var(--accent);
       }
 
-      /* Rollover + Arrow Shift Primary Button */
+      /* Custom Portaled Dropdown (same behavior as Handoffly SelectDropdown) */
+      .dd-trigger {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 10px 14px;
+        border-radius: 12px;
+        border: 1px solid var(--border-strong);
+        background: var(--bg);
+        color: var(--ink);
+        font-size: 13px;
+        font-family: inherit;
+        font-weight: 500;
+        cursor: pointer;
+        transition:
+          border-color calc(160ms * var(--motion)) var(--ease-out),
+          transform calc(130ms * var(--motion)) var(--ease-out);
+      }
+
+      .dd-trigger:hover {
+        border-color: var(--accent);
+      }
+
+      .dd-trigger svg {
+        transition: transform calc(180ms * var(--motion)) var(--ease-out);
+        flex-shrink: 0;
+        color: var(--ink-muted);
+      }
+
+      .dd-trigger[aria-expanded='true'] svg {
+        transform: rotate(180deg);
+      }
+
+      .dd-menu {
+        position: fixed;
+        z-index: 95;
+        list-style: none;
+        margin: 0;
+        padding: 5px;
+        border-radius: 12px;
+        border: 1px solid var(--border-strong);
+        background: var(--surface);
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+        max-height: 260px;
+        overflow-y: auto;
+      }
+
+      .dd-option {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 8px 11px;
+        border: 0;
+        border-radius: 8px;
+        background: transparent;
+        color: var(--ink-muted);
+        font-size: 12.5px;
+        font-family: inherit;
+        text-align: left;
+        cursor: pointer;
+        transition:
+          background-color calc(140ms * var(--motion)) var(--ease-out),
+          color calc(140ms * var(--motion)) var(--ease-out);
+      }
+
+      .dd-option:hover {
+        background: var(--surface-subtle);
+        color: var(--ink);
+      }
+
+      .dd-option[aria-selected='true'] {
+        background: var(--accent-soft);
+        color: var(--ink);
+        font-weight: 600;
+      }
+
+      /* Primary Rollover + Arrow Shift button */
       .btn-premium {
         display: inline-flex;
         align-items: center;
@@ -287,6 +374,7 @@
         border: 0;
         font-size: 13px;
         font-weight: 600;
+        font-family: inherit;
         cursor: pointer;
         text-decoration: none;
         background: var(--btn-primary-bg);
@@ -363,9 +451,10 @@
         transform: translateX(0);
       }
 
-      /* Hero reveal */
+      /* Hero */
       .hero-pad {
-        padding: 84px 0 64px;
+        padding-top: 88px;
+        padding-bottom: 72px;
       }
 
       .reveal-mask {
@@ -395,7 +484,7 @@
 
       .hero h1 {
         margin: 0;
-        font-size: clamp(3rem, 7vw, 5.8rem);
+        font-size: clamp(3rem, 6.8vw, 5.6rem);
         font-weight: 800;
         line-height: 0.96;
         letter-spacing: -0.04em;
@@ -426,10 +515,10 @@
         display: inline-flex;
         align-items: center;
         gap: 14px;
-        padding: 10px 10px 10px 18px;
+        padding: 9px 9px 9px 18px;
         border-radius: 999px;
         border: 1px solid var(--border-strong);
-        background: var(--surface);
+        background: var(--bg);
         font-size: 12.5px;
       }
 
@@ -455,9 +544,10 @@
         transform: scale(0.96);
       }
 
-      /* Section spacing */
+      /* Sections */
       .band-pad {
-        padding: 76px 0;
+        padding-top: 80px;
+        padding-bottom: 80px;
       }
 
       .section-title {
@@ -476,7 +566,6 @@
         color: var(--ink-muted);
       }
 
-      /* Scroll reveal */
       .scroll-reveal {
         opacity: 0;
         transform: translateY(18px);
@@ -490,7 +579,7 @@
         transform: translateY(0);
       }
 
-      /* Segmented switch */
+      /* Segmented Switch */
       .seg {
         position: relative;
         display: inline-grid;
@@ -529,12 +618,12 @@
         color: var(--ink);
       }
 
-      /* Before/After interactive sandbox */
+      /* Sandbox */
       .sandbox-grid {
         margin-top: 28px;
         display: grid;
         grid-template-columns: 1fr 1fr;
-        gap: 18px;
+        gap: 20px;
       }
 
       @media (max-width: 820px) {
@@ -545,9 +634,9 @@
 
       .sandbox-card {
         border: 1px solid var(--border);
-        background: var(--bg);
+        background: var(--surface);
         border-radius: 18px;
-        padding: 24px;
+        padding: 26px;
         display: flex;
         flex-direction: column;
         gap: 14px;
@@ -555,26 +644,22 @@
 
       .sandbox-card.fixed {
         border-color: color-mix(in srgb, var(--accent) 45%, transparent);
-        background: var(--surface);
       }
 
-      .badge {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
+      .state-label {
+        font-size: 11px;
+        font-weight: 600;
         width: fit-content;
         padding: 4px 10px;
         border-radius: 999px;
-        font-size: 10.5px;
-        font-weight: 600;
       }
 
-      .badge.bad {
+      .state-label.bad {
         background: color-mix(in srgb, var(--bad) 14%, transparent);
         color: var(--bad);
       }
 
-      .badge.ok {
+      .state-label.ok {
         background: color-mix(in srgb, var(--ok) 14%, transparent);
         color: var(--ok);
       }
@@ -583,17 +668,17 @@
         border: 1px dashed var(--border-strong);
         border-radius: 12px;
         padding: 16px;
-        height: 82px;
+        height: 86px;
         overflow: hidden;
         position: relative;
         background: var(--surface-subtle);
       }
 
-      .fake-menu {
+      .sample-menu {
         position: absolute;
         top: 52px;
         left: 16px;
-        width: 190px;
+        width: 196px;
         padding: 6px;
         border-radius: 10px;
         border: 1px solid var(--border-strong);
@@ -602,12 +687,12 @@
         font-size: 12px;
       }
 
-      .fake-menu div {
+      .sample-menu div {
         padding: 6px 10px;
         border-radius: 6px;
       }
 
-      .fake-menu div:first-child {
+      .sample-menu div:first-child {
         background: var(--accent-soft);
         color: var(--ink);
         font-weight: 600;
@@ -623,7 +708,7 @@
 
       .easing-row {
         display: grid;
-        grid-template-columns: 230px 1fr;
+        grid-template-columns: 240px 1fr;
         gap: 18px;
         align-items: center;
       }
@@ -656,12 +741,67 @@
         background: var(--ink-faint);
       }
 
-      /* Flexible Image Trio */
+      /* Pattern Catalog Browser */
+      .filter-bar {
+        margin-top: 24px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .catalog-grid {
+        margin-top: 20px;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      @media (max-width: 900px) {
+        .catalog-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 600px) {
+        .catalog-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .catalog-card {
+        border: 1px solid var(--border);
+        background: var(--surface);
+        border-radius: 16px;
+        padding: 20px;
+        transition:
+          transform calc(200ms * var(--motion)) var(--ease-out),
+          border-color calc(180ms * var(--motion)) var(--ease-out);
+      }
+
+      .catalog-card:hover {
+        transform: translateY(-2px);
+        border-color: var(--accent);
+      }
+
+      .catalog-card h3 {
+        margin: 0;
+        font-size: 16px;
+        font-weight: 700;
+      }
+
+      .catalog-card p {
+        margin: 6px 0 0;
+        font-size: 12.5px;
+        line-height: 1.55;
+        color: var(--ink-muted);
+      }
+
+      /* Flexible Trio */
       .trio {
         margin-top: 28px;
         display: flex;
-        gap: 12px;
-        height: 220px;
+        gap: 14px;
+        height: 210px;
       }
 
       @media (max-width: 700px) {
@@ -675,19 +815,18 @@
         flex: 1;
         border-radius: 18px;
         border: 1px solid var(--border);
-        background: var(--bg);
-        padding: 22px;
+        background: var(--surface);
+        padding: 24px;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
-        cursor: pointer;
         transition:
           flex calc(380ms * var(--motion)) var(--ease-out),
           border-color calc(200ms * var(--motion)) var(--ease-out);
       }
 
       .trio-card:hover {
-        flex: 1.75;
+        flex: 1.7;
         border-color: var(--accent);
       }
 
@@ -695,6 +834,77 @@
         .trio-card:hover {
           flex: 1;
         }
+      }
+
+      /* Delivery gate */
+      .gate-list {
+        margin-top: 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .gate-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 13px 18px;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        background: var(--bg);
+        cursor: pointer;
+        font-size: 13.5px;
+        transition: border-color calc(160ms * var(--motion)) var(--ease-out);
+      }
+
+      .gate-row:hover {
+        border-color: var(--border-strong);
+      }
+
+      /* Generator */
+      .gen-grid {
+        margin-top: 26px;
+        display: grid;
+        grid-template-columns: 1fr 1.15fr;
+        gap: 24px;
+      }
+
+      @media (max-width: 820px) {
+        .gen-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .field label {
+        display: block;
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--ink-muted);
+        margin-bottom: 6px;
+      }
+
+      .field input {
+        width: 100%;
+        padding: 10px 14px;
+        border-radius: 12px;
+        border: 1px solid var(--border-strong);
+        background: var(--bg);
+        color: var(--ink);
+        font-size: 13px;
+        font-family: inherit;
+      }
+
+      pre {
+        margin: 0;
+        padding: 22px;
+        border-radius: 16px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--ink);
+        font-size: 12px;
+        line-height: 1.65;
+        overflow-x: auto;
       }
 
       /* Accordion */
@@ -767,83 +977,12 @@
         color: var(--ink-muted);
       }
 
-      /* Delivery gate */
-      .gate-list {
-        margin-top: 24px;
-        display: flex;
-        flex-direction: column;
-        gap: 8px;
-      }
-
-      .gate-row {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-        padding: 13px 16px;
-        border-radius: 12px;
-        border: 1px solid var(--border);
-        background: var(--bg);
-        cursor: pointer;
-        font-size: 13.5px;
-        transition: border-color calc(160ms * var(--motion)) var(--ease-out);
-      }
-
-      .gate-row:hover {
-        border-color: var(--border-strong);
-      }
-
-      /* Generator */
-      .gen-grid {
-        margin-top: 26px;
-        display: grid;
-        grid-template-columns: 1fr 1.15fr;
-        gap: 20px;
-      }
-
-      @media (max-width: 820px) {
-        .gen-grid {
-          grid-template-columns: 1fr;
-        }
-      }
-
-      .field label {
-        display: block;
-        font-size: 11.5px;
-        font-weight: 500;
-        color: var(--ink-muted);
-        margin-bottom: 6px;
-      }
-
-      .field input,
-      .field select {
-        width: 100%;
-        padding: 10px 12px;
-        border-radius: 10px;
-        border: 1px solid var(--border-strong);
-        background: var(--bg);
-        color: var(--ink);
-        font-size: 13px;
-        font-family: inherit;
-      }
-
-      pre {
-        margin: 0;
-        padding: 20px;
-        border-radius: 14px;
-        border: 1px solid var(--border);
-        background: var(--bg);
-        color: var(--ink);
-        font-size: 12px;
-        line-height: 1.6;
-        overflow-x: auto;
-      }
-
-      /* Architectural Stretching Wordmark Footer */
+      /* Footer */
       footer {
         background: #09090b;
         color: #f4f3ee;
-        padding: 64px 0 36px;
+        padding-top: 64px;
+        padding-bottom: 40px;
       }
 
       .footer-top {
@@ -890,9 +1029,9 @@
         </a>
 
         <nav class="nav-links">
-          <a class="editorial-link" href="#sandbox">Before &amp; After</a>
+          <a class="editorial-link" href="#sandbox">Before and After</a>
           <a class="editorial-link" href="#easing">Easing</a>
-          <a class="editorial-link" href="#controls">Controls</a>
+          <a class="editorial-link" href="#catalog">Patterns</a>
           <a class="editorial-link" href="#gate">Delivery Gate</a>
           <a class="editorial-link" href="#generator">DESIGN.md</a>
         </nav>
@@ -904,7 +1043,6 @@
       </div>
     </header>
 
-    <!-- 1. Hero -->
     <section class="band surface hero">
       <div class="frame hero-pad">
         <h1 class="font-display">
@@ -912,7 +1050,7 @@
           <span class="reveal-mask"><span class="reveal-line delay-1">Rules agents <span class="accent">actually obey.</span></span></span>
         </h1>
         <p class="hero-sub">
-          70+ named GPU-composited interaction patterns, custom easing curves,
+          Named GPU-composited interaction patterns, custom easing curves,
           broken-vs-fixed production snippets, React primitives, and a mandatory
           PASS/FAIL delivery gate built for AI coding agents.
         </p>
@@ -943,7 +1081,6 @@
       </div>
     </section>
 
-    <!-- 2. Interactive Before / After Sandbox -->
     <section id="sandbox" class="band">
       <div class="frame band-pad">
         <div class="scroll-reveal">
@@ -956,28 +1093,28 @@
 
         <div class="sandbox-grid scroll-reveal">
           <div class="sandbox-card">
-            <span class="badge bad font-mono">BEFORE · CLIPPED</span>
-            <strong class="font-display" style="font-size: 18px">Dropdown inside overflow container</strong>
+            <span class="state-label bad font-mono">Before: Clipped</span>
+            <strong class="font-display" style="font-size: 19px">Dropdown inside overflow container</strong>
             <div class="clip-box">
-              <button class="chip-btn" type="button">Plan: Pro ▾</button>
-              <div class="fake-menu">
+              <button class="chip-btn" type="button">Plan: Pro</button>
+              <div class="sample-menu">
                 <div>Pro ($15/mo)</div>
                 <div>Agency ($39/mo)</div>
                 <div>Free ($0)</div>
               </div>
             </div>
-            <p style="margin: 0; font-size: 12.5px; color: var(--ink-muted)">
-              Table wrappers with <code>overflow-x-auto</code> slice absolute menus right in half.
+            <p style="margin: 0; font-size: 13px; color: var(--ink-muted)">
+              Table wrappers with <code>overflow-x-auto</code> slice absolute menus in half.
             </p>
           </div>
 
           <div class="sandbox-card fixed">
-            <span class="badge ok font-mono">AFTER · PORTALED</span>
-            <strong class="font-display" style="font-size: 18px">Viewport-aware BodyPortal menu</strong>
+            <span class="state-label ok font-mono">After: Portaled</span>
+            <strong class="font-display" style="font-size: 19px">Viewport-aware BodyPortal menu</strong>
             <div class="clip-box" style="overflow: visible">
-              <button class="chip-btn on" id="demoPortalBtn" type="button">Plan: Pro ▾ (click me)</button>
+              <button class="chip-btn on" id="demoPortalBtn" type="button">Plan: Pro (click to test)</button>
             </div>
-            <p style="margin: 0; font-size: 12.5px; color: var(--ink-muted)">
+            <p style="margin: 0; font-size: 13px; color: var(--ink-muted)">
               Rendered directly to <code>document.body</code> with auto-flip upward and Escape dismissal.
             </p>
           </div>
@@ -985,7 +1122,6 @@
       </div>
     </section>
 
-    <!-- 3. Easing Curve Visualizer -->
     <section id="easing" class="band surface">
       <div class="frame band-pad">
         <div style="display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px">
@@ -995,7 +1131,10 @@
               Identical distance and duration. Hit Replay to feel why custom curves replace generic CSS ease.
             </p>
           </div>
-          <button class="btn-premium accent" id="replayEasing" type="button">Replay curves</button>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap">
+            <button class="btn-premium secondary" id="copyTokens" type="button">Copy CSS tokens</button>
+            <button class="btn-premium accent" id="replayEasing" type="button">Replay curves</button>
+          </div>
         </div>
 
         <div class="easing-list scroll-reveal">
@@ -1019,21 +1158,23 @@
       </div>
     </section>
 
-    <!-- 4. Controls & Flexible Trio -->
-    <section id="controls" class="band">
+    <section id="catalog" class="band">
       <div class="frame band-pad">
         <div class="scroll-reveal">
-          <h2 class="section-title font-display">Tactile controls &amp; flexible hover cards</h2>
+          <h2 class="section-title font-display">Pattern catalog browser</h2>
           <p class="section-desc">
-            Every interaction animates only transform, opacity, or clip-path at 60fps.
+            Filter the core interaction categories included inside craftmotion.
           </p>
         </div>
 
-        <div style="margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 18px" class="scroll-reveal">
+        <div class="filter-bar scroll-reveal" id="catalogFilters"></div>
+        <div class="catalog-grid scroll-reveal" id="catalogGrid"></div>
+
+        <div style="margin-top: 36px; display: flex; flex-wrap: wrap; align-items: center; gap: 18px" class="scroll-reveal">
           <button class="btn-premium accent" type="button">
             <span class="roll-mask">
-              <span class="roll-a">Hover &amp; press me</span>
-              <span class="roll-b" aria-hidden="true">Hover &amp; press me</span>
+              <span class="roll-a">Hover and press me</span>
+              <span class="roll-b" aria-hidden="true">Hover and press me</span>
             </span>
           </button>
 
@@ -1049,54 +1190,46 @@
 
         <div class="trio scroll-reveal">
           <div class="trio-card">
-            <span class="font-mono" style="font-size: 11px; color: var(--accent)">01</span>
-            <div>
-              <h3 class="font-display" style="margin: 0; font-size: 22px">Page &amp; Scroll</h3>
-              <p style="margin: 6px 0 0; font-size: 13px; color: var(--ink-muted)">Sticky-safe fade entries, clip reveals, and IntersectionObserver choreography.</p>
-            </div>
+            <h3 class="font-display" style="margin: 0; font-size: 22px">Page and Scroll</h3>
+            <p style="margin: 8px 0 0; font-size: 13px; color: var(--ink-muted)">Sticky-safe fade entries, clip reveals, and IntersectionObserver choreography.</p>
           </div>
           <div class="trio-card">
-            <span class="font-mono" style="font-size: 11px; color: var(--accent)">02</span>
-            <div>
-              <h3 class="font-display" style="margin: 0; font-size: 22px">Buttons &amp; Overlays</h3>
-              <p style="margin: 6px 0 0; font-size: 13px; color: var(--ink-muted)">Dual-layer rollovers, arrow shifts, portaled dialogs, and unclipped dropdowns.</p>
-            </div>
+            <h3 class="font-display" style="margin: 0; font-size: 22px">Buttons and Overlays</h3>
+            <p style="margin: 8px 0 0; font-size: 13px; color: var(--ink-muted)">Dual-layer rollovers, arrow shifts, portaled dialogs, and unclipped dropdowns.</p>
           </div>
           <div class="trio-card">
-            <span class="font-mono" style="font-size: 11px; color: var(--accent)">03</span>
-            <div>
-              <h3 class="font-display" style="margin: 0; font-size: 22px">3-Tier Quality Gates</h3>
-              <p style="margin: 6px 0 0; font-size: 13px; color: var(--ink-muted)">Hard, Purpose, and Quality rules closing with a mandatory PASS/FAIL report.</p>
-            </div>
+            <h3 class="font-display" style="margin: 0; font-size: 22px">Three-Tier Gates</h3>
+            <p style="margin: 8px 0 0; font-size: 13px; color: var(--ink-muted)">Hard, Purpose, and Quality rules closing with a mandatory PASS/FAIL report.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 5. Delivery Gate -->
     <section id="gate" class="band surface">
       <div class="frame band-pad">
-        <div style="display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px">
+        <div style="display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 14px">
           <div class="scroll-reveal">
             <h2 class="section-title font-display">Mandatory Delivery Gate</h2>
             <p class="section-desc">
-              Toggle each gate to simulate a pre-ship report. Fix every FAIL before shipping.
+              Toggle each gate to simulate a pre-ship review, then copy the markdown report straight into your pull request.
             </p>
           </div>
-          <span class="font-mono" id="gateScore" style="font-size: 13px; font-weight: 600; color: var(--accent)">7 / 7 PASS</span>
+          <div style="display: flex; align-items: center; gap: 12px">
+            <span class="font-mono" id="gateScore" style="font-size: 13px; font-weight: 600; color: var(--accent)">7 / 7 PASS</span>
+            <button class="btn-premium secondary" id="copyReport" type="button">Copy report</button>
+          </div>
         </div>
         <div class="gate-list scroll-reveal" id="gateList"></div>
       </div>
     </section>
 
-    <!-- 6. DESIGN.md Generator -->
     <section id="generator" class="band">
       <div class="frame band-pad">
         <div style="display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px">
           <div class="scroll-reveal">
             <h2 class="section-title font-display">DESIGN.md Generator</h2>
             <p class="section-desc">
-              Bring your own brand taste in one file. craftmotion enforces the engineering and quality gates.
+              Define your brand taste once. craftmotion enforces the motion engineering and quality gates.
             </p>
           </div>
           <button class="btn-premium accent" id="copyDesign" type="button">Copy DESIGN.md</button>
@@ -1109,24 +1242,16 @@
               <input id="genName" value="My Studio" />
             </div>
             <div class="field">
-              <label for="genFont">Typography pairing</label>
-              <select id="genFont">
-                <option value="Cabinet Grotesk + Switzer + JetBrains Mono">Cabinet Grotesk + Switzer + JetBrains Mono</option>
-                <option value="Instrument Serif + General Sans + JetBrains Mono">Instrument Serif + General Sans + JetBrains Mono</option>
-                <option value="Fraunces + Geist + IBM Plex Mono">Fraunces + Geist + IBM Plex Mono</option>
-              </select>
+              <label>Typography pairing</label>
+              <div id="fontDropdown"></div>
             </div>
             <div class="field">
               <label for="genAccent">Single signature accent</label>
               <input id="genAccent" value="#ff5941 (coral terracotta)" />
             </div>
             <div class="field">
-              <label for="genHero">Hero reveal pattern</label>
-              <select id="genHero">
-                <option value="Bold Typography Reveal + Expanding Card">Bold Typography Reveal + Expanding Card</option>
-                <option value="Minimal Hero Reveal">Minimal Hero Reveal</option>
-                <option value="Shrinking Hero">Shrinking Hero</option>
-              </select>
+              <label>Hero reveal pattern</label>
+              <div id="heroDropdown"></div>
             </div>
           </div>
           <pre id="designOutput" class="font-mono"></pre>
@@ -1134,7 +1259,6 @@
       </div>
     </section>
 
-    <!-- 7. Folding Rows FAQ -->
     <section id="faq" class="band surface">
       <div class="frame band-pad">
         <h2 class="section-title font-display scroll-reveal">Frequently asked questions</h2>
@@ -1169,7 +1293,7 @@
         <div class="footer-top">
           <div>
             <p class="font-display" style="margin: 0; font-size: 20px; font-weight: 800">craftmotion</p>
-            <p style="margin: 6px 0 0; font-size: 13px; color: #a1a09a">Motion &amp; layout craft for AI coding agents. MIT licensed.</p>
+            <p style="margin: 6px 0 0; font-size: 13px; color: #a1a09a">Motion and layout craft for AI coding agents. MIT licensed.</p>
           </div>
           <div style="display: flex; gap: 22px; align-items: center; font-size: 13px">
             <a href="https://github.com/rakhaviantoni/craftmotion" target="_blank" rel="noreferrer" style="color: #f4f3ee; text-decoration: none">GitHub</a>
@@ -1186,18 +1310,109 @@
       const reducedToggle = document.getElementById('reducedToggle');
       const progress = document.getElementById('scrollProgress');
 
-      // Scroll progress hairline
+      // Reusable portaled dropdown factory (mirrors Handoffly SelectDropdown)
+      let activeDropdownCleanup = null;
+      function createSelectDropdown({ mount, label, options, value, onChange }) {
+        let current = value;
+        const trigger = document.createElement('button');
+        trigger.type = 'button';
+        trigger.className = 'dd-trigger';
+        trigger.setAttribute('aria-haspopup', 'listbox');
+        trigger.setAttribute('aria-expanded', 'false');
+        trigger.setAttribute('aria-label', label);
+
+        const labelSpan = document.createElement('span');
+        labelSpan.textContent = current;
+        trigger.appendChild(labelSpan);
+        trigger.insertAdjacentHTML(
+          'beforeend',
+          '<svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+        );
+
+        let menu = null;
+        function close() {
+          if (menu) {
+            menu.remove();
+            menu = null;
+          }
+          trigger.setAttribute('aria-expanded', 'false');
+          document.removeEventListener('mousedown', onOutside);
+          document.removeEventListener('keydown', onKey);
+          window.removeEventListener('scroll', close, true);
+          window.removeEventListener('resize', close);
+          if (activeDropdownCleanup === close) activeDropdownCleanup = null;
+        }
+        function onOutside(e) {
+          if (trigger.contains(e.target) || (menu && menu.contains(e.target))) return;
+          close();
+        }
+        function onKey(e) {
+          if (e.key === 'Escape') close();
+        }
+
+        trigger.addEventListener('click', () => {
+          if (menu) {
+            close();
+            return;
+          }
+          if (activeDropdownCleanup) activeDropdownCleanup();
+          const rect = trigger.getBoundingClientRect();
+          menu = document.createElement('ul');
+          menu.className = 'dd-menu';
+          menu.setAttribute('role', 'listbox');
+          const estH = Math.min(260, options.length * 36 + 12);
+          const openUp = window.innerHeight - rect.bottom < estH && rect.top > estH;
+          menu.style.top = `${openUp ? Math.max(8, rect.top - estH - 6) : rect.bottom + 6}px`;
+          menu.style.left = `${Math.max(8, Math.min(rect.left, window.innerWidth - Math.max(200, rect.width) - 8))}px`;
+          menu.style.minWidth = `${rect.width}px`;
+
+          options.forEach((opt) => {
+            const li = document.createElement('li');
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'dd-option';
+            btn.setAttribute('role', 'option');
+            btn.setAttribute('aria-selected', opt === current ? 'true' : 'false');
+            btn.textContent = opt;
+            if (opt === current) {
+              btn.insertAdjacentHTML(
+                'beforeend',
+                '<svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3 3 7-7" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+              );
+            }
+            btn.addEventListener('click', () => {
+              current = opt;
+              labelSpan.textContent = opt;
+              onChange(opt);
+              close();
+            });
+            li.appendChild(btn);
+            menu.appendChild(li);
+          });
+
+          document.body.appendChild(menu);
+          trigger.setAttribute('aria-expanded', 'true');
+          activeDropdownCleanup = close;
+          document.addEventListener('mousedown', onOutside);
+          document.addEventListener('keydown', onKey);
+          window.addEventListener('scroll', close, true);
+          window.addEventListener('resize', close);
+        });
+
+        mount.appendChild(trigger);
+      }
+
+      // Scroll progress
       window.addEventListener(
         'scroll',
         () => {
           const h = document.documentElement.scrollHeight - window.innerHeight;
-          const pct = h > 0 ? window.scrollY / h : 0;
-          progress.style.transform = `scaleX(${Math.min(1, Math.max(0, pct))})`;
+          progress.style.transform = `scaleX(${h > 0 ? Math.min(1, Math.max(0, window.scrollY / h)) : 0})`;
         },
         { passive: true },
       );
 
-      // IntersectionObserver ScrollReveal
+      // IntersectionObserver reveal
       const io = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
@@ -1207,11 +1422,10 @@
             }
           });
         },
-        { threshold: 0.12 },
+        { threshold: 0.1 },
       );
       document.querySelectorAll('.scroll-reveal').forEach((el) => io.observe(el));
 
-      // Theme & Reduced motion toggles
       themeToggle.addEventListener('click', () => {
         const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
         root.setAttribute('data-theme', next);
@@ -1224,11 +1438,17 @@
         reducedToggle.classList.toggle('on', !on);
       });
 
-      // Copy install command
       document.getElementById('copyInstall').addEventListener('click', async (e) => {
         await navigator.clipboard.writeText('npx skills add rakhaviantoni/craftmotion');
         e.target.textContent = 'Copied';
         setTimeout(() => (e.target.textContent = 'Copy'), 1600);
+      });
+
+      document.getElementById('copyTokens').addEventListener('click', async (e) => {
+        const css = `:root {\n  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);\n  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);\n  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);\n}`;
+        await navigator.clipboard.writeText(css);
+        e.target.textContent = 'Copied';
+        setTimeout(() => (e.target.textContent = 'Copy CSS tokens'), 1600);
       });
 
       // Live Portaled Dropdown Demo
@@ -1247,16 +1467,16 @@
         }
         const rect = demoBtn.getBoundingClientRect();
         portalMenu = document.createElement('div');
-        portalMenu.className = 'fake-menu';
+        portalMenu.className = 'sample-menu';
         portalMenu.style.position = 'fixed';
-        portalMenu.style.zIndex = '90';
+        portalMenu.style.zIndex = '95';
         portalMenu.style.top = `${rect.bottom + 8}px`;
         portalMenu.style.left = `${rect.left}px`;
         portalMenu.innerHTML = '<div>Pro ($15/mo)</div><div>Agency ($39/mo)</div><div>Free ($0)</div>';
         portalMenu.querySelectorAll('div').forEach((row) => {
           row.style.cursor = 'pointer';
           row.addEventListener('click', () => {
-            demoBtn.textContent = `Plan: ${row.textContent.split(' ')[0]} ▾ (click me)`;
+            demoBtn.textContent = `Plan: ${row.textContent.split(' ')[0]} (click to test)`;
             closePortalMenu();
           });
         });
@@ -1281,6 +1501,49 @@
       document.getElementById('replayEasing').addEventListener('click', replayEasing);
       setTimeout(replayEasing, 600);
 
+      // Pattern catalog browser
+      const CATALOG = [
+        { cat: 'Transitions', title: 'Fade Entry', desc: 'Opacity crossfade without transform so sticky descendants keep working.' },
+        { cat: 'Transitions', title: 'Clip Reveal', desc: 'Directional clip-path curtain reveal for sharp minimal views.' },
+        { cat: 'Hero', title: 'Bold Typography Reveal', desc: 'Masked line-by-line upward rise synced to --ease-out.' },
+        { cat: 'Hero', title: 'Expanding Hero Frame', desc: 'Product surface unfolds smoothly from subtle scale into full width.' },
+        { cat: 'Buttons', title: 'Rollover and Arrow Shift', desc: 'Stacked dual-layer text swap with directional arrow transition.' },
+        { cat: 'Buttons', title: 'Editorial Underline Sweep', desc: 'Clean link at rest with left-to-right hairline sweep on hover.' },
+        { cat: 'Overlays', title: 'Portaled Select Dropdown', desc: 'Viewport-aware menu immune to overflow-x-auto table clipping.' },
+        { cat: 'Overlays', title: 'Right-Side Drawer', desc: 'Mobile-first off-canvas sheet with Escape and backdrop dismissal.' },
+        { cat: 'Scroll', title: 'Sticky List Workflow', desc: 'Sticky narrative column paired with scrolling numbered step panels.' },
+        { cat: 'Scroll', title: 'Folding Rows (0fr to 1fr)', desc: 'Pure CSS Grid accordion with zero JS height measurement.' },
+        { cat: 'Scroll', title: 'Flexible Image Trio', desc: 'Three side-by-side panels that smoothly expand on hover.' },
+        { cat: 'Overlays', title: 'Custom Confirm Dialog', desc: 'Accessible alertdialog replacing browser window.confirm() prompts.' },
+      ];
+      const CATS = ['All', 'Transitions', 'Hero', 'Buttons', 'Scroll', 'Overlays'];
+      let activeCat = 'All';
+      const filtersEl = document.getElementById('catalogFilters');
+      const gridEl = document.getElementById('catalogGrid');
+
+      function renderCatalog() {
+        filtersEl.innerHTML = '';
+        CATS.forEach((cat) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `chip-btn ${cat === activeCat ? 'on' : ''}`;
+          btn.textContent = cat;
+          btn.addEventListener('click', () => {
+            activeCat = cat;
+            renderCatalog();
+          });
+          filtersEl.appendChild(btn);
+        });
+        gridEl.innerHTML = '';
+        CATALOG.filter((item) => activeCat === 'All' || item.cat === activeCat).forEach((item) => {
+          const card = document.createElement('div');
+          card.className = 'catalog-card';
+          card.innerHTML = `<h3>${item.title}</h3><p>${item.desc}</p>`;
+          gridEl.appendChild(card);
+        });
+      }
+      renderCatalog();
+
       // Segmented switch
       const segThumb = document.getElementById('segThumb');
       document.querySelectorAll('#segSwitch button').forEach((btn) => {
@@ -1301,14 +1564,14 @@
         });
       });
 
-      // Delivery gate
+      // Delivery gate + markdown copy
       const GATES = [
         'GPU-only motion (no transition: all)',
         'prefers-reduced-motion handled',
-        'Sticky safe & overlays/dropdowns portaled',
-        'Light + dark mode contrast & mobile layout',
+        'Sticky safe and overlays portaled',
+        'Light and dark mode contrast verified',
         'Custom confirm dialogs on destructive actions',
-        'No fake stats, slop gradients, or eyebrow clutter',
+        'No fake stats, gradients, or eyebrow clutter',
         'Clean copy (no em-dashes or middle-dots)',
       ];
       const gateState = GATES.map(() => true);
@@ -1319,7 +1582,7 @@
         GATES.forEach((label, i) => {
           const row = document.createElement('div');
           row.className = 'gate-row';
-          row.innerHTML = `<span>${label}</span><span class="badge font-mono ${gateState[i] ? 'ok' : 'bad'}">${gateState[i] ? 'PASS' : 'FAIL'}</span>`;
+          row.innerHTML = `<span>${label}</span><span class="state-label font-mono ${gateState[i] ? 'ok' : 'bad'}">${gateState[i] ? 'PASS' : 'FAIL'}</span>`;
           row.addEventListener('click', () => {
             gateState[i] = !gateState[i];
             renderGates();
@@ -1330,32 +1593,72 @@
       }
       renderGates();
 
-      // DESIGN.md generator
+      document.getElementById('copyReport').addEventListener('click', async (e) => {
+        const rows = GATES.map((g, i) => `| ${g} | ${gateState[i] ? 'PASS' : 'FAIL'} |`).join('\n');
+        const md = `| Gate | Status |\n|---|---|\n${rows}`;
+        await navigator.clipboard.writeText(md);
+        e.target.textContent = 'Copied';
+        setTimeout(() => (e.target.textContent = 'Copy report'), 1600);
+      });
+
+      // DESIGN.md generator with custom portaled dropdowns
       const genName = document.getElementById('genName');
-      const genFont = document.getElementById('genFont');
       const genAccent = document.getElementById('genAccent');
-      const genHero = document.getElementById('genHero');
       const designOutput = document.getElementById('designOutput');
+      let selectedFont = 'Cabinet Grotesk + Switzer + JetBrains Mono';
+      let selectedHero = 'Bold Typography Reveal + Expanding Card';
+
+      createSelectDropdown({
+        mount: document.getElementById('fontDropdown'),
+        label: 'Typography pairing',
+        value: selectedFont,
+        options: [
+          'Cabinet Grotesk + Switzer + JetBrains Mono',
+          'Instrument Serif + General Sans + JetBrains Mono',
+          'Fraunces + Geist + IBM Plex Mono',
+        ],
+        onChange: (val) => {
+          selectedFont = val;
+          renderDesign();
+        },
+      });
+
+      createSelectDropdown({
+        mount: document.getElementById('heroDropdown'),
+        label: 'Hero reveal pattern',
+        value: selectedHero,
+        options: [
+          'Bold Typography Reveal + Expanding Card',
+          'Minimal Hero Reveal',
+          'Shrinking Hero',
+        ],
+        onChange: (val) => {
+          selectedHero = val;
+          renderDesign();
+        },
+      });
+
       function renderDesign() {
         designOutput.textContent = `# DESIGN.md
 
 ## Brand
 - Product: ${genName.value || 'My Studio'}
-- Typography: ${genFont.value}
+- Typography: ${selectedFont}
 - Accent: ${genAccent.value}
 
 ## Signature Motion
-- Hero: ${genHero.value}
-- Buttons: Rollover + Arrow Shift
+- Hero: ${selectedHero}
+- Buttons: Rollover and Arrow Shift
 - Accordions: CSS Grid 0fr -> 1fr
-- Overlays & dropdowns: Portaled to document.body
+- Overlays and dropdowns: Portaled to document.body
 
 ## Rules
 - GPU-only motion (transform, opacity, clip-path)
-- Light & dark parity + prefers-reduced-motion
+- Light and dark parity + prefers-reduced-motion
 - Zero fake metrics or unprompted gradients`;
       }
-      [genName, genFont, genAccent, genHero].forEach((el) => el.addEventListener('input', renderDesign));
+      genName.addEventListener('input', renderDesign);
+      genAccent.addEventListener('input', renderDesign);
       renderDesign();
 
       document.getElementById('copyDesign').addEventListener('click', async (e) => {
