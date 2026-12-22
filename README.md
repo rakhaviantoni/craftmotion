@@ -36,6 +36,19 @@ Open [rakhaviantoni.github.io/craftmotion](https://rakhaviantoni.github.io/craft
 - **Interactive Mandatory Delivery Gate** checklist that exports a copyable `PASS / FAIL` markdown report for PRs and agent chats.
 - **Portaled navbar dropdowns & mobile drawer** plus official inline SVG icons for **Claude Code**, **Codex**, **Cursor**, **Gemini CLI**, **Antigravity**, and **OpenCode**.
 
+## All-in-one coverage
+
+One install (`npx skills add rakhaviantoni/craftmotion`) covers six frontend craft disciplines instead of juggling separate skills:
+
+| Pillar | What `craftmotion` enforces |
+|---|---|
+| **Motion & Physics** | GPU-only `transform`/`opacity`/`clip-path`, custom easing curves, lerped zero-rerender scroll refs |
+| **UI & Layout** | Hairline neutral surfaces, descender-safe reveals, in-flow badges, sticky safety, portaled overlays |
+| **Mobile & Responsive** | Fluid reflow, right-side mobile drawer, `0fr -> 1fr` accordions, zero horizontal overflow |
+| **Human & Accessibility** | Keyboard dismissal (`Escape`, arrows), focus rings, `prefers-reduced-motion`, light/dark contrast |
+| **Copywriting** | Honest data, plain concise labels, zero em-dashes, zero middle-dots, zero filler pills |
+| **Code Hygiene** | Tailwind v4 `@layer components` discipline, zero `transition: all`, absolute segmented thumbs |
+
 ## Before and after
 
 | Area | Before (default output) | After (with `craftmotion`) |

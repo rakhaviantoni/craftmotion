@@ -65,20 +65,24 @@ export function PatternBrowser() {
         </p>
 
         <div className="mt-6 flex flex-wrap gap-2">
-          {CATS.map((c) => (
-            <button
-              key={c}
-              type="button"
-              onClick={() => setCat(c)}
-              className={`cursor-pointer rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors ${
-                cat === c
-                  ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]'
-                  : 'border-[var(--border)] bg-[var(--surface)] text-[var(--ink-muted)] hover:text-[var(--ink)]'
-              }`}
-            >
-              {c}
-            </button>
-          ))}
+          {CATS.map((c) => {
+            const count = c === 'All' ? ITEMS.length : ITEMS.filter((i) => i.cat === c).length;
+            return (
+              <button
+                key={c}
+                type="button"
+                onClick={() => setCat(c)}
+                className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors ${
+                  cat === c
+                    ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]'
+                    : 'border-[var(--border)] bg-[var(--surface)] text-[var(--ink-muted)] hover:text-[var(--ink)]'
+                }`}
+              >
+                {c}
+                <span className="font-mono text-[10px] opacity-70 tabular-nums">{count}</span>
+              </button>
+            );
+          })}
         </div>
 
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

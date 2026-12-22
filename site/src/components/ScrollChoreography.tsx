@@ -197,7 +197,7 @@ export function ScrollChoreography() {
 
         {/* 1. REAL UI: Expanding Design System Release Frame (Before vs After) */}
         <div ref={expandRef} className="mt-10 grid gap-5 lg:grid-cols-[0.72fr_1.28fr] lg:items-stretch">
-          <div className="flex flex-col justify-between rounded-3xl border border-[var(--border)] bg-[var(--bg)] p-6 sm:p-7">
+          <div className="flex flex-col justify-between rounded-3xl border border-[var(--border-strong)] bg-[var(--bg)]/75 p-6 backdrop-blur-md sm:p-7">
             <div>
               <span className="inline-flex rounded-full bg-red-500/15 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-red-600 dark:text-red-400">
                 Before (Static)
@@ -217,7 +217,7 @@ export function ScrollChoreography() {
           <div
             ref={expandCardRef}
             style={{ transform: 'scale(0.91)', clipPath: 'inset(3.8% round 24px)' }}
-            className="flex flex-col justify-between rounded-3xl border border-[var(--border-strong)] bg-[#0f0f11] p-6 text-[#f4f3ee] will-change-transform sm:p-8"
+            className="flex flex-col justify-between rounded-3xl border border-white/15 bg-[#0f0f11]/78 p-6 text-[#f4f3ee] backdrop-blur-md will-change-transform sm:p-8"
           >
             <div className="flex items-center justify-between border-b border-white/10 pb-4">
               <div className="flex items-center gap-2.5">
@@ -302,10 +302,10 @@ export function ScrollChoreography() {
             <div
               ref={stackBaseRef}
               style={{ transformOrigin: 'top center' }}
-              className={`rounded-3xl border p-6 shadow-lg will-change-transform sm:p-9 ${
+              className={`rounded-3xl border p-6 shadow-lg backdrop-blur-md will-change-transform sm:p-9 ${
                 brokenStack
-                  ? 'relative border-red-500/45 bg-[var(--bg)]'
-                  : 'sticky top-20 z-10 border-[var(--border-strong)] bg-[var(--bg)]'
+                  ? 'relative border-red-500/45 bg-[var(--bg)]/80'
+                  : 'sticky top-20 z-10 border-[var(--border-strong)] bg-[var(--bg)]/75'
               }`}
             >
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-4">
@@ -337,7 +337,7 @@ export function ScrollChoreography() {
             </div>
 
             {/* Sliding top sheet: Production live */}
-            <div className="relative z-20 rounded-3xl border border-[var(--accent)]/50 bg-[#0f0f11] p-6 text-[#f4f3ee] shadow-2xl sm:p-9">
+            <div className="relative z-20 rounded-3xl border border-[var(--accent)]/50 bg-[#0f0f11]/82 p-6 text-[#f4f3ee] shadow-2xl backdrop-blur-md sm:p-9">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-4">
                 <div>
                   <span className="font-mono text-[10px] font-semibold text-[#ff5941]">

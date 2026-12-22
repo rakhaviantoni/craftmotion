@@ -19,6 +19,7 @@ import {
 } from '@phosphor-icons/react';
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { AllInOneCoverage } from './components/AllInOneCoverage';
 import { BeforeAfterPillars } from './components/BeforeAfterPillars';
 import { BrandMark } from './components/BrandMark';
 import { CommunityStage } from './components/CommunityStage';
@@ -387,6 +388,8 @@ export function App() {
               </div>
             </div>
           </section>
+
+          <AllInOneCoverage />
 
           <DeliveryGate />
 
