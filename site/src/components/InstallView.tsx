@@ -1,5 +1,5 @@
 import { Check, Copy } from '@phosphor-icons/react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { AgentIcon } from './AgentIcon';
 
 const AGENTS = [
@@ -12,10 +12,14 @@ const AGENTS = [
 ];
 
 export function InstallView({ initialTab = 'installers' }: { initialTab?: 'installers' | 'agents' | 'single' }) {
-  const [tab, setTab] = useState(initialTab);
+  const [tab, setTab] = useState<'installers' | 'agents' | 'single'>(initialTab);
   const [agentId, setAgentId] = useState(AGENTS[0].id);
   const [scope, setScope] = useState<'project' | 'global'>('project');
   const [copiedCmd, setCopiedCmd] = useState<string | null>(null);
+
+  useEffect(() => {
+    setTab(initialTab);
+  }, [initialTab]);
 
   const agent = AGENTS.find((a) => a.id === agentId) ?? AGENTS[0];
   const cmd = scope === 'project' ? agent.projectCmd : agent.globalCmd;

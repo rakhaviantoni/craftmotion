@@ -175,6 +175,21 @@ body {
   animation: drawerIn 320ms var(--ease-drawer) both;
 }
 
+@keyframes menuIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.menu-panel {
+  transform-origin: top left;
+  animation: menuIn 180ms var(--ease-out) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

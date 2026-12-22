@@ -1,12 +1,19 @@
 import {
   ArrowRight,
+  ArrowsLeftRight,
+  BezierCurve,
   Check,
   Copy,
+  FileText,
   GithubLogo,
   List,
   Moon,
   Plus,
+  Robot,
+  SlidersHorizontal,
+  SquaresFour,
   Sun,
+  TerminalWindow,
   X,
 } from '@phosphor-icons/react';
 import { useEffect, useState } from 'react';
@@ -16,6 +23,7 @@ import { CommunityStage } from './components/CommunityStage';
 import { DesignGenerator } from './components/DesignGenerator';
 import { EasingVisualizer } from './components/EasingVisualizer';
 import { InstallView } from './components/InstallView';
+import { NavDropdown } from './components/NavDropdown';
 import { PatternBrowser } from './components/PatternBrowser';
 import { ShowcaseGallery } from './components/ShowcaseGallery';
 import { SplitCurtain } from './components/SplitCurtain';
@@ -47,9 +55,18 @@ const FAQS = [
   },
 ];
 
+function parseInstallTab(hash: string): 'installers' | 'agents' | 'single' {
+  if (hash.includes('tab=agents')) return 'agents';
+  if (hash.includes('tab=single')) return 'single';
+  return 'installers';
+}
+
 export function App() {
   const [route, setRoute] = useState<'home' | 'install'>(() =>
     window.location.hash.startsWith('#/install') ? 'install' : 'home',
+  );
+  const [installTab, setInstallTab] = useState<'installers' | 'agents' | 'single'>(() =>
+    parseInstallTab(window.location.hash),
   );
   const [theme, setTheme] = useState<'dark' | 'light'>('dark');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -63,9 +80,13 @@ export function App() {
 
   useEffect(() => {
     const onHash = () => {
-      const next = window.location.hash.startsWith('#/install') ? 'install' : 'home';
+      const hash = window.location.hash;
+      const next = hash.startsWith('#/install') ? 'install' : 'home';
       setRoute(next);
-      if (next === 'install') window.scrollTo({ top: 0 });
+      if (next === 'install') {
+        setInstallTab(parseInstallTab(hash));
+        window.scrollTo({ top: 0 });
+      }
     };
     window.addEventListener('hashchange', onHash);
     return () => window.removeEventListener('hashchange', onHash);
@@ -118,24 +139,80 @@ export function App() {
           </a>
 
           <nav className="hidden items-center gap-6 text-[13px] font-medium text-[var(--ink-muted)] md:flex">
-            <a href="#showcases" onClick={() => setRoute('home')} className="editorial-link hover:text-[var(--ink)]">
-              Showcases
-            </a>
-            <a href="#sandbox" onClick={() => setRoute('home')} className="editorial-link hover:text-[var(--ink)]">
-              Sandbox
-            </a>
-            <a href="#easing" onClick={() => setRoute('home')} className="editorial-link hover:text-[var(--ink)]">
-              Easing
-            </a>
-            <a href="#catalog" onClick={() => setRoute('home')} className="editorial-link hover:text-[var(--ink)]">
-              Patterns
-            </a>
+            <NavDropdown
+              label="Showcase"
+              items={[
+                {
+                  label: 'Drag Showcases',
+                  desc: 'Slide left and right on real UI diffs',
+                  href: '#showcases',
+                  icon: <ArrowsLeftRight size={14} weight="bold" />,
+                  onSelect: () => setRoute('home'),
+                },
+                {
+                  label: 'Live Sandbox',
+                  desc: 'Interact with before and after states',
+                  href: '#sandbox',
+                  icon: <SlidersHorizontal size={14} weight="bold" />,
+                  onSelect: () => setRoute('home'),
+                },
+                {
+                  label: 'Easing Curves',
+                  desc: 'Inspect cubic-bezier graphs and timing',
+                  href: '#easing',
+                  icon: <BezierCurve size={14} weight="bold" />,
+                  onSelect: () => setRoute('home'),
+                },
+                {
+                  label: 'Pattern Catalog',
+                  desc: 'Live mini demos and copyable snippets',
+                  href: '#catalog',
+                  icon: <SquaresFour size={14} weight="bold" />,
+                  onSelect: () => setRoute('home'),
+                },
+              ]}
+            />
             <a href="#generator" onClick={() => setRoute('home')} className="editorial-link hover:text-[var(--ink)]">
               DESIGN.md
             </a>
-            <a href="#/install" className="editorial-link hover:text-[var(--ink)]">
-              Install
+            <a href="#faq" onClick={() => setRoute('home')} className="editorial-link hover:text-[var(--ink)]">
+              FAQ
             </a>
+            <NavDropdown
+              label="Install"
+              items={[
+                {
+                  label: 'Installers',
+                  desc: 'One-command CLI and skills.sh setup',
+                  href: '#/install?tab=installers',
+                  icon: <TerminalWindow size={14} weight="bold" />,
+                  onSelect: () => {
+                    setRoute('install');
+                    setInstallTab('installers');
+                  },
+                },
+                {
+                  label: 'By Agent',
+                  desc: 'Claude Code, Codex, Cursor, Gemini CLI',
+                  href: '#/install?tab=agents',
+                  icon: <Robot size={14} weight="bold" />,
+                  onSelect: () => {
+                    setRoute('install');
+                    setInstallTab('agents');
+                  },
+                },
+                {
+                  label: 'Single File',
+                  desc: 'Paste SKILL.md straight into any chat',
+                  href: '#/install?tab=single',
+                  icon: <FileText size={14} weight="bold" />,
+                  onSelect: () => {
+                    setRoute('install');
+                    setInstallTab('single');
+                  },
+                },
+              ]}
+            />
           </nav>
 
           <div className="flex items-center gap-2">
@@ -171,7 +248,7 @@ export function App() {
 
       {route === 'install' ? (
         <main className="border-b border-[var(--border)]">
-          <InstallView />
+          <InstallView initialTab={installTab} />
         </main>
       ) : (
         <main>
@@ -335,9 +412,9 @@ export function App() {
             </div>
             <div className="space-y-2.5 text-xs">
               <p className="font-mono text-[10px] text-[#6f6e69]">INSTALL</p>
-              <a href="#/install" className="block text-[#a1a09a] hover:text-white">Installers</a>
-              <a href="#/install" className="block text-[#a1a09a] hover:text-white">Agents</a>
-              <a href="#/install" className="block text-[#a1a09a] hover:text-white">Single file</a>
+              <a href="#/install?tab=installers" className="block text-[#a1a09a] hover:text-white">Installers</a>
+              <a href="#/install?tab=agents" className="block text-[#a1a09a] hover:text-white">By Agent</a>
+              <a href="#/install?tab=single" className="block text-[#a1a09a] hover:text-white">Single file</a>
             </div>
             <div className="space-y-2.5 text-xs">
               <p className="font-mono text-[10px] text-[#6f6e69]">RESOURCES</p>
