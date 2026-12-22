@@ -630,6 +630,14 @@
         .sandbox-grid {
           grid-template-columns: 1fr;
         }
+        #pillarToggles {
+          grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        }
+      }
+      @media (max-width: 480px) {
+        #pillarToggles {
+          grid-template-columns: 1fr !important;
+        }
       }
 
       .sandbox-card {
@@ -1090,41 +1098,15 @@
     <section id="sandbox" class="band">
       <div class="frame band-pad">
         <div class="scroll-reveal">
-          <h2 class="section-title font-display">Why default generated UI breaks in production</h2>
+          <h2 class="section-title font-display">Before and after, beyond the static frame</h2>
           <p class="section-desc">
-            Static screenshots hide interaction bugs. Compare the exact failure modes
-            craftmotion catches and replaces.
+            Toggle any pillar below to compare default output against craftmotion side by side.
           </p>
         </div>
 
-        <div class="sandbox-grid scroll-reveal">
-          <div class="sandbox-card">
-            <span class="state-label bad font-mono">Before: Clipped</span>
-            <strong class="font-display" style="font-size: 19px">Dropdown inside overflow container</strong>
-            <div class="clip-box">
-              <button class="chip-btn" type="button">Plan: Pro</button>
-              <div class="sample-menu">
-                <div>Pro ($15/mo)</div>
-                <div>Agency ($39/mo)</div>
-                <div>Free ($0)</div>
-              </div>
-            </div>
-            <p style="margin: 0; font-size: 13px; color: var(--ink-muted)">
-              Table wrappers with <code>overflow-x-auto</code> slice absolute menus in half.
-            </p>
-          </div>
+        <div id="pillarToggles" class="scroll-reveal" style="margin-top: 26px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px"></div>
 
-          <div class="sandbox-card fixed">
-            <span class="state-label ok font-mono">After: Portaled</span>
-            <strong class="font-display" style="font-size: 19px">Viewport-aware BodyPortal menu</strong>
-            <div class="clip-box" style="overflow: visible">
-              <button class="chip-btn on" id="demoPortalBtn" type="button">Plan: Pro (click to test)</button>
-            </div>
-            <p style="margin: 0; font-size: 13px; color: var(--ink-muted)">
-              Rendered directly to <code>document.body</code> with auto-flip upward and Escape dismissal.
-            </p>
-          </div>
-        </div>
+        <div id="pillarPanel" class="sandbox-grid scroll-reveal" style="margin-top: 18px"></div>
       </div>
     </section>
 
@@ -1298,20 +1280,39 @@
     <!-- Community Stage -->
     <section class="band">
       <div class="frame band-pad">
-        <div class="scroll-reveal" style="border: 1px solid var(--border-strong); background: var(--surface); border-radius: 24px; padding: 40px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px">
-          <div style="max-width: 560px">
-            <h2 class="section-title font-display" style="font-size: clamp(1.7rem, 3vw, 2.3rem)">Built in the open with developers who care about feel</h2>
-            <p class="section-desc" style="margin-top: 8px">
-              Found a motion failure mode, a cleaner CSS primitive, or a pattern worth sharing? Open an issue or send a pull request on GitHub.
-            </p>
+        <div class="scroll-reveal" style="border: 1px solid var(--border-strong); background: var(--surface); border-radius: 24px; padding: 40px">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px">
+            <div style="max-width: 540px">
+              <h2 class="section-title font-display" style="font-size: clamp(1.7rem, 3vw, 2.3rem)">Built for modern coding agents</h2>
+              <p class="section-desc" style="margin-top: 8px">
+                Install once in any agent that reads SKILL.md, or paste the single markdown file into any chat.
+              </p>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 10px">
+              <a class="btn-premium accent" href="install.html?tab=plugins">
+                <span class="roll-mask"><span class="roll-a">Browse agents</span><span class="roll-b" aria-hidden="true">Browse agents</span></span>
+              </a>
+              <a class="btn-premium secondary" href="https://github.com/rakhaviantoni/craftmotion/issues" target="_blank" rel="noreferrer">
+                <span class="roll-mask"><span class="roll-a">Contribute</span><span class="roll-b" aria-hidden="true">Contribute</span></span>
+              </a>
+            </div>
           </div>
-          <div style="display: flex; flex-wrap: wrap; gap: 12px">
-            <a class="btn-premium accent" href="https://github.com/rakhaviantoni/craftmotion/issues" target="_blank" rel="noreferrer">
-              <span class="roll-mask"><span class="roll-a">Contribute a pattern</span><span class="roll-b" aria-hidden="true">Contribute a pattern</span></span>
-            </a>
-            <a class="btn-premium secondary" href="install.html?tab=single">
-              <span class="roll-mask"><span class="roll-a">Single file</span><span class="roll-b" aria-hidden="true">Single file</span></span>
-            </a>
+
+          <div style="margin-top: 28px; display: flex; flex-wrap: wrap; gap: 8px">
+            <a class="chip-btn" style="text-decoration: none" href="install.html?tab=plugins&agent=claude-code">Claude Code</a>
+            <a class="chip-btn" style="text-decoration: none" href="install.html?tab=plugins&agent=codex">Codex</a>
+            <a class="chip-btn" style="text-decoration: none" href="install.html?tab=plugins&agent=antigravity">Antigravity</a>
+            <a class="chip-btn" style="text-decoration: none" href="install.html?tab=plugins&agent=cursor">Cursor</a>
+            <a class="chip-btn" style="text-decoration: none" href="install.html?tab=plugins&agent=gemini-cli">Gemini CLI</a>
+            <a class="chip-btn" style="text-decoration: none" href="install.html?tab=plugins&agent=opencode">OpenCode</a>
+            <a class="chip-btn on" style="text-decoration: none" href="install.html?tab=single">Single file</a>
+          </div>
+
+          <div style="margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px">
+            <div><p class="font-display" style="margin: 0; font-size: 28px; font-weight: 800">11</p><p style="margin: 2px 0 0; font-size: 12px; color: var(--ink-muted)">Pattern categories</p></div>
+            <div><p class="font-display" style="margin: 0; font-size: 28px; font-weight: 800">3</p><p style="margin: 2px 0 0; font-size: 12px; color: var(--ink-muted)">Quality gate tiers</p></div>
+            <div><p class="font-display" style="margin: 0; font-size: 28px; font-weight: 800">6</p><p style="margin: 2px 0 0; font-size: 12px; color: var(--ink-muted)">Supported agents</p></div>
+            <div><p class="font-display" style="margin: 0; font-size: 28px; font-weight: 800">MIT</p><p style="margin: 2px 0 0; font-size: 12px; color: var(--ink-muted)">Open source license</p></div>
           </div>
         </div>
       </div>
@@ -1517,41 +1518,93 @@
         setTimeout(() => (e.target.textContent = 'Copy CSS tokens'), 1600);
       });
 
-      // Live Portaled Dropdown Demo
-      let portalMenu = null;
-      const demoBtn = document.getElementById('demoPortalBtn');
-      function closePortalMenu() {
-        if (portalMenu) {
-          portalMenu.remove();
-          portalMenu = null;
-        }
-      }
-      demoBtn.addEventListener('click', () => {
-        if (portalMenu) {
-          closePortalMenu();
-          return;
-        }
-        const rect = demoBtn.getBoundingClientRect();
-        portalMenu = document.createElement('div');
-        portalMenu.className = 'sample-menu';
-        portalMenu.style.position = 'fixed';
-        portalMenu.style.zIndex = '95';
-        portalMenu.style.top = `${rect.bottom + 8}px`;
-        portalMenu.style.left = `${rect.left}px`;
-        portalMenu.innerHTML = '<div>Pro ($15/mo)</div><div>Agency ($39/mo)</div><div>Free ($0)</div>';
-        portalMenu.querySelectorAll('div').forEach((row) => {
-          row.style.cursor = 'pointer';
-          row.addEventListener('click', () => {
-            demoBtn.textContent = `Plan: ${row.textContent.split(' ')[0]} (click to test)`;
-            closePortalMenu();
+      // 4-Pillar Before & After interactive switcher
+      const PILLARS = [
+        {
+          id: 'motion',
+          name: 'motion-physics',
+          sub: 'GPU-only curves vs transition: all',
+          beforeTitle: 'Layout-thrashing transition: all',
+          beforeCode: '.card {\n  transition: all 0.3s ease;\n}',
+          beforeNote: 'Animates width, height, and padding unintentionally, causing dropped frames.',
+          afterTitle: 'GPU-composited properties only',
+          afterCode: '.card {\n  transition:\n    transform 220ms var(--ease-out),\n    opacity 180ms var(--ease-out);\n}',
+          afterNote: 'Predictable 60fps transitions using custom cubic-bezier easing.',
+        },
+        {
+          id: 'overlay',
+          name: 'overlay-safety',
+          sub: 'Portaled menus vs clipped containers',
+          beforeTitle: 'Absolute menu clipped by overflow',
+          beforeCode: '<div className="overflow-x-auto">\n  <ul className="absolute top-full">...</ul>\n</div>',
+          beforeNote: 'Scrollable tables and backdrop-filter headers slice fixed or absolute menus.',
+          afterTitle: 'Viewport-aware BodyPortal menu',
+          afterCode: 'createPortal(\n  <ul style={{ position: "fixed", top, left }} />,\n  document.body\n);',
+          afterNote: 'Auto-flips near viewport edges and closes cleanly on Escape or scroll.',
+        },
+        {
+          id: 'sticky',
+          name: 'sticky-layout',
+          sub: 'Opacity entries vs broken sticky',
+          beforeTitle: 'Transform breaks position: sticky',
+          beforeCode: '<main className="translate-y-0">\n  <aside className="sticky top-20" />\n</main>',
+          beforeNote: 'Any transformed ancestor silently disables sticky sidebars on scroll.',
+          afterTitle: 'Opacity-only page entry',
+          afterCode: '@keyframes page-enter {\n  from { opacity: 0; }\n  to { opacity: 1; }\n}',
+          afterNote: 'Sticky columns stay locked cleanly through the entire scroll range.',
+        },
+        {
+          id: 'confirm',
+          name: 'confirm-ux',
+          sub: 'Custom dialogs vs window.confirm()',
+          beforeTitle: 'Browser native confirm alert',
+          beforeCode: 'if (!window.confirm("Delete?")) return;\nawait removeItem(id);',
+          beforeNote: 'Blocks the browser thread and breaks visual consistency across themes.',
+          afterTitle: 'Accessible portaled alertdialog',
+          afterCode: '<ConfirmDialog\n  title="Revoke portal link?"\n  confirmLabel="Revoke"\n  tone="danger"\n/>',
+          afterNote: 'Clear consequence copy, loading state, Escape and backdrop dismissal.',
+        },
+      ];
+      let activePillar = PILLARS[0].id;
+      const pillarToggles = document.getElementById('pillarToggles');
+      const pillarPanel = document.getElementById('pillarPanel');
+      function renderPillars() {
+        pillarToggles.innerHTML = '';
+        PILLARS.forEach((p) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `catalog-card ${p.id === activePillar ? 'active' : ''}`;
+          btn.style.textAlign = 'left';
+          btn.style.cursor = 'pointer';
+          btn.style.fontFamily = 'inherit';
+          if (p.id === activePillar) {
+            btn.style.borderColor = 'var(--accent)';
+            btn.style.background = 'var(--accent-soft)';
+          }
+          btn.innerHTML = `<h3 class="font-mono" style="font-size: 13px; color: var(--ink)">${p.name}</h3><p>${p.sub}</p>`;
+          btn.addEventListener('click', () => {
+            activePillar = p.id;
+            renderPillars();
           });
+          pillarToggles.appendChild(btn);
         });
-        document.body.appendChild(portalMenu);
-      });
-      window.addEventListener('scroll', closePortalMenu, true);
-      window.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') closePortalMenu();
-      });
+        const cur = PILLARS.find((p) => p.id === activePillar);
+        pillarPanel.innerHTML = `
+          <div class="sandbox-card">
+            <span class="state-label bad font-mono">Before</span>
+            <strong class="font-display" style="font-size: 19px">${cur.beforeTitle}</strong>
+            <pre class="font-mono" style="padding: 14px; font-size: 11.5px">${cur.beforeCode.replace(/</g, '&lt;')}</pre>
+            <p style="margin: 0; font-size: 13px; color: var(--ink-muted)">${cur.beforeNote}</p>
+          </div>
+          <div class="sandbox-card fixed">
+            <span class="state-label ok font-mono">After</span>
+            <strong class="font-display" style="font-size: 19px">${cur.afterTitle}</strong>
+            <pre class="font-mono" style="padding: 14px; font-size: 11.5px">${cur.afterCode.replace(/</g, '&lt;')}</pre>
+            <p style="margin: 0; font-size: 13px; color: var(--ink-muted)">${cur.afterNote}</p>
+          </div>
+        `;
+      }
+      renderPillars();
 
       // Easing visualizer
       let dir = false;
@@ -1567,25 +1620,63 @@
       document.getElementById('replayEasing').addEventListener('click', replayEasing);
       setTimeout(replayEasing, 600);
 
-      // Pattern catalog browser
+      // Pattern catalog browser with clickable live snippet modal
       const CATALOG = [
-        { cat: 'Transitions', title: 'Fade Entry', desc: 'Opacity crossfade without transform so sticky descendants keep working.' },
-        { cat: 'Transitions', title: 'Clip Reveal', desc: 'Directional clip-path curtain reveal for sharp minimal views.' },
-        { cat: 'Hero', title: 'Bold Typography Reveal', desc: 'Masked line-by-line upward rise synced to --ease-out.' },
-        { cat: 'Hero', title: 'Expanding Hero Frame', desc: 'Product surface unfolds smoothly from subtle scale into full width.' },
-        { cat: 'Buttons', title: 'Rollover and Arrow Shift', desc: 'Stacked dual-layer text swap with directional arrow transition.' },
-        { cat: 'Buttons', title: 'Editorial Underline Sweep', desc: 'Clean link at rest with left-to-right hairline sweep on hover.' },
-        { cat: 'Overlays', title: 'Portaled Select Dropdown', desc: 'Viewport-aware menu immune to overflow-x-auto table clipping.' },
-        { cat: 'Overlays', title: 'Right-Side Drawer', desc: 'Mobile-first off-canvas sheet with Escape and backdrop dismissal.' },
-        { cat: 'Scroll', title: 'Sticky List Workflow', desc: 'Sticky narrative column paired with scrolling numbered step panels.' },
-        { cat: 'Scroll', title: 'Folding Rows (0fr to 1fr)', desc: 'Pure CSS Grid accordion with zero JS height measurement.' },
-        { cat: 'Scroll', title: 'Flexible Image Trio', desc: 'Three side-by-side panels that smoothly expand on hover.' },
-        { cat: 'Overlays', title: 'Custom Confirm Dialog', desc: 'Accessible alertdialog replacing browser window.confirm() prompts.' },
+        { cat: 'Transitions', title: 'Fade Entry', desc: 'Opacity crossfade without transform so sticky descendants keep working.', snippet: '@keyframes page-enter {\n  from { opacity: 0; }\n  to { opacity: 1; }\n}\n.page-enter {\n  animation: page-enter 280ms var(--ease-out) both;\n}' },
+        { cat: 'Transitions', title: 'Clip Reveal', desc: 'Directional clip-path curtain reveal for sharp minimal views.', snippet: '.clip-enter {\n  animation: clip-in 420ms var(--ease-in-out) both;\n}\n@keyframes clip-in {\n  from { clip-path: inset(0 0 100% 0); }\n  to { clip-path: inset(0 0 0 0); }\n}' },
+        { cat: 'Hero', title: 'Bold Typography Reveal', desc: 'Masked line-by-line upward rise synced to --ease-out.', snippet: '.reveal-mask { overflow: hidden; display: block; }\n.reveal-line {\n  animation: rise 680ms var(--ease-out) both;\n}' },
+        { cat: 'Hero', title: 'Expanding Hero Frame', desc: 'Product surface unfolds smoothly from subtle scale into full width.', snippet: '.hero-frame {\n  animation: unfold 600ms var(--ease-out) both;\n}' },
+        { cat: 'Buttons', title: 'Rollover and Arrow Shift', desc: 'Stacked dual-layer text swap with directional arrow transition.', snippet: '.btn:hover .roll-a { transform: translateY(-115%); }\n.btn:hover .roll-b { transform: translateY(0); }' },
+        { cat: 'Buttons', title: 'Editorial Underline Sweep', desc: 'Clean link at rest with left-to-right hairline sweep on hover.', snippet: '.link::after {\n  transform: scaleX(0);\n  transform-origin: left;\n  transition: transform 240ms var(--ease-out);\n}\n.link:hover::after { transform: scaleX(1); }' },
+        { cat: 'Overlays', title: 'Portaled Select Dropdown', desc: 'Viewport-aware menu immune to overflow-x-auto table clipping.', snippet: 'const top = openUp\n  ? Math.max(8, rect.top - menuH - 6)\n  : rect.bottom + 6;\nreturn createPortal(<Menu style={{ top, left }} />, document.body);' },
+        { cat: 'Overlays', title: 'Right-Side Drawer', desc: 'Mobile-first off-canvas sheet with Escape and backdrop dismissal.', snippet: 'transition: transform 320ms var(--ease-drawer);' },
+        { cat: 'Scroll', title: 'Sticky List Workflow', desc: 'Sticky narrative column paired with scrolling numbered step panels.', snippet: '.sticky-col { position: sticky; top: 88px; align-self: start; }' },
+        { cat: 'Scroll', title: 'Folding Rows (0fr to 1fr)', desc: 'Pure CSS Grid accordion with zero JS height measurement.', snippet: '.fold { display: grid; grid-template-rows: 0fr;\n  transition: grid-template-rows 300ms var(--ease-out); }\n.fold[data-open="true"] { grid-template-rows: 1fr; }' },
+        { cat: 'Scroll', title: 'Flexible Image Trio', desc: 'Three side-by-side panels that smoothly expand on hover.', snippet: '.trio-card { flex: 1; transition: flex 380ms var(--ease-out); }\n.trio-card:hover { flex: 1.7; }' },
+        { cat: 'Overlays', title: 'Custom Confirm Dialog', desc: 'Accessible alertdialog replacing browser window.confirm() prompts.', snippet: '<div role="alertdialog" aria-modal="true">\n  <button onClick={onCancel}>Cancel</button>\n  <button onClick={onConfirm}>Confirm</button>\n</div>' },
       ];
       const CATS = ['All', 'Transitions', 'Hero', 'Buttons', 'Scroll', 'Overlays'];
       let activeCat = 'All';
       const filtersEl = document.getElementById('catalogFilters');
       const gridEl = document.getElementById('catalogGrid');
+
+      function openSnippetModal(item) {
+        const backdrop = document.createElement('div');
+        backdrop.style.cssText = 'position:fixed;inset:0;z-index:100;background:rgba(0,0,0,0.55);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:20px';
+        const box = document.createElement('div');
+        box.setAttribute('role', 'dialog');
+        box.setAttribute('aria-modal', 'true');
+        box.style.cssText = 'width:100%;max-width:520px;border-radius:20px;border:1px solid var(--border-strong);background:var(--surface);padding:26px;color:var(--ink)';
+        box.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:start;gap:12px">
+            <div>
+              <span class="font-mono" style="font-size:10.5px;color:var(--accent)">${item.cat.toUpperCase()}</span>
+              <h3 class="font-display" style="margin:4px 0 0;font-size:22px">${item.title}</h3>
+            </div>
+            <button type="button" class="chip-btn" id="closeMod">Close</button>
+          </div>
+          <p style="margin:10px 0 16px;font-size:13.5px;color:var(--ink-muted)">${item.desc}</p>
+          <pre class="font-mono" style="padding:16px;font-size:11.5px">${item.snippet.replace(/</g, '&lt;')}</pre>
+          <div style="margin-top:14px;display:flex;justify-content:flex-end">
+            <button type="button" class="btn-premium accent" id="copyMod" style="height:38px;padding:0 18px">Copy snippet</button>
+          </div>
+        `;
+        backdrop.appendChild(box);
+        document.body.appendChild(backdrop);
+        const close = () => {
+          backdrop.remove();
+          document.removeEventListener('keydown', onKey);
+        };
+        const onKey = (e) => { if (e.key === 'Escape') close(); };
+        document.addEventListener('keydown', onKey);
+        backdrop.addEventListener('mousedown', (e) => { if (e.target === backdrop) close(); });
+        box.querySelector('#closeMod').addEventListener('click', close);
+        box.querySelector('#copyMod').addEventListener('click', async (e) => {
+          await navigator.clipboard.writeText(item.snippet);
+          e.target.textContent = 'Copied';
+          setTimeout(() => (e.target.textContent = 'Copy snippet'), 1400);
+        });
+      }
 
       function renderCatalog() {
         filtersEl.innerHTML = '';
@@ -1602,9 +1693,15 @@
         });
         gridEl.innerHTML = '';
         CATALOG.filter((item) => activeCat === 'All' || item.cat === activeCat).forEach((item) => {
-          const card = document.createElement('div');
+          const card = document.createElement('button');
+          card.type = 'button';
           card.className = 'catalog-card';
-          card.innerHTML = `<h3>${item.title}</h3><p>${item.desc}</p>`;
+          card.style.textAlign = 'left';
+          card.style.cursor = 'pointer';
+          card.style.fontFamily = 'inherit';
+          card.style.color = 'inherit';
+          card.innerHTML = `<h3>${item.title}</h3><p>${item.desc}</p><span class="font-mono" style="display:inline-block;margin-top:12px;font-size:10.5px;color:var(--accent)">Inspect snippet</span>`;
+          card.addEventListener('click', () => openSnippetModal(item));
           gridEl.appendChild(card);
         });
       }
