@@ -285,21 +285,22 @@ export function PatternBrowser() {
                 {active.id === 'segmented' && (
                   <div className="relative grid w-52 grid-cols-2 rounded-full border border-[var(--border-strong)] bg-[var(--surface)] p-1">
                     <div
-                      className={`h-8 rounded-full bg-[var(--accent)] transition-transform duration-200 ${
+                      aria-hidden="true"
+                      className={`pointer-events-none absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] rounded-full bg-[var(--accent)] transition-transform duration-200 ${
                         openAcc ? 'translate-x-full' : 'translate-x-0'
                       }`}
                     />
                     <button
                       type="button"
                       onClick={() => setOpenAcc(false)}
-                      className={`relative z-10 -mt-8 h-8 cursor-pointer text-xs font-semibold ${!openAcc ? 'text-white' : 'text-[var(--ink-muted)]'}`}
+                      className={`relative z-10 h-8 cursor-pointer text-xs font-semibold transition-colors ${!openAcc ? 'text-white' : 'text-[var(--ink-muted)]'}`}
                     >
                       Split
                     </button>
                     <button
                       type="button"
                       onClick={() => setOpenAcc(true)}
-                      className={`relative z-10 -mt-8 h-8 cursor-pointer text-xs font-semibold ${openAcc ? 'text-white' : 'text-[var(--ink-muted)]'}`}
+                      className={`relative z-10 h-8 cursor-pointer text-xs font-semibold transition-colors ${openAcc ? 'text-white' : 'text-[var(--ink-muted)]'}`}
                     >
                       Curtain
                     </button>
