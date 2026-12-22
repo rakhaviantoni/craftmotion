@@ -145,11 +145,26 @@ export function DesignGenerator() {
               <label className="mb-1.5 block text-xs font-medium text-[var(--ink-muted)]">
                 Single signature accent
               </label>
-              <input
-                value={genAccent}
-                onChange={(e) => setGenAccent(e.target.value)}
-                className="w-full rounded-xl border border-[var(--border-strong)] bg-[var(--bg)] px-3.5 py-2.5 font-mono text-xs text-[var(--ink)] outline-none focus:border-[var(--accent)]"
-              />
+              <div className="flex items-center gap-2">
+                <label
+                  title="Pick any accent color"
+                  className="relative flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-xl border border-[var(--border-strong)]"
+                  style={{ backgroundColor: accentHex }}
+                >
+                  <input
+                    type="color"
+                    aria-label="Pick custom accent color"
+                    value={/^#[0-9a-fA-F]{6}$/.test(accentHex) ? accentHex : '#ff5941'}
+                    onChange={(e) => setGenAccent(`${e.target.value} (custom)`)}
+                    className="h-14 w-14 cursor-pointer opacity-0"
+                  />
+                </label>
+                <input
+                  value={genAccent}
+                  onChange={(e) => setGenAccent(e.target.value)}
+                  className="w-full rounded-xl border border-[var(--border-strong)] bg-[var(--bg)] px-3.5 py-2.5 font-mono text-xs text-[var(--ink)] outline-none focus:border-[var(--accent)]"
+                />
+              </div>
               <div className="mt-2.5 flex flex-wrap items-center gap-2">
                 {ACCENT_SWATCHES.map((s) => {
                   const active = accentHex.toLowerCase() === s.hex;

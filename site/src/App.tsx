@@ -385,43 +385,68 @@ export function App() {
 
       <footer className="bg-[#09090b] pt-16 pb-10 text-[#f4f3ee]">
         <div className="mx-auto max-w-[1220px] px-5 sm:border-x sm:border-white/10 sm:px-10 lg:px-14">
-          <div className="grid gap-10 border-b border-white/10 pb-12 sm:grid-cols-[1.5fr_1fr_1fr_1fr]">
+          <div className="grid gap-12 border-b border-white/10 pb-12 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
             <div>
-              <p className="font-display text-lg font-extrabold">craftmotion</p>
-              <p className="mt-2 max-w-xs text-xs leading-relaxed text-[#a1a09a]">
-                Motion and layout craft for AI coding agents. MIT licensed.
+              <a
+                href="#/"
+                onClick={() => setRoute('home')}
+                className="font-display inline-flex items-center gap-2.5 text-lg font-extrabold text-[#f4f3ee]"
+              >
+                <span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-[#ff5941]">
+                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                    <path d="M2 10 C4 2, 6 2, 10 2" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" />
+                  </svg>
+                </span>
+                craftmotion
+              </a>
+              <p className="mt-3 max-w-xs text-xs leading-relaxed text-[#a1a09a]">
+                GPU-composited motion patterns, custom easing curves, and strict quality gates for AI coding agents.
               </p>
-              <div className="mt-5 inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/5 py-1.5 pr-1.5 pl-3.5 text-[11px]">
-                <code className="font-mono">npx skills add rakhaviantoni/craftmotion</code>
+              <div className="mt-5 inline-flex max-w-full items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.04] py-1.5 pr-1.5 pl-4 text-[11px]">
+                <code className="truncate font-mono text-[#e7e5df]">npx skills add rakhaviantoni/craftmotion</code>
                 <button
                   type="button"
                   onClick={copyInstall}
-                  className="cursor-pointer rounded-full bg-[#ff5941] px-2.5 py-1 text-[10px] font-semibold text-white"
+                  className="inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-full bg-[#ff5941] px-3 py-1 text-[10px] font-semibold text-white transition-colors hover:bg-[#ff6e59]"
                 >
+                  {copiedCmd ? <Check size={11} weight="bold" /> : <Copy size={11} />}
                   {copiedCmd ? 'Copied' : 'Copy'}
                 </button>
               </div>
             </div>
-            <div className="space-y-2.5 text-xs">
-              <p className="font-mono text-[10px] text-[#6f6e69]">PLAYGROUND</p>
-              <a href="#showcases" className="block text-[#a1a09a] hover:text-white">Drag Showcases</a>
-              <a href="#sandbox" className="block text-[#a1a09a] hover:text-white">Live Sandbox</a>
-              <a href="#easing" className="block text-[#a1a09a] hover:text-white">Easing Curves</a>
-              <a href="#catalog" className="block text-[#a1a09a] hover:text-white">Pattern Catalog</a>
-              <a href="#generator" className="block text-[#a1a09a] hover:text-white">DESIGN.md</a>
+
+            <div className="space-y-3 text-xs">
+              <p className="font-mono text-[10px] font-medium tracking-[0.08em] text-[#7a7973]">SHOWCASE</p>
+              <a href="#showcases" onClick={() => setRoute('home')} className="block text-[#b4b2ab] transition-colors hover:text-white">Drag Showcases</a>
+              <a href="#sandbox" onClick={() => setRoute('home')} className="block text-[#b4b2ab] transition-colors hover:text-white">Live Sandbox</a>
+              <a href="#easing" onClick={() => setRoute('home')} className="block text-[#b4b2ab] transition-colors hover:text-white">Easing Curves</a>
+              <a href="#catalog" onClick={() => setRoute('home')} className="block text-[#b4b2ab] transition-colors hover:text-white">Pattern Catalog</a>
+              <a href="#generator" onClick={() => setRoute('home')} className="block text-[#b4b2ab] transition-colors hover:text-white">DESIGN.md</a>
             </div>
-            <div className="space-y-2.5 text-xs">
-              <p className="font-mono text-[10px] text-[#6f6e69]">INSTALL</p>
-              <a href="#/install?tab=installers" className="block text-[#a1a09a] hover:text-white">Installers</a>
-              <a href="#/install?tab=agents" className="block text-[#a1a09a] hover:text-white">By Agent</a>
-              <a href="#/install?tab=single" className="block text-[#a1a09a] hover:text-white">Single file</a>
+
+            <div className="space-y-3 text-xs">
+              <p className="font-mono text-[10px] font-medium tracking-[0.08em] text-[#7a7973]">INSTALL</p>
+              <a href="#/install?tab=installers" className="block text-[#b4b2ab] transition-colors hover:text-white">Installers</a>
+              <a href="#/install?tab=agents" className="block text-[#b4b2ab] transition-colors hover:text-white">By Agent</a>
+              <a href="#/install?tab=single" className="block text-[#b4b2ab] transition-colors hover:text-white">Single file</a>
+              <a href="#faq" onClick={() => setRoute('home')} className="block text-[#b4b2ab] transition-colors hover:text-white">FAQ</a>
             </div>
-            <div className="space-y-2.5 text-xs">
-              <p className="font-mono text-[10px] text-[#6f6e69]">RESOURCES</p>
-              <a href="https://github.com/rakhaviantoni/craftmotion" target="_blank" rel="noreferrer" className="block text-[#f4f3ee] hover:text-white">GitHub</a>
-              <a href="https://skills.sh/rakhaviantoni/craftmotion" target="_blank" rel="noreferrer" className="block text-[#a1a09a] hover:text-white">skills.sh</a>
-              <a href="https://github.com/rakhaviantoni/craftmotion/issues" target="_blank" rel="noreferrer" className="block text-[#a1a09a] hover:text-white">Issues</a>
+
+            <div className="space-y-3 text-xs">
+              <p className="font-mono text-[10px] font-medium tracking-[0.08em] text-[#7a7973]">RESOURCES</p>
+              <a href="https://github.com/rakhaviantoni/craftmotion" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-[#f4f3ee] transition-colors hover:text-[#ff5941]">
+                <GithubLogo size={14} weight="fill" />
+                GitHub
+              </a>
+              <a href="https://skills.sh/rakhaviantoni/craftmotion" target="_blank" rel="noreferrer" className="block text-[#b4b2ab] transition-colors hover:text-white">skills.sh</a>
+              <a href="https://github.com/rakhaviantoni/craftmotion/issues" target="_blank" rel="noreferrer" className="block text-[#b4b2ab] transition-colors hover:text-white">Submit a pattern</a>
+              <a href="https://github.com/rakhaviantoni/craftmotion/blob/main/LICENSE" target="_blank" rel="noreferrer" className="block text-[#b4b2ab] transition-colors hover:text-white">MIT License</a>
             </div>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-6 text-[11px] text-[#7a7973]">
+            <span>Built by Rakha Viantoni. Open source under MIT.</span>
+            <span className="font-mono">GPU-only motion. Zero AI slop.</span>
           </div>
 
           <div

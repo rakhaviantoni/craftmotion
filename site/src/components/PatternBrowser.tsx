@@ -21,6 +21,10 @@ const ITEMS: PatternItem[] = [
   { id: 'reveal', cat: 'Hero', title: 'Bold Typography Reveal', desc: 'Masked line-by-line upward rise synced to --ease-out.', snippet: '.reveal-line { animation: riseLine 680ms var(--ease-out) both; }' },
   { id: 'fade', cat: 'Transitions', title: 'Sticky-Safe Fade Entry', desc: 'Opacity crossfade with zero transform on sticky ancestors.', snippet: '@keyframes page-enter { from { opacity: 0; } to { opacity: 1; } }' },
   { id: 'clip', cat: 'Transitions', title: 'Clip Reveal Curtain', desc: 'Sharp clip-path inset transition for editorial pages.', snippet: '@keyframes clip-in { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }' },
+  { id: 'segmented', cat: 'Buttons', title: 'Segmented Pill Switch', desc: 'Sliding GPU-translated thumb moving between active modes.', snippet: '.thumb { transform: translateX(calc(var(--idx) * 100%)); transition: transform 220ms var(--ease-out); }' },
+  { id: 'press', cat: 'Buttons', title: 'Tactile Press Scale', desc: 'Instant scale-down response on pointer press with crisp rebound.', snippet: '.btn:active { transform: scale(0.97); transition: transform 140ms var(--ease-out); }' },
+  { id: 'stagger', cat: 'Transitions', title: 'Staggered List Entry', desc: 'Sequential row entrance using small 45ms animation delays.', snippet: '.item { animation: rise 360ms var(--ease-out) both; animation-delay: calc(var(--i) * 45ms); }' },
+  { id: 'progress', cat: 'Scroll', title: 'Reading Progress Rail', desc: 'Zero-layout hairline bar driven purely by transform scaleX.', snippet: '.rail { transform-origin: left; transform: scaleX(var(--progress)); }' },
 ];
 
 const CATS: Cat[] = ['All', 'Transitions', 'Hero', 'Buttons', 'Scroll', 'Overlays'];
@@ -140,6 +144,32 @@ export function PatternBrowser() {
                     <div className="absolute inset-0 origin-left scale-x-50 bg-[var(--accent)] transition-transform duration-300 group-hover:scale-x-75" />
                   </div>
                 )}
+                {item.id === 'segmented' && (
+                  <div className="relative flex w-32 rounded-full border border-[var(--border-strong)] bg-[var(--surface)] p-1">
+                    <div className="h-5 w-1/2 rounded-full bg-[var(--accent)] transition-transform duration-300 group-hover:translate-x-full" />
+                  </div>
+                )}
+                {item.id === 'press' && (
+                  <span className="inline-flex h-8 items-center rounded-full border border-[var(--border-strong)] bg-[var(--surface)] px-4 text-[11px] font-semibold transition-transform duration-150 group-hover:scale-95">
+                    Press 0.97
+                  </span>
+                )}
+                {item.id === 'stagger' && (
+                  <div className="flex w-28 flex-col gap-1.5">
+                    <div className="h-2 w-full rounded-full bg-[var(--accent)] transition-transform duration-200 group-hover:translate-x-1" />
+                    <div className="h-2 w-4/5 rounded-full bg-[var(--border-strong)] transition-transform delay-75 duration-200 group-hover:translate-x-1" />
+                    <div className="h-2 w-3/5 rounded-full bg-[var(--border-strong)] transition-transform delay-150 duration-200 group-hover:translate-x-1" />
+                  </div>
+                )}
+                {item.id === 'progress' && (
+                  <div className="w-32 rounded-md border border-[var(--border)] bg-[var(--surface)] p-2">
+                    <div className="h-1 w-full overflow-hidden rounded-full bg-[var(--border)]">
+                      <div className="h-full w-full origin-left scale-x-[0.38] bg-[var(--accent)] transition-transform duration-500 group-hover:scale-x-95" />
+                    </div>
+                    <div className="mt-2 h-1.5 w-3/4 rounded-full bg-[var(--border)]" />
+                    <div className="mt-1.5 h-1.5 w-1/2 rounded-full bg-[var(--border)]" />
+                  </div>
+                )}
               </div>
 
               <div className="flex flex-1 flex-col justify-between p-4">
@@ -251,6 +281,75 @@ export function PatternBrowser() {
                   >
                     Open right-side drawer
                   </button>
+                )}
+                {active.id === 'segmented' && (
+                  <div className="relative grid w-52 grid-cols-2 rounded-full border border-[var(--border-strong)] bg-[var(--surface)] p-1">
+                    <div
+                      className={`h-8 rounded-full bg-[var(--accent)] transition-transform duration-200 ${
+                        openAcc ? 'translate-x-full' : 'translate-x-0'
+                      }`}
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setOpenAcc(false)}
+                      className={`relative z-10 -mt-8 h-8 cursor-pointer text-xs font-semibold ${!openAcc ? 'text-white' : 'text-[var(--ink-muted)]'}`}
+                    >
+                      Split
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setOpenAcc(true)}
+                      className={`relative z-10 -mt-8 h-8 cursor-pointer text-xs font-semibold ${openAcc ? 'text-white' : 'text-[var(--ink-muted)]'}`}
+                    >
+                      Curtain
+                    </button>
+                  </div>
+                )}
+                {active.id === 'press' && (
+                  <button
+                    type="button"
+                    className="h-11 cursor-pointer rounded-full bg-[var(--accent)] px-6 text-sm font-semibold text-white transition-transform duration-150 active:scale-[0.95]"
+                  >
+                    Press and hold me
+                  </button>
+                )}
+                {active.id === 'stagger' && (
+                  <div key={replayKey} className="flex w-full max-w-xs flex-col gap-2">
+                    {['GPU properties only', 'Custom easing tokens', 'Zero AI-slop copy'].map((label, idx) => (
+                      <div
+                        key={label}
+                        style={{ animationDelay: `${idx * 70}ms` }}
+                        className="reveal-line rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 text-xs font-semibold"
+                      >
+                        {label}
+                      </div>
+                    ))}
+                    <button
+                      type="button"
+                      onClick={() => setReplayKey((k) => k + 1)}
+                      className="mt-1 self-center cursor-pointer rounded-full border border-[var(--border-strong)] px-4 py-1 text-[11px] font-medium"
+                    >
+                      Replay stagger
+                    </button>
+                  </div>
+                )}
+                {active.id === 'progress' && (
+                  <div className="flex w-full max-w-xs flex-col gap-3">
+                    <div className="h-1.5 w-full overflow-hidden rounded-full bg-[var(--border-strong)]">
+                      <div
+                        className={`h-full w-full origin-left bg-[var(--accent)] transition-transform duration-500 ${
+                          openAcc ? 'scale-x-100' : 'scale-x-[0.28]'
+                        }`}
+                      />
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setOpenAcc((v) => !v)}
+                      className="self-center cursor-pointer rounded-full border border-[var(--border-strong)] px-4 py-1 text-[11px] font-medium"
+                    >
+                      {openAcc ? 'Reset to 28%' : 'Simulate scroll to 100%'}
+                    </button>
+                  </div>
                 )}
                 {(active.id === 'reveal' || active.id === 'fade' || active.id === 'clip') && (
                   <div className="flex flex-col items-center gap-3">
