@@ -1,42 +1,14 @@
-<svg width="1280" height="720" viewBox="0 0 1280 720" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <rect width="1280" height="720" fill="#09090B"/>
+<svg width="1280" height="420" viewBox="0 0 1280 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1280" height="420" fill="#0A0A0B"/>
+  <line x1="0" y1="1" x2="1280" y2="1" stroke="#F4F3EE" stroke-opacity="0.08"/>
+  <line x1="0" y1="419" x2="1280" y2="419" stroke="#F4F3EE" stroke-opacity="0.08"/>
 
-  <!-- Subtle architectural frame lines -->
-  <line x1="88" y1="0" x2="88" y2="720" stroke="#F4F3EE" stroke-opacity="0.08"/>
-  <line x1="1192" y1="0" x2="1192" y2="720" stroke="#F4F3EE" stroke-opacity="0.08"/>
-  <line x1="0" y1="88" x2="1280" y2="88" stroke="#F4F3EE" stroke-opacity="0.08"/>
-  <line x1="0" y1="632" x2="1280" y2="632" stroke="#F4F3EE" stroke-opacity="0.08"/>
+  <!-- Subtle easing curve background motif -->
+  <path d="M 760 330 C 890 92, 950 92, 1210 92" stroke="#FF5941" stroke-opacity="0.28" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <circle cx="760" cy="330" r="5" fill="#F4F3EE" fill-opacity="0.35"/>
+  <circle cx="1210" cy="92" r="5" fill="#FF5941" fill-opacity="0.7"/>
 
-  <!-- Left: pure typography, zero eyebrow pill -->
-  <text x="136" y="272" fill="#F4F3EE" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="96" font-weight="700" letter-spacing="-4">craft</text>
-  <text x="136" y="362" fill="#FF5941" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="96" font-weight="700" letter-spacing="-4">motion</text>
-
-  <text x="136" y="424" fill="#A1A09A" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="24" font-weight="400" letter-spacing="-0.3">GPU-composited web motion and layout</text>
-  <text x="136" y="458" fill="#A1A09A" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="24" font-weight="400" letter-spacing="-0.3">references for AI coding agents</text>
-
-  <line x1="136" y1="504" x2="580" y2="504" stroke="#F4F3EE" stroke-opacity="0.14"/>
-  <text x="136" y="546" fill="#F4F3EE" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" font-weight="500">npx skills add rakhaviantoni/craftmotion</text>
-
-  <!-- Right: minimal cubic-bezier specimen -->
-  <g transform="translate(768, 172)">
-    <rect x="0" y="0" width="376" height="376" rx="20" fill="#101013" stroke="#F4F3EE" stroke-opacity="0.12"/>
-
-    <!-- Minimal plot grid -->
-    <line x1="48" y1="300" x2="328" y2="300" stroke="#F4F3EE" stroke-opacity="0.12"/>
-    <line x1="48" y1="76" x2="48" y2="300" stroke="#F4F3EE" stroke-opacity="0.12"/>
-    <line x1="48" y1="188" x2="328" y2="188" stroke="#F4F3EE" stroke-opacity="0.06" stroke-dasharray="4 6"/>
-    <line x1="188" y1="76" x2="188" y2="300" stroke="#F4F3EE" stroke-opacity="0.06" stroke-dasharray="4 6"/>
-
-    <!-- Diagonal linear reference -->
-    <line x1="48" y1="300" x2="328" y2="76" stroke="#F4F3EE" stroke-opacity="0.16" stroke-width="1.5" stroke-dasharray="4 6"/>
-
-    <!-- Ease-out curve -->
-    <path d="M48 300 C 112 76, 138 76, 328 76" stroke="#FF5941" stroke-width="5" stroke-linecap="round" fill="none"/>
-
-    <circle cx="48" cy="300" r="6" fill="#F4F3EE"/>
-    <circle cx="328" cy="76" r="6" fill="#FF5941"/>
-
-    <text x="48" y="344" fill="#A1A09A" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14">0.23, 1, 0.32, 1</text>
-    <text x="272" y="344" fill="#F4F3EE" fill-opacity="0.55" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14">60fps</text>
-  </g>
+  <!-- Clean wordmark -->
+  <text x="88" y="218" fill="#F4F3EE" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="96" font-weight="700" letter-spacing="-4.2">craft<tspan fill="#FF5941">motion</tspan></text>
+  <text x="92" y="274" fill="#9E9D96" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="20" font-weight="400" letter-spacing="-0.2">motion &amp; layout craft for AI coding agents</text>
 </svg>
