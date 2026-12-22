@@ -1,0 +1,21 @@
+{
+  "name": "craftmotion",
+  "version": "1.0.0",
+  "description": "GPU-composited web motion patterns, 3-tier craft rules, and DESIGN.md starter for AI coding agents.",
+  "type": "module",
+  "bin": {
+    "craftmotion": "./bin/craftmotion.mjs"
+  },
+  "files": [
+    "bin",
+    "skills"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rakhaviantoni/craftmotion.git"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

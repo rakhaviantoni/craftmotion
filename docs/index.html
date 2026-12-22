@@ -1,0 +1,856 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>craftmotion — Interactive Motion &amp; Layout Lab</title>
+    <meta
+      name="description"
+      content="Live interactive playground for GPU-composited web motion patterns, easing curves, 3-tier craft rules, and a DESIGN.md generator."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="craftmotion — Interactive Motion &amp; Layout Lab" />
+    <meta
+      property="og:description"
+      content="GPU-composited easing curves, tactile controls, CSS Grid accordions, 3-tier craft rules, and a DESIGN.md generator for AI coding agents."
+    />
+    <meta
+      property="og:image"
+      content="https://raw.githubusercontent.com/rakhaviantoni/craftmotion/main/assets/cover.svg"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="craftmotion — Interactive Motion &amp; Layout Lab" />
+    <meta
+      name="twitter:description"
+      content="Live interactive playground for GPU-composited web motion patterns and 3-tier UI craft rules."
+    />
+    <meta
+      name="twitter:image"
+      content="https://raw.githubusercontent.com/rakhaviantoni/craftmotion/main/assets/cover.svg"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Space+Mono&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #f6f4ef;
+        --surface: #ffffff;
+        --surface-subtle: #ede9e1;
+        --ink: #171614;
+        --ink-muted: #5b5851;
+        --ink-faint: #848077;
+        --border: rgba(23, 22, 20, 0.12);
+        --border-strong: rgba(23, 22, 20, 0.24);
+        --accent: #c45d3c;
+        --accent-soft: rgba(196, 93, 60, 0.12);
+        --ok: #1f8a5b;
+        --bad: #c43c3c;
+        --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+        --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+        --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+        --motion-scale: 1;
+      }
+
+      [data-theme='dark'] {
+        --bg: #0f0f0e;
+        --surface: #171715;
+        --surface-subtle: #20201d;
+        --ink: #f3f1eb;
+        --ink-muted: #a6a298;
+        --ink-faint: #757168;
+        --border: rgba(243, 241, 235, 0.12);
+        --border-strong: rgba(243, 241, 235, 0.24);
+        --accent: #d96f4c;
+        --accent-soft: rgba(217, 111, 76, 0.14);
+        --ok: #3cbb82;
+        --bad: #e36565;
+      }
+
+      [data-reduced='true'] {
+        --motion-scale: 0;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        transition:
+          background-color calc(220ms * var(--motion-scale)) var(--ease-out),
+          color calc(220ms * var(--motion-scale)) var(--ease-out);
+      }
+
+      .display {
+        font-family: 'Instrument Serif', Georgia, serif;
+        font-weight: 400;
+        letter-spacing: -0.025em;
+      }
+
+      .mono {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+      }
+
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        border-bottom: 1px solid var(--border);
+        background: color-mix(in srgb, var(--surface) 88%, transparent);
+        backdrop-filter: blur(10px);
+      }
+
+      .container {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+
+      .nav {
+        height: 56px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 13px;
+        font-weight: 600;
+      }
+
+      .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 999px;
+        background: var(--accent);
+      }
+
+      .controls {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .pill-btn {
+        cursor: pointer;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--ink);
+        padding: 6px 12px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 500;
+        transition:
+          border-color calc(160ms * var(--motion-scale)) var(--ease-out),
+          transform calc(140ms * var(--motion-scale)) var(--ease-out),
+          background-color calc(160ms * var(--motion-scale)) var(--ease-out);
+      }
+
+      .pill-btn:hover {
+        border-color: var(--border-strong);
+      }
+
+      .pill-btn:active {
+        transform: scale(0.97);
+      }
+
+      .pill-btn.active {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #fff;
+      }
+
+      main {
+        padding: 64px 0 96px;
+        display: flex;
+        flex-direction: column;
+        gap: 56px;
+      }
+
+      .hero h1 {
+        margin: 0;
+        font-size: clamp(2.8rem, 6.5vw, 5.2rem);
+        line-height: 0.98;
+      }
+
+      .hero p {
+        margin: 18px 0 0;
+        max-width: 600px;
+        color: var(--ink-muted);
+        font-size: 15px;
+        line-height: 1.6;
+      }
+
+      .install-bar {
+        margin-top: 24px;
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 12px 10px 16px;
+        border: 1px solid var(--border-strong);
+        background: var(--surface);
+        border-radius: 999px;
+        font-size: 12px;
+      }
+
+      .section {
+        border: 1px solid var(--border);
+        background: var(--surface);
+        border-radius: 20px;
+        padding: 28px;
+      }
+
+      .section-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 20px;
+      }
+
+      .section h2 {
+        margin: 0;
+        font-size: 20px;
+        letter-spacing: -0.02em;
+      }
+
+      .section-sub {
+        margin: 4px 0 0;
+        font-size: 13px;
+        color: var(--ink-muted);
+      }
+
+      /* Easing visualizer */
+      .tracks {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .track-row {
+        display: grid;
+        grid-template-columns: 180px 1fr;
+        gap: 16px;
+        align-items: center;
+      }
+
+      @media (max-width: 640px) {
+        .track-row {
+          grid-template-columns: 1fr;
+          gap: 6px;
+        }
+      }
+
+      .track-rail {
+        height: 36px;
+        border-radius: 999px;
+        background: var(--surface-subtle);
+        border: 1px solid var(--border);
+        padding: 4px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .track-puck {
+        width: 26px;
+        height: 26px;
+        border-radius: 999px;
+        background: var(--accent);
+        transform: translateX(0);
+      }
+
+      .track-puck.generic {
+        background: var(--ink-faint);
+      }
+
+      /* Buttons Lab */
+      .btn-lab {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        align-items: center;
+      }
+
+      .btn-roll {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        height: 44px;
+        padding: 0 22px;
+        border-radius: 999px;
+        border: 1px solid var(--accent);
+        background: var(--accent);
+        color: #fff;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        overflow: hidden;
+        transition: transform calc(140ms * var(--motion-scale)) var(--ease-out);
+      }
+
+      .btn-roll:active {
+        transform: scale(0.97);
+      }
+
+      .roll-mask {
+        display: inline-grid;
+        overflow: hidden;
+        height: 1.25em;
+        line-height: 1.25em;
+      }
+
+      .roll-mask > span {
+        grid-area: 1 / 1;
+        transition: transform calc(260ms * var(--motion-scale)) var(--ease-out);
+      }
+
+      .roll-b {
+        transform: translateY(110%);
+      }
+
+      .btn-roll:hover .roll-a {
+        transform: translateY(-110%);
+      }
+
+      .btn-roll:hover .roll-b {
+        transform: translateY(0);
+      }
+
+      .editorial-link {
+        position: relative;
+        display: inline-block;
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--ink);
+        text-decoration: none;
+        padding-bottom: 2px;
+      }
+
+      .editorial-link::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 1px;
+        background: var(--accent);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform calc(240ms * var(--motion-scale)) var(--ease-out);
+      }
+
+      .editorial-link:hover::after {
+        transform: scaleX(1);
+      }
+
+      /* Segmented Switch */
+      .seg {
+        position: relative;
+        display: inline-grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        padding: 4px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: var(--surface-subtle);
+      }
+
+      .seg-thumb {
+        position: absolute;
+        top: 4px;
+        bottom: 4px;
+        left: 4px;
+        width: calc((100% - 8px) / 3);
+        border-radius: 999px;
+        background: var(--surface);
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14);
+        transition: transform calc(220ms * var(--motion-scale)) var(--ease-out);
+      }
+
+      .seg button {
+        position: relative;
+        z-index: 1;
+        border: 0;
+        background: transparent;
+        color: var(--ink-muted);
+        padding: 7px 16px;
+        font-size: 12px;
+        font-weight: 500;
+        cursor: pointer;
+        border-radius: 999px;
+      }
+
+      .seg button[aria-selected='true'] {
+        color: var(--ink);
+      }
+
+      /* Accordion */
+      .fold-list {
+        border-top: 1px solid var(--border);
+      }
+
+      .fold-item {
+        border-bottom: 1px solid var(--border);
+      }
+
+      .fold-trigger {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 0;
+        border: 0;
+        background: transparent;
+        color: var(--ink);
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        text-align: left;
+      }
+
+      .fold-plus {
+        display: inline-flex;
+        width: 26px;
+        height: 26px;
+        align-items: center;
+        justify-content: center;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        transition:
+          transform calc(240ms * var(--motion-scale)) var(--ease-out),
+          background-color calc(200ms * var(--motion-scale)) var(--ease-out);
+      }
+
+      .fold-item[data-open='true'] .fold-plus {
+        transform: rotate(45deg);
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #fff;
+      }
+
+      .fold-content {
+        display: grid;
+        grid-template-rows: 0fr;
+        transition: grid-template-rows calc(280ms * var(--motion-scale)) var(--ease-out);
+      }
+
+      .fold-item[data-open='true'] .fold-content {
+        grid-template-rows: 1fr;
+      }
+
+      .fold-inner {
+        overflow: hidden;
+      }
+
+      .fold-inner p {
+        margin: 0 0 16px;
+        color: var(--ink-muted);
+        font-size: 13px;
+        line-height: 1.6;
+      }
+
+      /* Delivery Gate */
+      .gate-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .gate-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 14px;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        background: var(--bg);
+        cursor: pointer;
+        font-size: 13px;
+      }
+
+      .gate-status {
+        margin-left: auto;
+        font-size: 10px;
+        font-weight: 600;
+        padding: 3px 8px;
+        border-radius: 999px;
+      }
+
+      .gate-status.pass {
+        background: color-mix(in srgb, var(--ok) 16%, transparent);
+        color: var(--ok);
+      }
+
+      .gate-status.fail {
+        background: color-mix(in srgb, var(--bad) 16%, transparent);
+        color: var(--bad);
+      }
+
+      /* Generator */
+      .gen-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+      }
+
+      @media (max-width: 760px) {
+        .gen-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .gen-field label {
+        display: block;
+        font-size: 11px;
+        color: var(--ink-muted);
+        margin-bottom: 6px;
+      }
+
+      .gen-field select,
+      .gen-field input {
+        width: 100%;
+        padding: 9px 12px;
+        border-radius: 10px;
+        border: 1px solid var(--border-strong);
+        background: var(--bg);
+        color: var(--ink);
+        font-size: 13px;
+      }
+
+      pre {
+        margin: 0;
+        padding: 16px;
+        border-radius: 14px;
+        border: 1px solid var(--border);
+        background: var(--bg);
+        color: var(--ink);
+        font-size: 11.5px;
+        line-height: 1.55;
+        overflow-x: auto;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container nav">
+        <div class="brand">
+          <span class="dot"></span>
+          <span>craftmotion</span>
+        </div>
+        <div class="controls">
+          <button class="pill-btn" id="reducedToggle" type="button">
+            Simulate reduced motion
+          </button>
+          <button class="pill-btn" id="themeToggle" type="button">
+            Light mode
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hero">
+        <h1 class="display">Motion you can feel, rules agents obey.</h1>
+        <p>
+          An interactive playground for GPU-composited easing curves, tactile
+          controls, CSS Grid accordions, 3-tier anti-slop gates, and a
+          ready-to-drop DESIGN.md generator.
+        </p>
+        <div class="install-bar">
+          <code class="mono">npx skills add rakhaviantoni/craftmotion</code>
+          <button class="pill-btn active" id="copyInstall" type="button">Copy</button>
+        </div>
+      </section>
+
+      <!-- 1. Easing Visualizer -->
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <h2>Easing Curve Visualizer</h2>
+            <p class="section-sub">
+              Same distance and duration. Compare custom curves against default CSS ease.
+            </p>
+          </div>
+          <button class="pill-btn active" id="replayEasing" type="button">Replay</button>
+        </div>
+        <div class="tracks">
+          <div class="track-row">
+            <span class="mono" style="font-size: 11px; color: var(--ink-muted)">--ease-out (0.23,1,0.32,1)</span>
+            <div class="track-rail"><div class="track-puck" data-ease="cubic-bezier(0.23, 1, 0.32, 1)"></div></div>
+          </div>
+          <div class="track-row">
+            <span class="mono" style="font-size: 11px; color: var(--ink-muted)">--ease-in-out (0.77,0,0.175,1)</span>
+            <div class="track-rail"><div class="track-puck" data-ease="cubic-bezier(0.77, 0, 0.175, 1)"></div></div>
+          </div>
+          <div class="track-row">
+            <span class="mono" style="font-size: 11px; color: var(--ink-muted)">--ease-drawer (0.32,0.72,0,1)</span>
+            <div class="track-rail"><div class="track-puck" data-ease="cubic-bezier(0.32, 0.72, 0, 1)"></div></div>
+          </div>
+          <div class="track-row">
+            <span class="mono" style="font-size: 11px; color: var(--ink-faint)">default CSS ease</span>
+            <div class="track-rail"><div class="track-puck generic" data-ease="ease"></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Controls Lab -->
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <h2>Buttons &amp; Controls Lab</h2>
+            <p class="section-sub">
+              GPU-only hover rollovers, directional underline sweeps, and sliding-thumb controls.
+            </p>
+          </div>
+        </div>
+        <div class="btn-lab">
+          <button class="btn-roll" type="button">
+            <span class="roll-mask">
+              <span class="roll-a">Rollover button</span>
+              <span class="roll-b" aria-hidden="true">Rollover button</span>
+            </span>
+          </button>
+
+          <a class="editorial-link" href="#generator">Editorial sweep link</a>
+
+          <div class="seg" role="tablist" id="segSwitch">
+            <span class="seg-thumb" id="segThumb"></span>
+            <button type="button" role="tab" aria-selected="true" data-idx="0">List</button>
+            <button type="button" role="tab" aria-selected="false" data-idx="1">Board</button>
+            <button type="button" role="tab" aria-selected="false" data-idx="2">Calendar</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. CSS Grid Accordion -->
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <h2>CSS Grid Folding Rows</h2>
+            <p class="section-sub">Pure grid-template-rows 0fr to 1fr expansion. Zero JavaScript height measurement.</p>
+          </div>
+        </div>
+        <div class="fold-list">
+          <div class="fold-item" data-open="true">
+            <button class="fold-trigger" type="button">
+              <span>Why avoid transition: all?</span>
+              <span class="fold-plus">+</span>
+            </button>
+            <div class="fold-content"><div class="fold-inner"><p>It accidentally animates layout and paint properties such as width, height, and padding. Stick to transform, opacity, and clip-path for predictable 60fps transitions.</p></div></div>
+          </div>
+          <div class="fold-item" data-open="false">
+            <button class="fold-trigger" type="button">
+              <span>Why do fixed modals break inside sticky headers?</span>
+              <span class="fold-plus">+</span>
+            </button>
+            <div class="fold-content"><div class="fold-inner"><p>Any ancestor with backdrop-filter, filter, or transform creates a new containing block. Portal modals, drawers, and dropdowns directly to document.body.</p></div></div>
+          </div>
+          <div class="fold-item" data-open="false">
+            <button class="fold-trigger" type="button">
+              <span>How does craftmotion work with DESIGN.md?</span>
+              <span class="fold-plus">+</span>
+            </button>
+            <div class="fold-content"><div class="fold-inner"><p>craftmotion enforces GPU-composited motion engineering and 3-tier quality gates. DESIGN.md supplies your brand typography, palette, and signature motion picks.</p></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Interactive Delivery Gate -->
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <h2>Delivery Gate Scorer</h2>
+            <p class="section-sub">Click each gate to verify readiness before shipping.</p>
+          </div>
+          <span class="mono" id="gateScore" style="font-size: 12px; font-weight: 600; color: var(--accent)">7 / 7 PASS</span>
+        </div>
+        <div class="gate-list" id="gateList"></div>
+      </section>
+
+      <!-- 5. DESIGN.md Generator -->
+      <section class="section" id="generator">
+        <div class="section-head">
+          <div>
+            <h2>DESIGN.md Generator</h2>
+            <p class="section-sub">Define your taste once, then let craft-motion-patterns enforce the engineering.</p>
+          </div>
+          <button class="pill-btn active" id="copyDesign" type="button">Copy DESIGN.md</button>
+        </div>
+        <div class="gen-grid">
+          <div style="display: flex; flex-direction: column; gap: 12px">
+            <div class="gen-field">
+              <label for="genName">Product name</label>
+              <input id="genName" value="My Studio" />
+            </div>
+            <div class="gen-field">
+              <label for="genFont">Display + body pairing</label>
+              <select id="genFont">
+                <option value="Cabinet Grotesk + Switzer + JetBrains Mono">Cabinet Grotesk + Switzer + JetBrains Mono</option>
+                <option value="Instrument Serif + General Sans + JetBrains Mono">Instrument Serif + General Sans + JetBrains Mono</option>
+                <option value="Fraunces + Geist + IBM Plex Mono">Fraunces + Geist + IBM Plex Mono</option>
+              </select>
+            </div>
+            <div class="gen-field">
+              <label for="genAccent">Single signature accent</label>
+              <input id="genAccent" value="#c45d3c (terracotta)" />
+            </div>
+            <div class="gen-field">
+              <label for="genHero">Hero motion pattern</label>
+              <select id="genHero">
+                <option value="Bold Typography Reveal + Expanding Card">Bold Typography Reveal + Expanding Card</option>
+                <option value="Minimal Hero Reveal">Minimal Hero Reveal</option>
+                <option value="Shrinking Hero">Shrinking Hero</option>
+              </select>
+            </div>
+          </div>
+          <pre id="designOutput" class="mono"></pre>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      const root = document.documentElement;
+      const themeBtn = document.getElementById('themeToggle');
+      const reducedBtn = document.getElementById('reducedToggle');
+
+      themeBtn.addEventListener('click', () => {
+        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        themeBtn.textContent = next === 'dark' ? 'Light mode' : 'Dark mode';
+      });
+
+      reducedBtn.addEventListener('click', () => {
+        const isReduced = root.getAttribute('data-reduced') === 'true';
+        root.setAttribute('data-reduced', isReduced ? 'false' : 'true');
+        reducedBtn.classList.toggle('active', !isReduced);
+      });
+
+      document.getElementById('copyInstall').addEventListener('click', async (e) => {
+        await navigator.clipboard.writeText('npx skills add rakhaviantoni/craftmotion');
+        e.target.textContent = 'Copied';
+        setTimeout(() => (e.target.textContent = 'Copy'), 1600);
+      });
+
+      // Easing visualizer
+      let toggled = false;
+      function replayEasing() {
+        const reduced = root.getAttribute('data-reduced') === 'true';
+        toggled = !toggled;
+        document.querySelectorAll('.track-puck').forEach((puck) => {
+          const railWidth = puck.parentElement.clientWidth - 36;
+          const ease = puck.getAttribute('data-ease');
+          puck.style.transition = reduced ? 'none' : `transform 750ms ${ease}`;
+          puck.style.transform = `translateX(${toggled ? Math.max(0, railWidth) : 0}px)`;
+        });
+      }
+      document.getElementById('replayEasing').addEventListener('click', replayEasing);
+      setTimeout(replayEasing, 450);
+
+      // Segmented switch
+      const segThumb = document.getElementById('segThumb');
+      document.querySelectorAll('#segSwitch button').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.getAttribute('data-idx'));
+          segThumb.style.transform = `translateX(${idx * 100}%)`;
+          document
+            .querySelectorAll('#segSwitch button')
+            .forEach((b) => b.setAttribute('aria-selected', b === btn ? 'true' : 'false'));
+        });
+      });
+
+      // Accordion
+      document.querySelectorAll('.fold-trigger').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const item = btn.parentElement;
+          const isOpen = item.getAttribute('data-open') === 'true';
+          item.setAttribute('data-open', isOpen ? 'false' : 'true');
+        });
+      });
+
+      // Delivery Gate
+      const GATES = [
+        'GPU-only motion (no transition: all)',
+        'prefers-reduced-motion handled',
+        'Sticky safe & overlays/dropdowns portaled',
+        'Light + dark mode contrast & mobile layout',
+        'Custom confirm dialogs on destructive actions',
+        'No fake stats, slop gradients, or eyebrow clutter',
+        'Clean copy (no em-dashes or middle-dots)',
+      ];
+      const gateState = GATES.map(() => true);
+      const gateList = document.getElementById('gateList');
+      const gateScore = document.getElementById('gateScore');
+
+      function renderGates() {
+        gateList.innerHTML = '';
+        GATES.forEach((label, i) => {
+          const row = document.createElement('div');
+          row.className = 'gate-row';
+          row.innerHTML = `<span>${label}</span><span class="gate-status ${
+            gateState[i] ? 'pass' : 'fail'
+          }">${gateState[i] ? 'PASS' : 'FAIL'}</span>`;
+          row.addEventListener('click', () => {
+            gateState[i] = !gateState[i];
+            renderGates();
+          });
+          gateList.appendChild(row);
+        });
+        const passed = gateState.filter(Boolean).length;
+        gateScore.textContent = `${passed} / ${GATES.length} PASS`;
+      }
+      renderGates();
+
+      // DESIGN.md Generator
+      const genName = document.getElementById('genName');
+      const genFont = document.getElementById('genFont');
+      const genAccent = document.getElementById('genAccent');
+      const genHero = document.getElementById('genHero');
+      const designOutput = document.getElementById('designOutput');
+
+      function renderDesignMd() {
+        designOutput.textContent = `# DESIGN.md
+
+## Brand
+- Product: ${genName.value || 'My Product'}
+- Typography: ${genFont.value}
+- Accent: ${genAccent.value}
+
+## Motion Picks
+- Hero: ${genHero.value}
+- Buttons: Rollover + Arrow Shift
+- Accordions: CSS Grid 0fr -> 1fr
+- Overlays: Portaled to document.body
+
+## Rules
+- GPU-only motion (transform, opacity, clip-path)
+- Light & dark parity + prefers-reduced-motion
+- Zero fake metrics or generic AI gradients`;
+      }
+      [genName, genFont, genAccent, genHero].forEach((el) =>
+        el.addEventListener('input', renderDesignMd),
+      );
+      renderDesignMd();
+
+      document.getElementById('copyDesign').addEventListener('click', async (e) => {
+        await navigator.clipboard.writeText(designOutput.textContent);
+        e.target.textContent = 'Copied';
+        setTimeout(() => (e.target.textContent = 'Copy DESIGN.md'), 1600);
+      });
+    </script>
+  </body>
+</html>

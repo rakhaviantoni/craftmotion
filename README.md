@@ -1,5 +1,9 @@
 <p align="center">
-  <img src="assets/cover.svg" alt="craftmotion" width="100%" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/cover.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/cover-light.svg">
+    <img src="assets/cover.svg" alt="craftmotion" width="100%" />
+  </picture>
 </p>
 
 <div align="center">
@@ -8,7 +12,7 @@
 
 <code>npx skills add rakhaviantoni/craftmotion</code>
 
-[Install](#install) · [Before &amp; After](#before-and-after) · [Patterns](#pattern-catalog) · [Usage Modes](#usage-modes) · [Delivery Gate](#delivery-gate) · [FAQ](#faq)
+[Playground](https://rakhaviantoni.github.io/craftmotion/) · [Install](#install) · [Before &amp; After](#before-and-after) · [Patterns](#pattern-catalog) · [Delivery Gate](#delivery-gate) · [FAQ](#faq)
 
 [![skills.sh](https://skills.sh/b/rakhaviantoni/craftmotion?style=flat-square)](https://skills.sh/rakhaviantoni/craftmotion)
 [![MIT license](https://img.shields.io/badge/license-MIT-c45d3c?style=flat-square)](LICENSE)
