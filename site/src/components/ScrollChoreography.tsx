@@ -91,20 +91,19 @@ export function ScrollChoreography() {
         }
       }
 
-      // 3. Full edge-to-edge SVG stroke path driven from start of #scroll to end of stroke band
-      if (sectionRef.current && strokeWrapRef.current && pathEl) {
-        const startTop = sectionRef.current.getBoundingClientRect().top;
-        const endBottom = strokeWrapRef.current.getBoundingClientRect().bottom;
-        const span = Math.max(1, endBottom - startTop);
-        const traveled = vh * 0.78 - startTop;
+      // 3. Full-section curling background SVG stroke path (top-left start to bottom-right end)
+      if (sectionRef.current && pathEl) {
+        const r = sectionRef.current.getBoundingClientRect();
+        const traveled = vh * 0.72 - r.top;
+        const span = Math.max(1, r.height - vh * 0.2);
         const raw = clamp(traveled / span, 0, 1);
-        curStroke += (raw - curStroke) * 0.12;
+        curStroke += (raw - curStroke) * 0.11;
         const dash = pathLen * (1 - curStroke);
         pathEl.style.strokeDashoffset = dash.toFixed(1);
         if (strokeLabelRef.current) {
           strokeLabelRef.current.textContent = `${Math.round(curStroke * 100)}% drawn`;
         }
-        const thresholds = [0.06, 0.5, 0.92];
+        const thresholds = [0.2, 0.55, 0.86];
         thresholds.forEach((t, i) => {
           const active = curStroke >= t;
           const node = nodeRefs.current[i];
@@ -128,9 +127,33 @@ export function ScrollChoreography() {
     <section
       id="scroll"
       ref={sectionRef}
-      className="border-b border-[var(--border)] bg-[var(--surface)]"
+      className="relative border-b border-[var(--border)] bg-[var(--surface)]"
     >
-      <div className="mx-auto max-w-[1220px] px-5 py-20 sm:border-x sm:border-[var(--border)] sm:px-10 lg:px-14">
+      {/* Full-section curling background SVG stroke path (absolute, zero layout impact) */}
+      <svg
+        viewBox="0 0 1440 1200"
+        preserveAspectRatio="none"
+        fill="none"
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 h-full w-full"
+      >
+        <path
+          d="M -40 40 C 320 40, 260 280, 720 260 C 1180 240, 1380 420, 1080 560 C 740 720, 120 620, 260 880 C 380 1090, 960 1120, 1480 1140"
+          stroke="var(--border)"
+          strokeWidth="12"
+          strokeLinecap="round"
+        />
+        <path
+          ref={strokePathRef}
+          d="M -40 40 C 320 40, 260 280, 720 260 C 1180 240, 1380 420, 1080 560 C 740 720, 120 620, 260 880 C 380 1090, 960 1120, 1480 1140"
+          stroke="#ff5941"
+          strokeOpacity="0.42"
+          strokeWidth="12"
+          strokeLinecap="round"
+        />
+      </svg>
+
+      <div className="relative z-10 mx-auto max-w-[1220px] px-5 py-20 sm:border-x sm:border-[var(--border)] sm:px-10 lg:px-14">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <h2 className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">
@@ -344,16 +367,16 @@ export function ScrollChoreography() {
         </div>
       </div>
 
-      {/* 3. FULL EDGE-TO-EDGE SCROLL STROKE PATH (left edge of viewport to right edge) */}
+      {/* 3. Stroke milestones synced to the curling background path */}
       <div
         ref={strokeWrapRef}
-        className="border-t border-[var(--border)] bg-[var(--bg)] py-14"
+        className="relative z-10 border-t border-[var(--border)] bg-[var(--bg)]/85 py-14 backdrop-blur-xs"
       >
         <div className="mx-auto max-w-[1220px] px-5 sm:border-x sm:border-[var(--border)] sm:px-10 lg:px-14">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <span className="inline-flex rounded-full bg-emerald-500/15 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-emerald-600 dark:text-emerald-400">
-                After (Full-width scroll stroke)
+                After (Curling background stroke)
               </span>
               <h3 className="font-display mt-2 text-2xl font-bold">From first scroll to ship</h3>
             </div>
@@ -364,38 +387,8 @@ export function ScrollChoreography() {
               0% drawn
             </span>
           </div>
-        </div>
 
-        {/* Truly spans edge-to-edge across the entire viewport width */}
-        <div className="my-6 w-full overflow-hidden">
-          <svg
-            viewBox="0 0 1200 92"
-            preserveAspectRatio="none"
-            fill="none"
-            className="block h-16 w-full sm:h-22"
-            aria-hidden="true"
-          >
-            <path
-              d="M0 70 C 220 70, 320 18, 600 18 C 880 18, 980 70, 1200 22"
-              stroke="var(--border-strong)"
-              strokeWidth="4"
-              strokeLinecap="round"
-            />
-            <path
-              ref={strokePathRef}
-              d="M0 70 C 220 70, 320 18, 600 18 C 880 18, 980 70, 1200 22"
-              stroke="#ff5941"
-              strokeWidth="4.5"
-              strokeLinecap="round"
-            />
-            <circle ref={(el) => { nodeRefs.current[0] = el; }} cx="8" cy="70" r="6" fill="var(--border-strong)" />
-            <circle ref={(el) => { nodeRefs.current[1] = el; }} cx="600" cy="18" r="6" fill="var(--border-strong)" />
-            <circle ref={(el) => { nodeRefs.current[2] = el; }} cx="1192" cy="22" r="6" fill="var(--border-strong)" />
-          </svg>
-        </div>
-
-        <div className="mx-auto max-w-[1220px] px-5 sm:border-x sm:border-[var(--border)] sm:px-10 lg:px-14">
-          <div className="grid gap-3 sm:grid-cols-3">
+          <div className="mt-6 grid gap-3 sm:grid-cols-3">
             {[
               { title: '01 Build', note: 'Start with GPU-composited motion primitives and real type.' },
               { title: '02 Verify', note: 'Test drag curtains, overlays, sticky locks, and contrast.' },
@@ -407,7 +400,12 @@ export function ScrollChoreography() {
                 data-active="false"
                 className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 transition-colors duration-200 data-[active=true]:border-[var(--accent)]/60 data-[active=true]:bg-[var(--accent-soft)]"
               >
-                <p className="font-mono text-xs font-semibold text-[var(--ink)]">{m.title}</p>
+                <div className="flex items-center justify-between gap-2">
+                  <p className="font-mono text-xs font-semibold text-[var(--ink)]">{m.title}</p>
+                  <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">
+                    <circle ref={(el) => { nodeRefs.current[idx] = el; }} cx="5" cy="5" r="4" fill="var(--border-strong)" />
+                  </svg>
+                </div>
                 <p className="mt-1 text-xs text-[var(--ink-muted)]">{m.note}</p>
               </div>
             ))}

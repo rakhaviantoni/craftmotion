@@ -17,6 +17,18 @@ This skill pairs two halves:
 - **Use for:** Landing pages, hero sections, scroll storytelling, navigation headers, buttons, drawers, dropdowns, dialogs, accordions, feature lists, comparison panels, footers, and anti-slop UI audits.
 - **Skip for:** Pure backend APIs, database migrations, CLI tools, or high-frequency data-entry tables where extra motion slows operators down.
 
+## All-in-One Coverage
+One install covers every core frontend craft pillar without juggling separate skills:
+
+| Pillar | What `craftmotion` enforces |
+|---|---|
+| **Motion & Physics** | GPU-only `transform`/`opacity`/`clip-path`, custom easing curves, lerped zero-rerender scroll refs |
+| **UI & Layout** | Hairline neutral surfaces, descender-safe reveals, in-flow badges, sticky safety, portaled overlays |
+| **Mobile & Responsive** | Fluid reflow, right-side mobile drawer, `0fr -> 1fr` accordions, no horizontal overflow |
+| **Human & Accessibility** | Keyboard dismissal (`Escape`, arrows), focus rings, `prefers-reduced-motion`, light/dark contrast |
+| **Copywriting** | Honest data, plain concise labels, zero em-dashes, zero middle-dots, zero eyebrow filler |
+| **Code Hygiene** | Tailwind v4 `@layer components` discipline, zero `transition: all`, absolute segmented thumbs |
+
 ---
 
 ## 3-Tier Rule Gates
