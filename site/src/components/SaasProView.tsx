@@ -90,7 +90,7 @@ export function SaasProView({ onBackHome }: { onBackHome: () => void }) {
             CraftMotion <span className="text-[var(--accent)]">SaaS Pro</span>
           </h1>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-[var(--ink-muted)]">
-            The commercial SaaS companion skill on Agensi. Ships 4 production DESIGN.md presets, an honest monthly/annual pricing architecture, portaled mobile bottom sheets, and a runnable Playwright viewport and touch-target audit script.
+            Four production DESIGN.md presets, transparent monthly and annual pricing sections, mobile bottom sheets, and an automated viewport and touch-target audit workflow for SaaS teams.
           </p>
         </div>
         <div className="flex flex-wrap gap-3 lg:col-span-4 lg:justify-end">
@@ -237,21 +237,21 @@ export function SaasProView({ onBackHome }: { onBackHome: () => void }) {
           <Layout size={20} weight="bold" className="text-[var(--accent)]" />
           <h3 className="font-display mt-3 text-base font-bold">Pricing & Conversion Kit</h3>
           <p className="mt-1.5 text-xs leading-relaxed text-[var(--ink-muted)]">
-            Copy-paste PricingSection.tsx with honest monthly/annual segmented switch, clear annual totals, and sticky-column mobile comparison tables.
+            Monthly and annual billing toggles with clear annual totals and sticky-column mobile comparison tables.
           </p>
         </div>
         <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6">
           <DeviceMobile size={20} weight="bold" className="text-[var(--accent)]" />
-          <h3 className="font-display mt-3 text-base font-bold">Portaled MobileSheet.tsx</h3>
+          <h3 className="font-display mt-3 text-base font-bold">Mobile Bottom Sheets</h3>
           <p className="mt-1.5 text-xs leading-relaxed text-[var(--ink-muted)]">
-            Accessible bottom sheet on mobile (&lt; 640px) with safe-area padding, Escape dismissal, body scroll lock, and 44px touch targets.
+            Accessible bottom sheets on small screens with safe-area padding, Escape dismissal, and 44px touch targets.
           </p>
         </div>
         <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6">
           <TerminalWindow size={20} weight="bold" className="text-[var(--accent)]" />
-          <h3 className="font-display mt-3 text-base font-bold">Playwright Viewport Audit</h3>
+          <h3 className="font-display mt-3 text-base font-bold">Viewport & Touch Audit</h3>
           <p className="mt-1.5 text-xs leading-relaxed text-[var(--ink-muted)]">
-            Runnable audit-viewports.js checks 375px, 768px, and 1440px for horizontal overflow, small touch targets, broken images, and console errors.
+            Checks 375px, 768px, and 1440px viewports for horizontal overflow, undersized tap targets, broken images, and console errors.
           </p>
         </div>
       </section>
