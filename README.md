@@ -12,10 +12,10 @@
 
 <code>npx skills add rakhaviantoni/craftmotion</code>
 
-[Live Playground](https://craftmotion.rakhaviantoni.com/) / [SaaS Pro](https://craftmotion.rakhaviantoni.com/saas-pro) / [Agensi](https://www.agensi.io/skills/web-motion-and-anti-slop-ui-craft) / [Install](#install) / [Before &amp; After](#before-and-after) / [Patterns](#pattern-catalog) / [Delivery Gate](#delivery-gate) / [FAQ](#faq)
+[Live Playground](https://craftmotion.rakhaviantoni.com/) / [SaaS Pro](https://craftmotion.rakhaviantoni.com/saas-pro) / [Agensi](https://www.agensi.io/r/RAKHAVIANTONI?to=/skills/web-motion-and-anti-slop-ui-craft&utm_source=github) / [Install](#install) / [Before &amp; After](#before-and-after) / [Patterns](#pattern-catalog) / [Delivery Gate](#delivery-gate) / [FAQ](#faq)
 
 [![skills.sh](https://img.shields.io/badge/skills.sh-craftmotion-ff5941?style=flat-square)](https://www.skills.sh/rakhaviantoni/craftmotion)
-[![Agensi](https://img.shields.io/badge/Agensi-live-10b981?style=flat-square)](https://www.agensi.io/skills/web-motion-and-anti-slop-ui-craft)
+[![Agensi](https://img.shields.io/badge/Agensi-live-10b981?style=flat-square)](https://www.agensi.io/r/RAKHAVIANTONI?to=/skills/web-motion-and-anti-slop-ui-craft&utm_source=github)
 [![MIT license](https://img.shields.io/badge/license-MIT-c45d3c?style=flat-square)](LICENSE)
 [![Agents](https://img.shields.io/badge/agents-Antigravity%20%7C%20Claude%20%7C%20Cursor%20%7C%20Codex%20%7C%20Gemini%20%7C%20OpenCode-171614?style=flat-square)](#install)
 
@@ -78,9 +78,9 @@ npx skills add rakhaviantoni/craftmotion
 ### Agensi
 
 Install or load directly via Agensi (`web-motion-and-anti-slop-ui-craft`):
-- [Web Motion and Anti-Slop UI Craft (Free)](https://www.agensi.io/skills/web-motion-and-anti-slop-ui-craft)
-- [SaaS Landing, Pricing and Responsive UI Kit](https://craftmotion.rakhaviantoni.com/saas-pro)
-- [Technical SEO, GEO and AI Search Fix Kit](https://www.agensi.io/skills/technical-seo-geo-and-ai-search-fix-kit)
+- [Web Motion and Anti-Slop UI Craft (Free)](https://www.agensi.io/r/RAKHAVIANTONI?to=/skills/web-motion-and-anti-slop-ui-craft&utm_source=github)
+- [SaaS Landing, Pricing and Responsive UI Kit](https://www.agensi.io/r/RAKHAVIANTONI?to=/skills/saas-landing-pricing-and-responsive-ui-kit&utm_source=github) ([interactive preview](https://craftmotion.rakhaviantoni.com/saas-pro))
+- [Technical SEO, GEO and AI Search Fix Kit](https://www.agensi.io/r/RAKHAVIANTONI?to=/skills/technical-seo-geo-and-ai-search-fix-kit&utm_source=github)
 
 ### By Agent
 
