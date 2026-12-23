@@ -31,6 +31,7 @@ import { EasingVisualizer } from './components/EasingVisualizer';
 import { InstallView } from './components/InstallView';
 import { NavDropdown } from './components/NavDropdown';
 import { PatternBrowser } from './components/PatternBrowser';
+import { SaasProView } from './components/SaasProView';
 import { ScrollChoreography } from './components/ScrollChoreography';
 import { ShowcaseGallery } from './components/ShowcaseGallery';
 import { SplitCurtain } from './components/SplitCurtain';
@@ -68,12 +69,14 @@ function parseInstallTab(search: string): 'installers' | 'agents' | 'single' {
   return 'installers';
 }
 
-function getRouteFromLocation(): 'home' | 'install' {
-  return window.location.pathname.startsWith('/install') ? 'install' : 'home';
+function getRouteFromLocation(): 'home' | 'install' | 'saas-pro' {
+  if (window.location.pathname.startsWith('/install')) return 'install';
+  if (window.location.pathname.startsWith('/saas-pro')) return 'saas-pro';
+  return 'home';
 }
 
 export function App() {
-  const [route, setRoute] = useState<'home' | 'install'>(() => getRouteFromLocation());
+  const [route, setRoute] = useState<'home' | 'install' | 'saas-pro'>(() => getRouteFromLocation());
   const [installTab, setInstallTab] = useState<'installers' | 'agents' | 'single'>(() =>
     parseInstallTab(window.location.search),
   );
@@ -89,7 +92,7 @@ export function App() {
     document.documentElement.setAttribute('data-theme', theme);
   }, [theme]);
 
-  function navigate(nextRoute: 'home' | 'install', tab?: 'installers' | 'agents' | 'single', hash?: string) {
+  function navigate(nextRoute: 'home' | 'install' | 'saas-pro', tab?: 'installers' | 'agents' | 'single', hash?: string) {
     if (nextRoute === 'install') {
       const nextTab = tab ?? 'installers';
       const url = nextTab === 'installers' ? '/install' : `/install?tab=${nextTab}`;
@@ -98,6 +101,14 @@ export function App() {
       }
       setInstallTab(nextTab);
       setRoute('install');
+      window.scrollTo({ top: 0 });
+      return;
+    }
+    if (nextRoute === 'saas-pro') {
+      if (window.location.pathname !== '/saas-pro') {
+        window.history.pushState({}, '', '/saas-pro');
+      }
+      setRoute('saas-pro');
       window.scrollTo({ top: 0 });
       return;
     }
@@ -233,6 +244,16 @@ export function App() {
             <a href="#faq" onClick={() => setRoute('home')} className="editorial-link hover:text-[var(--ink)]">
               FAQ
             </a>
+            <a
+              href="/saas-pro"
+              onClick={(e) => {
+                e.preventDefault();
+                navigate('saas-pro');
+              }}
+              className="editorial-link hover:text-[var(--ink)]"
+            >
+              SaaS Pro
+            </a>
             <NavDropdown
               label="Install"
               items={[
@@ -308,6 +329,10 @@ export function App() {
         <main className="border-b border-[var(--border)]">
           <InstallView initialTab={installTab} />
         </main>
+      ) : route === 'saas-pro' ? (
+        <div className="border-b border-[var(--border)]">
+          <SaasProView onBackHome={() => navigate('home')} />
+        </div>
       ) : (
         <main>
           {/* HERO + DRAGGABLE SPLIT CURTAIN */}
