@@ -47,6 +47,7 @@ One install covers every core frontend craft pillar without juggling separate sk
    - Never wrap tight display headings (`line-height < 1.08`) in bare `overflow: hidden` without bottom clearance (`pb-[0.14em] -mb-[0.14em]`) or descenders (`g, j, p, q, y`) clip.
    - Avoid `position: absolute` badges inside compact cards or hero previews where wrapping titles can collide; place them in normal flex flow (`flex flex-col justify-between`).
 7. **No Placebo Controls:** Every button, toggle, filter pill, or link must perform its real action. Dead `href="#"` targets or empty `onClick={() => {}}` handlers are an automatic `FAIL`.
+8. **Pixel-Exact SVG Connectors & Endpoints:** Multi-node SVG connectors and `<circle>` endpoints must measure DOM rects via `ResizeObserver` + `getBoundingClientRect()` with a 1:1 pixel `viewBox="0 0 ${w} ${h}"`. Never use `preserveAspectRatio="none"` on a normalized `100x100` viewBox when drawing circular dots or node-to-node curves.
 
 ### Tier 2 — Purpose Gates (Require an Explicit Reason)
 1. **Preloaders:** Use only on media-heavy sites where assets visibly benefit from staged entry; skip on fast B2B apps.
@@ -63,11 +64,13 @@ One install covers every core frontend craft pillar without juggling separate sk
 2. **Restraint by surface:** Pick **1 signature pattern per section** so motion directs attention instead of competing with itself.
 3. **Tactile press states:** Buttons respond on `:active` with `transform: scale(0.97)` (`120ms-160ms`).
 4. **Deliberate typography:** Pair contrasting typefaces (e.g. `Cabinet Grotesk` + `Switzer` + `JetBrains Mono`) instead of default `Inter` / `Space Grotesk` / `Plus Jakarta Sans`.
-5. **Clean copy:** No em-dashes, middle-dot separators, buzzword filler, or unnecessary trailing periods on short UI labels.
-6. **Upfront UX gating:** Disable or explain plan/limit restrictions before the user fills out a form, never after they hit submit.
+5. **Clean copy & zero internal jargon:** No em-dashes, middle-dot separators, literal `->` arrows (use real icons), buzzword filler, or internal architecture/vendor names (`R2`, `Webhook`, `Hyperdrive`, `Cohort`) in user-facing copy.
+6. **Upfront UX gating & non-redundant pricing:** Disable or explain plan/limit restrictions before the user fills out a form, never after they hit submit. On billing/pricing screens, show one canonical option per billing interval for the user's eligibility state (auto-applying eligible discounts rather than duplicating discounted and full-price cards).
 7. **Tailwind v4 `@layer components` discipline:** Wrap custom helper classes like `.font-display` or `.font-mono` inside `@layer components` so utility overrides (`tracking-*`, `leading-*`, hover states) keep working.
 8. **Show, don't tell:** On showcase or documentation pages, prefer draggable before/after curtains, live interactive mini-previews, real font-loaded mockups, and SVG curve visualizers over text-only cards.
 9. **Comment hygiene:** Never leave changelog comments (`// Added dark mode`, `// Fixed bug`, `// NEW:`) or excuse comments (`// Simplified for brevity`) in generated source files.
+10. **Immediate shell/mutation state sync:** Settings mutations affecting shell chrome (organization name, theme, plan badge, quota) must update parent shell state directly from the server response rather than waiting for a hard reload.
+11. **Right-sized pattern fit:** Match the interaction primitive to the job (`ConfirmDialog` for destructive actions, `MobileSheet` for mobile drawers, `SegmentedSwitch` for mode toggles). Never force a signature motion pattern (like a drag curtain) where it adds friction.
 
 ---
 
@@ -155,6 +158,8 @@ Match the report size to the task:
 | No placebo controls or dead `href="#"` links | PASS / FAIL | |
 | No triple-nested boxes or changelog/excuse comments | PASS / FAIL | |
 | No fake stats, slop gradients, or eyebrow clutter | PASS / FAIL | |
-| Clean copy (no em-dashes or middle-dots) | PASS / FAIL | |
+| Clean copy (no em-dashes, middle-dots, `->`, or internal jargon) | PASS / FAIL | |
+| Pixel-exact SVG connectors (`ResizeObserver`, no squished circles) | PASS / FAIL | |
+| Immediate shell state sync on settings save | PASS / FAIL | |
 
 Fix every `FAIL` before calling the task done.

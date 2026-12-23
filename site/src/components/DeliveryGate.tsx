@@ -10,7 +10,9 @@ const GATES = [
   { id: 'descenders', label: 'No clipped descenders or colliding badges', note: 'Add pb-[0.14em] on masked reveals; keep badges in flow.' },
   { id: 'thumbs', label: 'Segmented thumbs outside grid flow', note: 'Position sliding thumbs absolutely behind buttons.' },
   { id: 'honest', label: 'No fake stats, slop gradients, or eyebrow clutter', note: 'Use real capabilities and hairline neutral surfaces.' },
-  { id: 'copy', label: 'Clean copy (no em-dashes or middle-dots)', note: 'Short plain labels without unnecessary punctuation.' },
+  { id: 'copy', label: 'Clean copy (no em-dashes, middle-dots, or internal jargon)', note: 'Short plain labels without internal vendor terms or ASCII arrows.' },
+  { id: 'svg', label: 'Pixel-exact SVG connectors (no squished circles)', note: 'Measure DOM rects via ResizeObserver and use 1:1 pixel viewBox.' },
+  { id: 'sync', label: 'Immediate shell state sync on settings save', note: 'Update parent chrome from mutation responses without reload.' },
 ];
 
 export function DeliveryGate() {
