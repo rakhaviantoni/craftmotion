@@ -1,0 +1,15 @@
+{
+  "name": "craftmotion",
+  "owner": {
+    "name": "Rakha Viantoni",
+    "url": "https://github.com/rakhaviantoni"
+  },
+  "plugins": [
+    {
+      "name": "craftmotion",
+      "source": "./",
+      "description": "GPU-composited motion patterns, easing curves, anti-slop UI gates, and a scoped PASS/FAIL delivery gate for AI coding agents.",
+      "version": "1.1.0"
+    }
+  ]
+}
