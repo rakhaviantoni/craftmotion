@@ -2,6 +2,7 @@ import {
   ArrowLeft,
   ArrowUpRight,
   Check,
+  CreditCard,
   DeviceMobile,
   Layout,
   Moon,
@@ -96,8 +97,8 @@ export function SaasProView({ onBackHome }: { onBackHome: () => void }) {
             className="btn-roll h-11 rounded-full bg-[var(--accent)] px-6 text-sm font-semibold text-white hover:bg-[var(--accent-hover)]"
           >
             <span className="roll-mask">
-              <span className="roll-a">Get on Agensi ($8.99)</span>
-              <span className="roll-b" aria-hidden="true">Get on Agensi ($8.99)</span>
+              <span className="roll-a">Get on Agensi ($8.90)</span>
+              <span className="roll-b" aria-hidden="true">Get on Agensi ($8.90)</span>
             </span>
             <ArrowUpRight size={15} weight="bold" />
           </a>
@@ -260,12 +261,19 @@ export function SaasProView({ onBackHome }: { onBackHome: () => void }) {
       </section>
 
       {/* What's Inside */}
-      <section className="mt-10 grid gap-5 md:grid-cols-3">
+      <section className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6">
           <Layout size={20} weight="bold" className="text-[var(--accent)]" />
           <h3 className="font-display mt-3 text-base font-bold">Pricing & Conversion Kit</h3>
           <p className="mt-1.5 text-xs leading-relaxed text-[var(--ink-muted)]">
             Monthly and annual billing toggles with clear annual totals and sticky-column mobile comparison tables.
+          </p>
+        </div>
+        <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6">
+          <CreditCard size={20} weight="bold" className="text-[var(--accent)]" />
+          <h3 className="font-display mt-3 text-base font-bold">Billing & State Matrix</h3>
+          <p className="mt-1.5 text-xs leading-relaxed text-[var(--ink-muted)]">
+            Blueprints for trial, canceling, past-due, over-quota preservation, and upfront plan gating without surprise errors.
           </p>
         </div>
         <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6">
