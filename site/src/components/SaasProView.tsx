@@ -97,8 +97,8 @@ export function SaasProView({ onBackHome }: { onBackHome: () => void }) {
             className="btn-roll h-11 rounded-full bg-[var(--accent)] px-6 text-sm font-semibold text-white hover:bg-[var(--accent-hover)]"
           >
             <span className="roll-mask">
-              <span className="roll-a">Get on Agensi ($8.90)</span>
-              <span className="roll-b" aria-hidden="true">Get on Agensi ($8.90)</span>
+              <span className="roll-a">Get on Agensi ($8.49)</span>
+              <span className="roll-b" aria-hidden="true">Get on Agensi ($8.49)</span>
             </span>
             <ArrowUpRight size={15} weight="bold" />
           </a>
@@ -109,7 +109,7 @@ export function SaasProView({ onBackHome }: { onBackHome: () => void }) {
       <section className="mt-12 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-8">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h2 className="font-display text-xl font-bold">1. Four Curated DESIGN.md Presets</h2>
+            <h2 className="font-display text-xl font-bold">Four Curated DESIGN.md Presets</h2>
             <p className="mt-1 text-xs text-[var(--ink-muted)]">
               Switch presets to preview real typography, surface contrast, border radius, and single-accent discipline.
             </p>
