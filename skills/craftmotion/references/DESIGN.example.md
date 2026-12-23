@@ -10,8 +10,8 @@ this file supplies your intentional aesthetic taste.
 - Voice: (e.g. calm, direct, editorial, no hype, no filler)
 
 ## Typography
-- Display font: (e.g. Cabinet Grotesk, Fraunces, Instrument Serif)
-- Body font: (e.g. Switzer, General Sans, Geist)
+- Display font: (e.g. Cabinet Grotesk, Clash Display, Bricolage Grotesque)
+- Body font: (e.g. Switzer, Satoshi, General Sans, Geist)
 - Mono font: (e.g. JetBrains Mono, IBM Plex Mono)
 
 ## Color Roles (Light & Dark)

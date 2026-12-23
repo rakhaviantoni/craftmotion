@@ -4,8 +4,8 @@ import { SelectDropdown } from './SelectDropdown';
 
 const FONT_OPTIONS = [
   'Cabinet Grotesk + Switzer + JetBrains Mono',
-  'Instrument Serif + Satoshi + JetBrains Mono',
-  'Newsreader + Geist + IBM Plex Mono',
+  'Clash Display + Satoshi + JetBrains Mono',
+  'Bricolage Grotesque + Geist + IBM Plex Mono',
 ];
 
 const HERO_OPTIONS = [
@@ -35,22 +35,22 @@ const ACCENT_SWATCHES = [
 ];
 
 function getFontFamilies(pairing: string) {
-  if (pairing.startsWith('Instrument Serif')) {
+  if (pairing.startsWith('Clash Display')) {
     return {
-      display: "'Instrument Serif', Georgia, serif",
+      display: "'Clash Display', -apple-system, sans-serif",
       body: "'Satoshi', -apple-system, sans-serif",
       mono: "'JetBrains Mono', ui-monospace, monospace",
-      displayWeight: 400,
-      displayScale: 'text-3xl sm:text-[2.65rem] leading-[1.06]',
+      displayWeight: 700,
+      displayScale: 'text-2xl sm:text-[2.2rem] leading-[1.05]',
     };
   }
-  if (pairing.startsWith('Newsreader')) {
+  if (pairing.startsWith('Bricolage Grotesque')) {
     return {
-      display: "'Newsreader', Georgia, serif",
+      display: "'Bricolage Grotesque', -apple-system, sans-serif",
       body: "'Geist', -apple-system, sans-serif",
       mono: "'IBM Plex Mono', ui-monospace, monospace",
-      displayWeight: 700,
-      displayScale: 'text-2xl sm:text-[2.1rem] leading-[1.08]',
+      displayWeight: 800,
+      displayScale: 'text-2xl sm:text-[2.1rem] leading-[1.06]',
     };
   }
   return {

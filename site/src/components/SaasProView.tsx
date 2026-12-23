@@ -10,8 +10,8 @@ import { useState } from 'react';
 
 const PRESETS = [
   {
-    id: 'editorial-ink',
-    name: 'Editorial Ink',
+    id: 'studio-grotesk',
+    name: 'Studio Grotesk',
     audience: 'Client Portals & Studios',
     bg: '#faf9f6',
     surface: '#ffffff',
@@ -19,8 +19,8 @@ const PRESETS = [
     muted: '#52525b',
     border: '#e4e2dc',
     accent: '#c2410c',
-    displayFont: '"Instrument Serif", Georgia, serif',
-    bodyFont: '"Plus Jakarta Sans", system-ui, sans-serif',
+    displayFont: "'Cabinet Grotesk', system-ui, sans-serif",
+    bodyFont: "'Switzer', system-ui, sans-serif",
     radius: '12px',
   },
   {
@@ -33,22 +33,22 @@ const PRESETS = [
     muted: '#475569',
     border: '#e2e8f0',
     accent: '#1d4ed8',
-    displayFont: '"Space Grotesk", system-ui, sans-serif',
-    bodyFont: '"IBM Plex Sans", system-ui, sans-serif',
+    displayFont: "'Bricolage Grotesque', system-ui, sans-serif",
+    bodyFont: "'Geist', system-ui, sans-serif",
     radius: '8px',
   },
   {
-    id: 'forest-studio',
-    name: 'Forest Studio',
-    audience: 'Productivity & Indie SaaS',
+    id: 'clash-studio',
+    name: 'Clash Studio',
+    audience: 'Product Launches & SaaS',
     bg: '#f7f6f2',
     surface: '#ffffff',
     ink: '#14211a',
     muted: '#4b5e53',
     border: '#dedbd2',
     accent: '#15803d',
-    displayFont: '"Fraunces", Georgia, serif',
-    bodyFont: '"DM Sans", system-ui, sans-serif',
+    displayFont: "'Clash Display', system-ui, sans-serif",
+    bodyFont: "'Satoshi', system-ui, sans-serif",
     radius: '16px',
   },
   {
@@ -61,14 +61,14 @@ const PRESETS = [
     muted: '#a1a1aa',
     border: '#27272a',
     accent: '#fafafa',
-    displayFont: 'system-ui, sans-serif',
-    bodyFont: 'system-ui, sans-serif',
+    displayFont: "'General Sans', system-ui, sans-serif",
+    bodyFont: "'Geist', system-ui, sans-serif",
     radius: '6px',
   },
 ] as const;
 
 export function SaasProView({ onBackHome }: { onBackHome: () => void }) {
-  const [presetId, setPresetId] = useState<(typeof PRESETS)[number]['id']>('editorial-ink');
+  const [presetId, setPresetId] = useState<(typeof PRESETS)[number]['id']>('studio-grotesk');
   const [billing, setBilling] = useState<'monthly' | 'annual'>('annual');
   const preset = PRESETS.find((p) => p.id === presetId) ?? PRESETS[0];
   const isDarkPreset = preset.id === 'monochrome-terminal';
