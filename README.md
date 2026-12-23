@@ -24,30 +24,22 @@
 
 **craftmotion** gives AI coding agents the engineering and taste required to build interfaces that actually feel crafted when you hover, scroll, resize, drag, or open an overlay. It pairs **3-tier rule gates** with **70+ named interaction patterns**, custom easing curves, copy-paste GPU-composited CSS and React primitives, **11 real broken-vs-fixed production anti-patterns**, and a mandatory `PASS / FAIL` delivery report. Copy `DESIGN.example.md` into your repo as `DESIGN.md` to supply your own brand direction.
 
-## What's inside the live playground
+## All-in-one skill coverage
 
-Open [craftmotion.rakhaviantoni.com](https://craftmotion.rakhaviantoni.com/) to explore everything directly in the browser:
-
-- **8 draggable before/after comparisons** across heroes, pricing, dashboards, sign-in forms, navigation, empty states, alerts, and status receipts.
-- **Interactive sandbox** to test hover physics, table menus, sticky layouts, and confirmation dialogs side by side or with a drag slider.
-- **Easing visualizer** comparing custom motion curves against browser defaults, with live slope previews and reduced-motion simulation.
-- **19 interactive pattern demos** you can preview, replay, and copy across transitions, heroes, buttons, scroll, and overlays.
-- **Live `DESIGN.md` builder** with real font pairings, a custom color picker, three distinct hero layouts, and light/dark preview switching.
-- **Delivery checklist** to verify every quality rule before shipping and copy a clean summary report.
-- **Quick navigation** with floating scroll morphing, instant keyboard jump (`Cmd+K`), and agent-specific install guides.
-
-## All-in-one coverage
-
-One install (`npx skills add rakhaviantoni/craftmotion`) covers six frontend craft disciplines instead of juggling separate skills:
+One install (`npx skills add rakhaviantoni/craftmotion`) equips your AI coding agent across six frontend craft disciplines instead of juggling separate skills:
 
 | Pillar | What `craftmotion` enforces |
 |---|---|
 | **Motion & Physics** | GPU-only `transform`/`opacity`/`clip-path`, custom easing curves, lerped zero-rerender scroll refs |
-| **UI & Layout** | Hairline neutral surfaces, descender-safe reveals, in-flow badges, sticky safety, portaled overlays |
+| **UI & Layout** | Hairline neutral surfaces, descender-safe reveals, pixel-exact `ResizeObserver` SVG connectors, portaled overlays |
 | **Mobile & Responsive** | Fluid reflow, right-side mobile drawer, `0fr -> 1fr` accordions, zero horizontal overflow |
 | **Human & Accessibility** | Keyboard dismissal (`Escape`, arrows), focus rings, `prefers-reduced-motion`, light/dark contrast |
-| **Copywriting** | Honest data, plain concise labels, zero em-dashes, zero middle-dots, zero filler pills |
-| **Code Hygiene** | Tailwind v4 `@layer components` discipline, zero `transition: all`, absolute segmented thumbs |
+| **Copywriting** | Honest data, plain concise labels, zero em-dashes, zero middle-dots, zero internal vendor jargon |
+| **Code Hygiene** | Tailwind v4 `@layer components` discipline, zero `transition: all`, immediate shell state sync |
+
+## Interactive reference site
+
+Want to test the primitives before installing? Open [craftmotion.rakhaviantoni.com](https://craftmotion.rakhaviantoni.com/) to inspect draggable before/after comparisons, easing curves, live `DESIGN.md` font/layout previews, and the interactive delivery checklist.
 
 ## Before and after
 
@@ -145,7 +137,9 @@ Before finishing any UI or motion task, the agent must report:
 | No clipped descenders or colliding badges | PASS / FAIL | |
 | Segmented thumbs positioned outside grid flow | PASS / FAIL | |
 | No fake stats, slop gradients, or eyebrow clutter | PASS / FAIL | |
-| Clean copy (no em-dashes or middle-dots) | PASS / FAIL | |
+| Clean copy (no em-dashes, middle-dots, `->`, or internal jargon) | PASS / FAIL | |
+| Pixel-exact SVG connectors (`ResizeObserver`, no squished circles) | PASS / FAIL | |
+| Immediate shell state sync on settings save | PASS / FAIL | |
 
 ## FAQ
 
