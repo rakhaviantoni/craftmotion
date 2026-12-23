@@ -4,6 +4,8 @@ import {
   Check,
   DeviceMobile,
   Layout,
+  Moon,
+  Sun,
   TerminalWindow,
 } from '@phosphor-icons/react';
 import { useState } from 'react';
@@ -13,65 +15,58 @@ const PRESETS = [
     id: 'studio-grotesk',
     name: 'Studio Grotesk',
     audience: 'Client Portals & Studios',
-    bg: '#faf9f6',
-    surface: '#ffffff',
-    ink: '#18181b',
-    muted: '#52525b',
-    border: '#e4e2dc',
-    accent: '#c2410c',
+    fontsLabel: 'Cabinet Grotesk + Switzer',
+    light: { bg: '#faf9f6', surface: '#ffffff', subtle: '#f2efe9', ink: '#141413', muted: '#575651', border: 'rgba(20,20,19,0.1)', accent: '#e04a33', accentInk: '#ffffff' },
+    dark: { bg: '#0c0c0b', surface: '#141413', subtle: '#1d1d1b', ink: '#faf9f6', muted: '#a1a09a', border: 'rgba(250,249,246,0.1)', accent: '#ff5941', accentInk: '#ffffff' },
     displayFont: "'Cabinet Grotesk', system-ui, sans-serif",
     bodyFont: "'Switzer', system-ui, sans-serif",
-    radius: '12px',
+    radius: '16px',
+    controlRadius: '10px',
   },
   {
     id: 'swiss-ledger',
     name: 'Swiss Ledger',
     audience: 'Fintech & B2B Ops',
-    bg: '#f8fafc',
-    surface: '#ffffff',
-    ink: '#0f172a',
-    muted: '#475569',
-    border: '#e2e8f0',
-    accent: '#1d4ed8',
+    fontsLabel: 'Bricolage Grotesque + Geist',
+    light: { bg: '#f8fafc', surface: '#ffffff', subtle: '#f1f5f9', ink: '#0f172a', muted: '#475569', border: '#e2e8f0', accent: '#1d4ed8', accentInk: '#ffffff' },
+    dark: { bg: '#090d16', surface: '#111827', subtle: '#1e293b', ink: '#f8fafc', muted: '#94a3b8', border: '#1e293b', accent: '#3b82f6', accentInk: '#ffffff' },
     displayFont: "'Bricolage Grotesque', system-ui, sans-serif",
     bodyFont: "'Geist', system-ui, sans-serif",
-    radius: '8px',
+    radius: '10px',
+    controlRadius: '8px',
   },
   {
     id: 'clash-studio',
     name: 'Clash Studio',
     audience: 'Product Launches & SaaS',
-    bg: '#f7f6f2',
-    surface: '#ffffff',
-    ink: '#14211a',
-    muted: '#4b5e53',
-    border: '#dedbd2',
-    accent: '#15803d',
+    fontsLabel: 'Clash Display + Satoshi',
+    light: { bg: '#f6f6f2', surface: '#ffffff', subtle: '#ecece5', ink: '#121c16', muted: '#4b5c52', border: 'rgba(18,28,22,0.1)', accent: '#15803d', accentInk: '#ffffff' },
+    dark: { bg: '#0b110e', surface: '#121b16', subtle: '#1a2720', ink: '#f3f4f0', muted: '#9eb0a5', border: 'rgba(243,244,240,0.1)', accent: '#22c55e', accentInk: '#052e16' },
     displayFont: "'Clash Display', system-ui, sans-serif",
     bodyFont: "'Satoshi', system-ui, sans-serif",
     radius: '16px',
+    controlRadius: '12px',
   },
   {
     id: 'monochrome-terminal',
     name: 'Monochrome Terminal',
     audience: 'Developer Tools & APIs',
-    bg: '#09090b',
-    surface: '#111113',
-    ink: '#fafafa',
-    muted: '#a1a1aa',
-    border: '#27272a',
-    accent: '#fafafa',
+    fontsLabel: 'General Sans + Geist',
+    light: { bg: '#ffffff', surface: '#fafafa', subtle: '#f4f4f5', ink: '#09090b', muted: '#52525b', border: '#e4e4e7', accent: '#18181b', accentInk: '#ffffff' },
+    dark: { bg: '#09090b', surface: '#111113', subtle: '#18181b', ink: '#fafafa', muted: '#a1a1aa', border: '#27272a', accent: '#fafafa', accentInk: '#09090b' },
     displayFont: "'General Sans', system-ui, sans-serif",
     bodyFont: "'Geist', system-ui, sans-serif",
-    radius: '6px',
+    radius: '8px',
+    controlRadius: '6px',
   },
 ] as const;
 
 export function SaasProView({ onBackHome }: { onBackHome: () => void }) {
   const [presetId, setPresetId] = useState<(typeof PRESETS)[number]['id']>('studio-grotesk');
   const [billing, setBilling] = useState<'monthly' | 'annual'>('annual');
+  const [presetDark, setPresetDark] = useState(false);
   const preset = PRESETS.find((p) => p.id === presetId) ?? PRESETS[0];
-  const isDarkPreset = preset.id === 'monochrome-terminal';
+  const palette = presetDark ? preset.dark : preset.light;
 
   return (
     <main className="mx-auto max-w-[1220px] px-5 py-12 sm:border-x sm:border-[var(--border)] sm:px-10 lg:px-14">
@@ -141,41 +136,60 @@ export function SaasProView({ onBackHome }: { onBackHome: () => void }) {
 
         <div
           style={{
-            backgroundColor: preset.bg,
-            color: preset.ink,
-            borderColor: preset.border,
+            backgroundColor: palette.bg,
+            color: palette.ink,
+            borderColor: palette.border,
             borderRadius: preset.radius,
             fontFamily: preset.bodyFont,
           }}
           className="mt-6 border p-6 transition-colors duration-200 sm:p-8"
         >
-          <div className="flex flex-wrap items-center justify-between gap-4 border-b pb-4" style={{ borderColor: preset.border }}>
-            <span className="text-xs font-semibold tracking-wide uppercase" style={{ color: preset.muted }}>
-              {preset.audience}
-            </span>
-            <div className="inline-flex rounded-full border p-0.5 text-xs" style={{ borderColor: preset.border }}>
+          <div className="flex flex-wrap items-center justify-between gap-4 border-b pb-4" style={{ borderColor: palette.border }}>
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="text-xs font-semibold tracking-wide uppercase" style={{ color: palette.muted }}>
+                {preset.audience}
+              </span>
+              <span
+                className="rounded-full border px-2.5 py-0.5 font-mono text-[10px]"
+                style={{ borderColor: palette.border, color: palette.muted, backgroundColor: palette.subtle }}
+              >
+                {preset.fontsLabel}
+              </span>
+            </div>
+            <div className="flex items-center gap-2">
               <button
                 type="button"
-                onClick={() => setBilling('monthly')}
-                className="cursor-pointer rounded-full px-3 py-1 font-medium"
-                style={{
-                  backgroundColor: billing === 'monthly' ? preset.accent : 'transparent',
-                  color: billing === 'monthly' ? (isDarkPreset ? '#09090b' : '#ffffff') : preset.muted,
-                }}
+                aria-label="Toggle preset preview theme"
+                onClick={() => setPresetDark((v) => !v)}
+                className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border"
+                style={{ borderColor: palette.border, backgroundColor: palette.surface, color: palette.ink }}
               >
-                Monthly
+                {presetDark ? <Sun size={14} weight="bold" /> : <Moon size={14} weight="bold" />}
               </button>
-              <button
-                type="button"
-                onClick={() => setBilling('annual')}
-                className="cursor-pointer rounded-full px-3 py-1 font-medium"
-                style={{
-                  backgroundColor: billing === 'annual' ? preset.accent : 'transparent',
-                  color: billing === 'annual' ? (isDarkPreset ? '#09090b' : '#ffffff') : preset.muted,
-                }}
-              >
-                Annual (20% off)
-              </button>
+              <div className="inline-flex rounded-full border p-0.5 text-xs" style={{ borderColor: palette.border }}>
+                <button
+                  type="button"
+                  onClick={() => setBilling('monthly')}
+                  className="cursor-pointer rounded-full px-3 py-1 font-medium"
+                  style={{
+                    backgroundColor: billing === 'monthly' ? palette.accent : 'transparent',
+                    color: billing === 'monthly' ? palette.accentInk : palette.muted,
+                  }}
+                >
+                  Monthly
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setBilling('annual')}
+                  className="cursor-pointer rounded-full px-3 py-1 font-medium"
+                  style={{
+                    backgroundColor: billing === 'annual' ? palette.accent : 'transparent',
+                    color: billing === 'annual' ? palette.accentInk : palette.muted,
+                  }}
+                >
+                  Annual (20% off)
+                </button>
+              </div>
             </div>
           </div>
 
@@ -183,30 +197,44 @@ export function SaasProView({ onBackHome }: { onBackHome: () => void }) {
             <div className="lg:col-span-7">
               <h3
                 style={{ fontFamily: preset.displayFont }}
-                className="text-3xl leading-tight font-bold tracking-tight sm:text-4xl"
+                className="text-3xl leading-[1.06] font-bold tracking-tight sm:text-4xl"
               >
                 Ship client approvals without account friction.
               </h3>
-              <p className="mt-3 max-w-lg text-sm leading-relaxed" style={{ color: preset.muted }}>
-                Single-accent hierarchy, zero decorative gradients, and honest annual billing math out of the box.
+              <p className="mt-3 max-w-lg text-sm leading-relaxed" style={{ color: palette.muted }}>
+                Light and dark CSS custom properties, tabular pricing numbers, and crisp single-accent hierarchy ready to paste.
               </p>
+              <div className="mt-5 flex flex-wrap gap-2.5">
+                <span
+                  className="inline-flex min-h-[40px] items-center px-4 text-xs font-semibold"
+                  style={{ backgroundColor: palette.accent, color: palette.accentInk, borderRadius: preset.controlRadius }}
+                >
+                  Start free workspace
+                </span>
+                <span
+                  className="inline-flex min-h-[40px] items-center border px-4 text-xs font-semibold"
+                  style={{ borderColor: palette.border, backgroundColor: palette.surface, color: palette.ink, borderRadius: preset.controlRadius }}
+                >
+                  View live portal
+                </span>
+              </div>
             </div>
 
             <div
               style={{
-                backgroundColor: preset.surface,
-                borderColor: preset.border,
+                backgroundColor: palette.surface,
+                borderColor: palette.accent,
                 borderRadius: preset.radius,
               }}
-              className="border p-5 lg:col-span-5"
+              className="border-[1.5px] p-5 lg:col-span-5"
             >
               <div className="flex items-center justify-between">
                 <span className="text-sm font-semibold">Pro Plan</span>
                 <span
                   className="rounded-full px-2.5 py-0.5 text-[10px] font-semibold"
                   style={{
-                    backgroundColor: preset.accent,
-                    color: isDarkPreset ? '#09090b' : '#ffffff',
+                    backgroundColor: palette.accent,
+                    color: palette.accentInk,
                   }}
                 >
                   Recommended
@@ -214,17 +242,17 @@ export function SaasProView({ onBackHome }: { onBackHome: () => void }) {
               </div>
               <div className="mt-3 flex items-baseline gap-1 font-mono tabular-nums">
                 <span className="text-3xl font-bold">${billing === 'annual' ? 12 : 15}</span>
-                <span className="text-xs" style={{ color: preset.muted }}>/month</span>
+                <span className="text-xs" style={{ color: palette.muted }}>/month</span>
               </div>
               {billing === 'annual' && (
-                <p className="mt-1 font-mono text-[11px] tabular-nums" style={{ color: preset.muted }}>
+                <p className="mt-1 font-mono text-[11px] tabular-nums" style={{ color: palette.muted }}>
                   Billed $144/year
                 </p>
               )}
-              <ul className="mt-4 space-y-1.5 text-xs" style={{ color: preset.muted }}>
-                <li className="flex items-center gap-2"><Check size={12} weight="bold" style={{ color: preset.accent }} /> 10 active client portals</li>
-                <li className="flex items-center gap-2"><Check size={12} weight="bold" style={{ color: preset.accent }} /> Custom portal branding</li>
-                <li className="flex items-center gap-2"><Check size={12} weight="bold" style={{ color: preset.accent }} /> Automated webhook file unlock</li>
+              <ul className="mt-4 space-y-1.5 text-xs" style={{ color: palette.muted }}>
+                <li className="flex items-center gap-2"><Check size={12} weight="bold" style={{ color: palette.accent }} /> 10 active client portals</li>
+                <li className="flex items-center gap-2"><Check size={12} weight="bold" style={{ color: palette.accent }} /> Custom portal branding</li>
+                <li className="flex items-center gap-2"><Check size={12} weight="bold" style={{ color: palette.accent }} /> Automated webhook file unlock</li>
               </ul>
             </div>
           </div>
