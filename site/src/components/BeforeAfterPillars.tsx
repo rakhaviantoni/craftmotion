@@ -6,10 +6,10 @@ import { SelectDropdown } from './SelectDropdown';
 type PillarId = 'motion' | 'overlay' | 'sticky' | 'confirm';
 
 const PILLARS: Array<{ id: PillarId; name: string; sub: string }> = [
-  { id: 'motion', name: 'motion-physics', sub: 'GPU curves vs layout jitter' },
-  { id: 'overlay', name: 'overlay-safety', sub: 'Portaled menu vs clipped table' },
-  { id: 'sticky', name: 'sticky-layout', sub: 'Locked rail vs broken transform' },
-  { id: 'confirm', name: 'confirm-ux', sub: 'Custom modal vs window.confirm' },
+  { id: 'motion', name: 'Smooth Motion', sub: 'GPU transforms vs layout jitter' },
+  { id: 'overlay', name: 'Dropdown Clipping', sub: 'Portaled menu vs clipped table' },
+  { id: 'sticky', name: 'Sticky Sidebars', sub: 'Locked rail vs broken transform' },
+  { id: 'confirm', name: 'Confirm Dialogs', sub: 'Custom modal vs browser alert' },
 ];
 
 export function BeforeAfterPillars() {

@@ -1,5 +1,5 @@
-import { ArrowCounterClockwise, Check, Copy, DownloadSimple, Moon, Sun } from '@phosphor-icons/react';
-import { useState } from 'react';
+import { ArrowCounterClockwise, Check, Copy, DownloadSimple, Moon, Play, Sun } from '@phosphor-icons/react';
+import { useEffect, useRef, useState } from 'react';
 import { SelectDropdown } from './SelectDropdown';
 
 const FONT_OPTIONS = [
@@ -73,9 +73,44 @@ export function DesignGenerator() {
   const [previewDark, setPreviewDark] = useState(true);
   const [replayKey, setReplayKey] = useState(0);
   const [copiedDesign, setCopiedDesign] = useState(false);
+  const [scrollPos, setScrollPos] = useState(0.62);
+  const [autoScrolling, setAutoScrolling] = useState(false);
+  const rafRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    if (!autoScrolling) {
+      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+      return;
+    }
+    const start = performance.now();
+    const duration = 2200;
+    const tick = (now: number) => {
+      const elapsed = now - start;
+      const t = Math.min(1, elapsed / duration);
+      // Smooth ease in-out sweep 0 -> 1
+      const eased = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+      setScrollPos(eased);
+      if (t < 1) {
+        rafRef.current = requestAnimationFrame(tick);
+      } else {
+        setAutoScrolling(false);
+      }
+    };
+    setScrollPos(0);
+    rafRef.current = requestAnimationFrame(tick);
+    return () => {
+      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    };
+  }, [autoScrolling]);
 
   const accentHex = genAccent.match(/#[0-9a-fA-F]{3,6}/)?.[0] ?? '#ff5941';
   const fonts = getFontFamilies(genFont);
+  const isFloatingNav = genNav === NAV_OPTIONS[0];
+  const isStickyNav = genNav === NAV_OPTIONS[1];
+  const isMinimalNav = genNav === NAV_OPTIONS[2];
+  const isExpandScroll = genScroll === SCROLL_OPTIONS[0];
+  const isRibbonScroll = genScroll === SCROLL_OPTIONS[1];
+  const isFadeScroll = genScroll === SCROLL_OPTIONS[2];
 
   const designMd = `# DESIGN.md
 
@@ -273,7 +308,10 @@ export function DesignGenerator() {
               <SelectDropdown
                 ariaLabel="Scroll choreography"
                 value={genScroll}
-                onChange={setGenScroll}
+                onChange={(v) => {
+                  setGenScroll(v);
+                  setAutoScrolling(true);
+                }}
                 options={SCROLL_OPTIONS}
               />
             </div>
@@ -327,64 +365,87 @@ export function DesignGenerator() {
                 style={{ fontFamily: fonts.body }}
                 className={`relative flex flex-1 flex-col justify-between overflow-hidden p-6 transition-colors duration-200 sm:p-7 ${bgClass}`}
               >
-                {/* Live scroll-choreography visual cue behind content when ribbon is chosen */}
-                {genScroll === SCROLL_OPTIONS[1] && (
+                {/* Live curling SVG ribbon drawn dynamically by scrollPos */}
+                {isRibbonScroll && (
                   <svg
                     viewBox="0 0 600 400"
                     preserveAspectRatio="none"
                     fill="none"
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 h-full w-full opacity-35"
+                    className="pointer-events-none absolute inset-0 h-full w-full"
                   >
                     <path
-                      d="M -20 40 C 180 60, 140 220, 320 200 C 490 180, 520 340, 620 350"
-                      stroke={accentHex}
-                      strokeWidth="14"
+                      d="M -20 55 C 160 65, 130 215, 315 195 C 485 175, 515 335, 620 345"
+                      stroke={previewDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.08)'}
+                      strokeWidth="18"
                       strokeLinecap="round"
+                    />
+                    <path
+                      d="M -20 55 C 160 65, 130 215, 315 195 C 485 175, 515 335, 620 345"
+                      stroke={accentHex}
+                      strokeOpacity="0.6"
+                      strokeWidth="18"
+                      strokeLinecap="round"
+                      strokeDasharray="820"
+                      strokeDashoffset={Math.round(820 * (1 - scrollPos))}
                     />
                   </svg>
                 )}
 
                 {/* Live mini navbar reflecting selected Navigation style */}
                 <div
-                  className={`relative z-10 flex items-center justify-between transition-[border-radius,background-color,box-shadow] duration-200 ${
-                    genNav === NAV_OPTIONS[0]
-                      ? `mx-auto w-[92%] rounded-full border px-4 py-2 shadow-lg ${borderClass} ${cardBg}`
-                      : genNav === NAV_OPTIONS[1]
-                        ? `border-b pb-3 ${borderClass}`
-                        : 'pb-2'
+                  className={`relative z-10 flex items-center justify-between transition-[border-radius,background-color,box-shadow,padding,width] duration-200 ${
+                    isFloatingNav
+                      ? `mx-auto w-[92%] rounded-full border px-4 py-2 shadow-lg backdrop-blur-md ${borderClass} ${cardBg}`
+                      : isStickyNav
+                        ? `-mx-6 -mt-6 mb-1 border-b px-6 py-3.5 sm:-mx-7 sm:-mt-7 sm:px-7 ${borderClass} ${previewDark ? 'bg-[#121215]/90' : 'bg-white/90'}`
+                        : 'py-1'
                   }`}
                 >
                   <span
-                    className="flex items-center gap-2 text-sm tracking-tight"
-                    style={{ fontFamily: fonts.display, fontWeight: fonts.displayWeight }}
+                    className={`flex items-center gap-2 tracking-tight ${isMinimalNav ? 'text-xs font-medium uppercase tracking-[0.12em]' : 'text-sm'}`}
+                    style={{
+                      fontFamily: fonts.display,
+                      fontWeight: isMinimalNav ? 600 : fonts.displayWeight,
+                    }}
                   >
-                    <span
-                      className="inline-block h-2.5 w-2.5 rounded-full"
-                      style={{ backgroundColor: accentHex }}
-                    />
+                    {!isMinimalNav && (
+                      <span
+                        className="inline-block h-2.5 w-2.5 rounded-full"
+                        style={{ backgroundColor: accentHex }}
+                      />
+                    )}
                     {genName || 'My Studio'}
                   </span>
-                  <div className={`flex items-center gap-3 text-[11px] ${mutedClass}`}>
+                  <div className={`flex items-center ${isMinimalNav ? 'gap-5 text-[11px]' : 'gap-3 text-[11px]'} ${mutedClass}`}>
                     <span>Work</span>
                     <span>Pricing</span>
-                    {genNav === NAV_OPTIONS[0] && (
+                    {isFloatingNav && (
                       <kbd className={`rounded border px-1.5 py-0.5 text-[9px] ${borderClass}`} style={{ fontFamily: fonts.mono }}>
-                        K
+                        ⌘K
                       </kbd>
                     )}
-                    <span
-                      className="rounded-full px-2.5 py-0.5 text-[10px] font-semibold text-white"
-                      style={{ backgroundColor: accentHex }}
-                    >
-                      Start
-                    </span>
+                    {isMinimalNav ? (
+                      <span
+                        className="border-b pb-0.5 font-semibold"
+                        style={{ borderColor: accentHex, color: previewDark ? '#f4f3ee' : '#0f0f10' }}
+                      >
+                        Start
+                      </span>
+                    ) : (
+                      <span
+                        className="rounded-full px-2.5 py-0.5 text-[10px] font-semibold text-white"
+                        style={{ backgroundColor: accentHex }}
+                      >
+                        Start
+                      </span>
+                    )}
                   </div>
                 </div>
 
                 {/* Layout 1: Bold Typography Reveal + Expanding Card */}
                 {genHero === HERO_OPTIONS[0] && (
-                  <div className="mt-5 flex flex-1 flex-col justify-between gap-5">
+                  <div className="relative z-10 mt-5 flex flex-1 flex-col justify-between gap-5">
                     <div>
                       <div className="-mb-[0.16em] overflow-hidden pb-[0.16em]">
                         <h3
@@ -405,7 +466,7 @@ export function DesignGenerator() {
                       {['Brand', 'Web', 'Motion'].map((label, idx) => (
                         <div
                           key={label}
-                          className={`flex flex-1 cursor-pointer items-end rounded-xl border p-3 transition-[flex,border-color] duration-300 hover:flex-[1.9] ${borderClass} ${cardBg}`}
+                          className={`flex flex-1 cursor-pointer items-end rounded-xl border p-3 transition-[flex,border-color] duration-300 hover:flex-[1.9] ${borderClass} ${isRibbonScroll ? (previewDark ? 'bg-white/6 backdrop-blur-md' : 'bg-white/75 backdrop-blur-md') : cardBg}`}
                           style={idx === 0 ? { borderColor: accentHex } : undefined}
                         >
                           <span
@@ -420,13 +481,9 @@ export function DesignGenerator() {
                   </div>
                 )}
 
-                {/* Layout 2: Minimal Hero Reveal */}
+                {/* Layout 2: Minimal Hero Reveal (no decorative bar/line) */}
                 {genHero === HERO_OPTIONS[1] && (
-                  <div className="my-auto flex flex-col items-center py-6 text-center">
-                    <span
-                      className="mb-3 h-0.5 w-8 rounded-full"
-                      style={{ backgroundColor: accentHex }}
-                    />
+                  <div className="relative z-10 my-auto flex flex-col items-center py-6 text-center">
                     <div className="-mb-[0.16em] overflow-hidden pb-[0.16em]">
                       <h3
                         className={`reveal-line max-w-sm tracking-tight ${fonts.displayScale}`}
@@ -436,7 +493,7 @@ export function DesignGenerator() {
                       </h3>
                     </div>
                     <p className={`mt-3 max-w-xs text-xs leading-relaxed ${mutedClass}`}>
-                      Calm centered layout designed for typography and one clear call to action.
+                      Calm centered layout built around typography and one clear call to action.
                     </p>
                     <div className="mt-5 flex items-center gap-2.5">
                       <span
@@ -454,59 +511,130 @@ export function DesignGenerator() {
                   </div>
                 )}
 
-                {/* Layout 3: Shrinking Hero (flat neutral surface, zero gradient or eyebrow pill) */}
+                {/* Layout 3: Shrinking Hero (framed canvas that shrinks smoothly as you scrub scroll) */}
                 {genHero === HERO_OPTIONS[2] && (
-                  <div className="relative z-10 mt-5 flex flex-1 flex-col gap-3">
+                  <div className="relative z-10 mt-5 flex flex-1 flex-col justify-center">
                     <div
-                      className={`reveal-line flex flex-1 flex-col justify-end rounded-2xl border p-5 ${borderClass} ${cardBg}`}
-                      style={{ borderLeftWidth: '3px', borderLeftColor: accentHex }}
+                      className={`reveal-line flex h-44 flex-col justify-between overflow-hidden rounded-2xl border p-5 transition-[border-radius] duration-150 ${borderClass} ${previewDark ? 'bg-[#17171b]' : 'bg-white'}`}
+                      style={{
+                        transform: `scale(${(1 - scrollPos * 0.1).toFixed(3)})`,
+                        borderRadius: `${Math.round(8 + scrollPos * 20)}px`,
+                      }}
                     >
-                      <h3
-                        className={`tracking-tight ${fonts.displayScale}`}
-                        style={{ fontFamily: fonts.display, fontWeight: fonts.displayWeight }}
-                      >
-                        {genName || 'My Studio'}
-                      </h3>
-                      <p className={`mt-1.5 text-xs leading-relaxed ${mutedClass}`}>
-                        Framed canvas that expands smoothly into full viewport width as you scroll.
-                      </p>
-                    </div>
-                    <div className="grid grid-cols-3 gap-2 text-[10px]" style={{ fontFamily: fonts.mono }}>
-                      {['GPU motion', 'Zero slop', 'A11y ready'].map((chip) => (
-                        <div
-                          key={chip}
-                          className={`rounded-lg border px-2.5 py-1.5 text-center ${borderClass} ${cardBg} ${mutedClass}`}
+                      <div className="flex items-center justify-between text-[10px]" style={{ fontFamily: fonts.mono }}>
+                        <span className={mutedClass}>Framed canvas</span>
+                        <span style={{ color: accentHex }}>{Math.round((1 - scrollPos * 0.1) * 100)}% width</span>
+                      </div>
+                      <div>
+                        <h3
+                          className={`tracking-tight ${fonts.displayScale}`}
+                          style={{ fontFamily: fonts.display, fontWeight: fonts.displayWeight }}
                         >
-                          {chip}
-                        </div>
-                      ))}
+                          {genName || 'My Studio'}
+                        </h3>
+                        <p className={`mt-1.5 max-w-sm text-xs leading-relaxed ${mutedClass}`}>
+                          Scales smoothly inside soft rounded margins as you scroll down the page.
+                        </p>
+                      </div>
                     </div>
                   </div>
                 )}
 
-                {/* Live bottom scroll-style indicator matching selected Scroll choreography */}
+                {/* Interactive scroll choreography stage + scrubber */}
                 <div className={`relative z-10 mt-4 border-t pt-3 ${borderClass}`}>
-                  {genScroll === SCROLL_OPTIONS[0] && (
-                    <div className="flex items-center justify-between gap-3">
-                      <span className="text-[10px]" style={{ fontFamily: fonts.mono, color: accentHex }}>
-                        Scroll: Expanding panel + sticky stack
-                      </span>
-                      <div className="flex items-center gap-1">
-                        <span className="h-2.5 w-6 rounded-xs" style={{ backgroundColor: accentHex }} />
-                        <span className={`h-2.5 w-3 rounded-xs border ${borderClass} ${cardBg}`} />
+                  <div className="mb-2.5 h-16 overflow-hidden rounded-xl border border-current/10 bg-current/[0.02] p-2">
+                    {isExpandScroll && (
+                      <div className="relative flex h-full items-center justify-center">
+                        <div
+                          className="h-full rounded-lg transition-none"
+                          style={{
+                            width: `${Math.round(42 + scrollPos * 58)}%`,
+                            borderRadius: `${Math.round(14 - scrollPos * 10)}px`,
+                            backgroundColor: previewDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.06)',
+                            border: `1px solid ${accentHex}66`,
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'space-between',
+                            paddingInline: '10px',
+                          }}
+                        >
+                          <span className="text-[10px] font-medium" style={{ fontFamily: fonts.mono, color: accentHex }}>
+                            Expanding panel
+                          </span>
+                          <span className={`text-[10px] tabular-nums ${mutedClass}`} style={{ fontFamily: fonts.mono }}>
+                            {Math.round(42 + scrollPos * 58)}%
+                          </span>
+                        </div>
                       </div>
-                    </div>
-                  )}
-                  {genScroll === SCROLL_OPTIONS[1] && (
-                    <span className="text-[10px]" style={{ fontFamily: fonts.mono, color: accentHex }}>
-                      Scroll: Curling background ribbon + frosted cards
+                    )}
+                    {isRibbonScroll && (
+                      <div className="grid h-full grid-cols-3 gap-2">
+                        {[0, 1, 2].map((i) => {
+                          const active = scrollPos >= i * 0.3;
+                          return (
+                            <div
+                              key={i}
+                              className={`flex items-center justify-center rounded-lg border text-[10px] backdrop-blur-md transition-[opacity,transform] duration-150 ${borderClass}`}
+                              style={{
+                                opacity: active ? 1 : 0.32,
+                                transform: `translateY(${active ? 0 : 6}px)`,
+                                backgroundColor: previewDark ? 'rgba(255,255,255,0.06)' : 'rgba(255,255,255,0.75)',
+                                fontFamily: fonts.mono,
+                              }}
+                            >
+                              Card {i + 1}
+                            </div>
+                          );
+                        })}
+                      </div>
+                    )}
+                    {isFadeScroll && (
+                      <div className="flex h-full flex-col justify-center gap-1.5 px-1">
+                        {[0, 1, 2].map((i) => {
+                          const local = Math.max(0, Math.min(1, (scrollPos - i * 0.22) / 0.35));
+                          return (
+                            <div
+                              key={i}
+                              className="h-2 rounded-full"
+                              style={{
+                                width: `${[82, 64, 46][i]}%`,
+                                opacity: 0.15 + local * 0.85,
+                                transform: `translateY(${(1 - local) * 5}px)`,
+                                backgroundColor: i === 0 ? accentHex : previewDark ? 'rgba(255,255,255,0.45)' : 'rgba(0,0,0,0.35)',
+                              }}
+                            />
+                          );
+                        })}
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="flex items-center gap-2.5">
+                    <button
+                      type="button"
+                      onClick={() => setAutoScrolling(true)}
+                      aria-label="Play scroll choreography preview"
+                      className={`inline-flex h-6 shrink-0 cursor-pointer items-center gap-1 rounded-full border px-2.5 text-[10px] font-semibold transition-colors hover:border-[var(--accent)] ${borderClass} ${cardBg}`}
+                    >
+                      <Play size={9} weight="fill" />
+                      Test
+                    </button>
+                    <input
+                      type="range"
+                      min={0}
+                      max={100}
+                      value={Math.round(scrollPos * 100)}
+                      onChange={(e) => {
+                        setAutoScrolling(false);
+                        setScrollPos(Number(e.target.value) / 100);
+                      }}
+                      aria-label="Scroll progress preview"
+                      className="h-1 flex-1 cursor-pointer appearance-none rounded-full bg-current/15 accent-[var(--accent)]"
+                    />
+                    <span className={`w-8 text-right text-[10px] tabular-nums ${mutedClass}`} style={{ fontFamily: fonts.mono }}>
+                      {Math.round(scrollPos * 100)}%
                     </span>
-                  )}
-                  {genScroll === SCROLL_OPTIONS[2] && (
-                    <span className={`text-[10px] ${mutedClass}`} style={{ fontFamily: fonts.mono }}>
-                      Scroll: Subtle fade reveals only
-                    </span>
-                  )}
+                  </div>
                 </div>
               </div>
             ) : (
