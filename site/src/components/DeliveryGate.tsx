@@ -46,7 +46,16 @@ export function DeliveryGate() {
               Toggle each rule to audit a screen before shipping, then copy the markdown report into your PR or chat.
             </p>
           </div>
-          <div className="flex items-center gap-2.5">
+          <div className="flex flex-wrap items-center gap-2.5">
+            {!allPass && (
+              <button
+                type="button"
+                onClick={() => setChecked(Object.fromEntries(GATES.map((g) => [g.id, true])))}
+                className="cursor-pointer rounded-full border border-[var(--border-strong)] bg-[var(--surface)] px-3 py-1.5 text-xs font-medium text-[var(--ink-muted)] transition-colors hover:text-[var(--ink)]"
+              >
+                Pass all
+              </button>
+            )}
             <span
               className={`rounded-full border px-3 py-1.5 font-mono text-xs font-semibold tabular-nums ${
                 allPass
@@ -54,7 +63,7 @@ export function DeliveryGate() {
                   : 'border-amber-500/35 bg-amber-500/10 text-amber-600 dark:text-amber-400'
               }`}
             >
-              {passCount} / {GATES.length} PASS
+              {allPass ? `Ready to ship (${passCount}/${GATES.length})` : `${passCount} / ${GATES.length} PASS`}
             </span>
             <button
               type="button"
@@ -82,7 +91,9 @@ export function DeliveryGate() {
                 onClick={() => setChecked((prev) => ({ ...prev, [g.id]: !prev[g.id] }))}
                 className={`flex cursor-pointer items-start gap-3 rounded-2xl border p-4 text-left transition-colors ${
                   pass
-                    ? 'border-[var(--border)] bg-[var(--surface)] hover:border-[var(--border-strong)]'
+                    ? allPass
+                      ? 'border-emerald-500/25 bg-[var(--surface)] hover:border-emerald-500/45'
+                      : 'border-[var(--border)] bg-[var(--surface)] hover:border-[var(--border-strong)]'
                     : 'border-amber-500/45 bg-amber-500/[0.06]'
                 }`}
               >

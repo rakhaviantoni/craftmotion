@@ -17,6 +17,7 @@ export function ScrollChoreography() {
   const expandBandRef = useRef<HTMLDivElement | null>(null);
   const expandBgRef = useRef<HTMLDivElement | null>(null);
   const strokePathRef = useRef<SVGPathElement | null>(null);
+  const progressRef = useRef<HTMLSpanElement | null>(null);
 
   const [showRibbon, setShowRibbon] = useState(true);
   const [scrollMode, setScrollMode] = useState<'after' | 'before'>('after');
@@ -61,6 +62,9 @@ export function ScrollChoreography() {
         const insetY = (1 - curExpand) * 14;
         const radius = (1 - curExpand) * 30;
         expandBgRef.current.style.clipPath = `inset(${insetY.toFixed(2)}% ${insetX.toFixed(2)}% round ${radius.toFixed(1)}px)`;
+        if (progressRef.current) {
+          progressRef.current.textContent = `${Math.round(curExpand * 100)}% expanded`;
+        }
       }
 
       // 2. Full-section curling background SVG stroke path aligned to viewport center
@@ -129,6 +133,19 @@ export function ScrollChoreography() {
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
+            <span
+              ref={progressRef}
+              className="rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 font-mono text-[11px] font-medium tabular-nums text-[var(--ink-muted)]"
+            >
+              0% expanded
+            </span>
+            <button
+              type="button"
+              onClick={() => expandBandRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' })}
+              className="cursor-pointer rounded-full border border-[var(--border-strong)] bg-[var(--surface)] px-3.5 py-1.5 text-xs font-semibold text-[var(--ink)] transition-colors hover:border-[var(--accent)]"
+            >
+              Jump to expand
+            </button>
             <button
               type="button"
               onClick={() => setShowRibbon((v) => !v)}
