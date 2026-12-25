@@ -47,7 +47,6 @@ One install covers every core frontend craft pillar without juggling separate sk
    - Never wrap tight display headings (`line-height < 1.08`) in bare `overflow: hidden` without bottom clearance (`pb-[0.14em] -mb-[0.14em]`) or descenders (`g, j, p, q, y`) clip.
    - Avoid `position: absolute` badges inside compact cards or hero previews where wrapping titles can collide; place them in normal flex flow (`flex flex-col justify-between`).
 7. **No Placebo Controls:** Every button, toggle, filter pill, or link must perform its real action. Dead `href="#"` targets or empty `onClick={() => {}}` handlers are an automatic `FAIL`.
-8. **Pixel-Exact SVG Connectors & Endpoints:** Multi-node SVG connectors and `<circle>` endpoints must measure DOM rects via `ResizeObserver` + `getBoundingClientRect()` with a 1:1 pixel `viewBox="0 0 ${w} ${h}"`. Never use `preserveAspectRatio="none"` on a normalized `100x100` viewBox when drawing circular dots or node-to-node curves.
 
 ### Tier 2 — Purpose Gates (Require an Explicit Reason)
 1. **Preloaders:** Use only on media-heavy sites where assets visibly benefit from staged entry; skip on fast B2B apps.
@@ -64,13 +63,11 @@ One install covers every core frontend craft pillar without juggling separate sk
 2. **Restraint by surface:** Pick **1 signature pattern per section** so motion directs attention instead of competing with itself.
 3. **Tactile press states:** Buttons respond on `:active` with `transform: scale(0.97)` (`120ms-160ms`).
 4. **Deliberate typography:** Pair contrasting typefaces (e.g. `Cabinet Grotesk` + `Switzer` + `JetBrains Mono`) instead of default `Inter` / `Space Grotesk` / `Plus Jakarta Sans`.
-5. **Clean copy & zero internal jargon:** No em-dashes, middle-dot separators, literal `->` arrows (use real icons), buzzword filler, or internal architecture/vendor names (`R2`, `Webhook`, `Hyperdrive`, `Cohort`) in user-facing copy.
-6. **Upfront UX gating & non-redundant pricing:** Disable or explain plan/limit restrictions before the user fills out a form, never after they hit submit. On billing/pricing screens, show one canonical option per billing interval for the user's eligibility state (auto-applying eligible discounts rather than duplicating discounted and full-price cards).
+5. **Clean copy:** No em-dashes, middle-dot separators, buzzword filler, or unnecessary trailing periods on short UI labels.
+6. **Upfront UX gating:** Disable or explain plan/limit restrictions before the user fills out a form, never after they hit submit.
 7. **Tailwind v4 `@layer components` discipline:** Wrap custom helper classes like `.font-display` or `.font-mono` inside `@layer components` so utility overrides (`tracking-*`, `leading-*`, hover states) keep working.
 8. **Show, don't tell:** On showcase or documentation pages, prefer draggable before/after curtains, live interactive mini-previews, real font-loaded mockups, and SVG curve visualizers over text-only cards.
 9. **Comment hygiene:** Never leave changelog comments (`// Added dark mode`, `// Fixed bug`, `// NEW:`) or excuse comments (`// Simplified for brevity`) in generated source files.
-10. **Immediate shell/mutation state sync:** Settings mutations affecting shell chrome (organization name, theme, plan badge, quota) must update parent shell state directly from the server response rather than waiting for a hard reload.
-11. **Right-sized pattern fit:** Match the interaction primitive to the job (`ConfirmDialog` for destructive actions, `MobileSheet` for mobile drawers, `SegmentedSwitch` for mode toggles). Never force a signature motion pattern (like a drag curtain) where it adds friction.
 
 ---
 
@@ -140,6 +137,39 @@ One install covers every core frontend craft pillar without juggling separate sk
 
 ---
 
+## Precision Craft Standards (Motion, Surfaces, Layout, Type, Color, A11y & Copy)
+
+Distilled from design-engineering discipline (`aiforui.dev` & `interfaces.dev`):
+
+### Motion Timing, Frequency & Interruptibility
+- **Frequency decides motion:** High-frequency actions (keystrokes, row hovers, command/context menus) skip opening animation or run `<= 150ms` on `opacity`/`background-color`. Reserve expressive motion for first load, empty states, or success moments.
+- **Interruptibility first:** Drive interactive open/close state with CSS **transitions** or **springs**, never `@keyframes` (which cannot reverse mid-flight). Never disable a button while an animation finishes.
+- **Duration follows size, exit faster than enter:** Tooltips `150ms`, dropdowns/menus `250ms`, modals/drawers `350ms-450ms`. Exits run shorter (e.g. `250ms` enter / `150ms` exit).
+- **Springs only for physical weight:** Sheets, morphs, drags, and slider thumbs take springs; opacity and color changes use `ease-out`; continuous loops use `linear`.
+- **Zero-rerender performance:** Never trigger React re-renders per frame; avoid animating inherited CSS variables; apply `will-change` only during active gestures, never globally.
+- **1:1 Gestures:** Track pointer drag directly, rubber-band past edges, dismiss on **velocity or distance**, and derive backdrop opacity from drag progress.
+
+### Surface Polish & Geometry
+- **Concentric border radius:** For nested surfaces with even inset `<= 24px`, `outerRadius = innerRadius + padding + borderWidth`. Past `24px`, treat layers independently.
+- **Optical alignment:** Give buttons `2px` less padding on their icon side; shift asymmetric glyphs (e.g. play triangles) visually toward their center of mass.
+- **Shadows for elevation, borders for structure:** Use layered transparent `box-shadow` for depth; keep real borders on dividers, tables, selected states, and form inputs (`3:1` contrast). Pair shadow rings with `border: 1px solid transparent` for forced-colors mode.
+- **Image outlines:** Give content photos/screenshots a `1px` inset outline in pure black/white (`oklch(0 0 0 / 0.1)` light, `oklch(1 0 0 / 0.1)` dark) to avoid colored fringe. Skip transparent logos/illustrations.
+- **Touch & Mobile Native:** Gate hover rules under `@media (hover: hover)` so taps never latch `:hover`; add `-webkit-tap-highlight-color: transparent`; use `100dvh` (not `100vh`) and `env(safe-area-inset-bottom)`.
+
+### Layout, Typography, Color & Worst-Case Data
+- **Group with space, not lines:** Inter-group gap >= `2×` intra-group gap. Use logical properties (`margin-inline-start`, `padding-inline-end`, `text-align: start`) for RTL readiness. Keep visual order matching DOM order. One primary action per view (>3 secondary actions go in a menu).
+- **Typography exactness:** Unitless `line-height`, weight `>= 400` below `18px` (`100-300` only at `28px+`), `60-75ch` prose measure, minimum `16px` inputs on iOS (prevents auto-zoom). Prefer CSS properties (`font-weight`, `font-variant-numeric: tabular-nums`) over raw `font-variation-settings` / `font-feature-settings`.
+- **Zero layout shift:** Reserve explicit media dimensions, match fallback font metrics, apply `tabular-nums` to changing numbers, and size skeletons to match final content.
+- **Color roles:** Primitives name hue (`--teal-600`); semantic tokens name role (`--accent`). Never borrow a border token for text. One color = one meaning (`<= 15°` OKLCH hue counts as same color). Fill exactly one primary action per view.
+- **Worst-case stress testing:** Test UI with long names, unusual emails, 1-char names, huge counts, empty lists, non-Latin text, and emojis (`min-width: 0` + `Intl.PluralRules`).
+- **Accessibility (WCAG 2.2):** Native `<button>` / `<a href>` first; `:focus-visible` with `3:1` contrast (never bare `outline: none`); `scroll-padding-top` matching sticky headers (2.4.11); roving `tabindex="0"/"-1"` only (never positive `tabindex`).
+- **Direct copy & i18n:** Address the reader as `"you"`, avoid `"we"` deflection in errors, match tone to stakes, and assemble whole strings with placeholders + `Intl.PluralRules`.
+
+### Review Output Format (`Before / After / Why`)
+When reviewing UI or motion, report each finding with exact `file:line`, `Before`, `After`, and `Why`, classify viewport issues as **Broken** (clipped/unreachable/overlapping) vs **Awkward** (wraps/orphans/empty space), and end with an explicit **`Approve`** or **`Block`** verdict.
+
+---
+
 ## Mandatory Delivery Gate (Scoped)
 
 Match the report size to the task:
@@ -148,18 +178,16 @@ Match the report size to the task:
 
 | Gate | Status | Notes |
 |---|---|---|
-| GPU-only motion (no `transition: all`) | PASS / FAIL | |
-| `prefers-reduced-motion` handled | PASS / FAIL | |
-| Sticky safe & overlays/dropdowns portaled | PASS / FAIL | |
-| Light + dark mode contrast & mobile layout | PASS / FAIL | |
+| GPU-only motion, interruptible transitions, no `transition: all` | PASS / FAIL | |
+| Frequency timing (fast/instant high-freq, asymmetric exits) | PASS / FAIL | |
+| `prefers-reduced-motion` & `@media (hover: hover)` handled | PASS / FAIL | |
+| Sticky safe, `scroll-padding-top`, overlays/dropdowns portaled | PASS / FAIL | |
+| Concentric radius, optical alignment, pure B/W image outlines | PASS / FAIL | |
+| Light + dark contrast (`3:1` inputs/focus), `100dvh`, `16px` iOS inputs | PASS / FAIL | |
+| Worst-case data (`min-width: 0`, `tabular-nums`, `Intl.PluralRules`) | PASS / FAIL | |
 | Custom confirm dialogs on destructive actions | PASS / FAIL | |
-| No clipped descenders or colliding badges | PASS / FAIL | |
-| Segmented thumbs positioned outside grid flow | PASS / FAIL | |
-| No placebo controls or dead `href="#"` links | PASS / FAIL | |
-| No triple-nested boxes or changelog/excuse comments | PASS / FAIL | |
-| No fake stats, slop gradients, or eyebrow clutter | PASS / FAIL | |
-| Clean copy (no em-dashes, middle-dots, `->`, or internal jargon) | PASS / FAIL | |
-| Pixel-exact SVG connectors (`ResizeObserver`, no squished circles) | PASS / FAIL | |
-| Immediate shell state sync on settings save | PASS / FAIL | |
+| No clipped descenders, colliding badges, or triple-nested boxes | PASS / FAIL | |
+| No placebo controls, dead `href="#"`, or changelog/excuse comments | PASS / FAIL | |
+| No fake stats, slop gradients, or eyebrow/separator clutter (`—`/`·`) | PASS / FAIL | |
 
-Fix every `FAIL` before calling the task done.
+Fix every `FAIL` before calling the task done. Verdict: **`Approve`** / **`Block`**.

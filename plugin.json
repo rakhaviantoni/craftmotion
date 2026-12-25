@@ -1,6 +1,6 @@
 {
   "name": "craftmotion",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "GPU-composited motion patterns, draggable before/after UI rules, easing curves, accessibility and code hygiene checks, and a scoped PASS/FAIL delivery gate for AI coding agents.",
   "author": {
     "name": "Rakha Viantoni",
