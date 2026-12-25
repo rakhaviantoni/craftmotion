@@ -2,7 +2,7 @@ import { MagnifyingGlass, Plus, X } from '@phosphor-icons/react';
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 
-type Cat = 'All' | 'Transitions' | 'Hero' | 'Buttons' | 'Scroll' | 'Overlays';
+type Cat = 'All' | 'Transitions' | 'Hero' | 'Buttons' | 'Scroll' | 'Overlays' | 'Craft';
 
 interface PatternItem {
   id: string;
@@ -32,9 +32,17 @@ const ITEMS: PatternItem[] = [
   { id: 'cmd-k', cat: 'Overlays', title: 'Command Palette (Cmd+K)', desc: 'Portaled quick-jump dialog with live search and Escape dismissal.', snippet: 'createPortal(<CommandDialog onKeyDown={e => e.key === "Escape" && close()} />, document.body);' },
   { id: 'toast', cat: 'Overlays', title: 'Toast Stack', desc: 'Portaled bottom-right status notification with manual dismiss.', snippet: '.toast { transform: translateY(0); transition: transform 220ms var(--ease-out), opacity 180ms; }' },
   { id: 'tilt', cat: 'Hero', title: '3D Tilt Media Card', desc: 'Subtle pointer-tracked perspective rotation with smooth reset.', snippet: 'el.style.transform = `perspective(800px) rotateX(${rx}deg) rotateY(${ry}deg)`;' },
+  { id: 'concentric-radius', cat: 'Craft', title: 'Concentric Border Radius', desc: 'Nested surfaces match outer = inner + padding + border.', snippet: '/* padding: 8px, inner: 10px, border: 1px */\n.outer { border-radius: 19px; padding: 8px; }\n.inner { border-radius: 10px; }' },
+  { id: 'image-outline', cat: 'Craft', title: 'Pure B/W Image Outline', desc: 'Inset 1px pure black/white outline prevents tinted edge fringe.', snippet: '.photo {\n  outline: 1px solid oklch(0 0 0 / 0.1);\n  outline-offset: -1px;\n}\n[data-theme="dark"] .photo {\n  outline-color: oklch(1 0 0 / 0.1);\n}' },
+  { id: 'optical-align', cat: 'Craft', title: 'Optical Icon Alignment', desc: 'Icon buttons take 2px less padding on the icon side.', snippet: '.btn-icon { padding: 8px 16px 8px 14px; }' },
+  { id: 'interrupt-toggle', cat: 'Transitions', title: 'Interruptible State Toggle', desc: 'Transitions retarget smoothly when clicked rapidly mid-flight.', snippet: '.panel {\n  transition: transform 320ms cubic-bezier(0.23, 1, 0.32, 1), opacity 200ms;\n}' },
+  { id: 'asymmetric-exit', cat: 'Overlays', title: 'Asymmetric Enter / Exit', desc: 'Menus enter at 250ms and exit faster at 140ms.', snippet: '.menu[data-open="true"] { transition-duration: 250ms; }\n.menu[data-open="false"] { transition-duration: 140ms; }' },
+  { id: 'hover-gate', cat: 'Buttons', title: 'Touch-Safe Hover Gate', desc: 'Hovers run inside @media (hover: hover) with no tap flash.', snippet: 'button { -webkit-tap-highlight-color: transparent; }\n@media (hover: hover) { button:hover { transform: translateY(-1px); } }' },
+  { id: 'tabular-cls', cat: 'Scroll', title: 'Zero-Shift Tabular Digits', desc: 'tabular-nums prevents width jitter when live numbers update.', snippet: '.counter { font-variant-numeric: tabular-nums; }' },
+  { id: 'worst-case', cat: 'Craft', title: 'Worst-Case Data Toggle', desc: 'Stress-test flex rows with long names using min-width: 0.', snippet: '.row-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }' },
 ];
 
-const CATS: Cat[] = ['All', 'Transitions', 'Hero', 'Buttons', 'Scroll', 'Overlays'];
+const CATS: Cat[] = ['All', 'Transitions', 'Hero', 'Buttons', 'Scroll', 'Overlays', 'Craft'];
 
 export function PatternBrowser() {
   const [cat, setCat] = useState<Cat>('All');
@@ -49,6 +57,11 @@ export function PatternBrowser() {
   const [toasts, setToasts] = useState<Array<{ id: number; text: string }>>([]);
   const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
   const [replayKey, setReplayKey] = useState(0);
+  const [outerPad, setOuterPad] = useState(10);
+  const [interruptOn, setInterruptOn] = useState(false);
+  const [asymOpen, setAsymOpen] = useState(false);
+  const [liveCount, setLiveCount] = useState(1111);
+  const [worstMode, setWorstMode] = useState(false);
 
   useEffect(() => {
     if (!active && !cmdOpen) return;
@@ -73,7 +86,7 @@ export function PatternBrowser() {
               Interactive pattern catalog
             </h2>
             <p className="mt-2.5 max-w-xl text-sm text-[var(--ink-muted)] sm:text-base">
-              19 live interactive demos pulled from the 11-category catalog inside SKILL.md. Click any card to test it and copy the snippet.
+              27 live interactive demos covering motion physics, interruptibility, surface geometry, and mobile polish. Click any card to test it and copy the snippet.
             </p>
           </div>
           <a
@@ -257,6 +270,45 @@ export function PatternBrowser() {
                   <div className="h-12 w-24 rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] p-2 shadow-sm transition-transform duration-300 group-hover:[transform:perspective(400px)_rotateX(8deg)_rotateY(-12deg)]">
                     <div className="h-2 w-10 rounded-full bg-[var(--accent)]" />
                     <div className="mt-1.5 h-1.5 w-14 rounded-full bg-[var(--border-strong)]" />
+                  </div>
+                )}
+                {item.id === 'concentric-radius' && (
+                  <div className="rounded-[18px] border border-[var(--border-strong)] bg-[var(--surface)] p-2">
+                    <div className="h-8 w-16 rounded-[9px] bg-[var(--accent-soft)]" />
+                  </div>
+                )}
+                {item.id === 'image-outline' && (
+                  <div className="img-outline h-12 w-24 rounded-lg bg-gradient-to-br from-zinc-300 via-zinc-100 to-zinc-400 dark:from-zinc-700 dark:via-zinc-800 dark:to-zinc-600" />
+                )}
+                {item.id === 'optical-align' && (
+                  <div className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent)] py-1.5 pl-2.5 pr-3.5 text-[10px] font-semibold text-white">
+                    <Plus size={11} weight="bold" />
+                    New
+                  </div>
+                )}
+                {item.id === 'interrupt-toggle' && (
+                  <div className="h-3 w-24 overflow-hidden rounded-full bg-[var(--border)] p-0.5">
+                    <div className="h-2 w-10 rounded-full bg-[var(--accent)] transition-transform duration-300 group-hover:translate-x-12" />
+                  </div>
+                )}
+                {item.id === 'asymmetric-exit' && (
+                  <div className="rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-3 py-1.5 text-[9px] font-mono text-[var(--ink-muted)] shadow-xs">
+                    250ms / 140ms
+                  </div>
+                )}
+                {item.id === 'hover-gate' && (
+                  <div className="rounded-full border border-[var(--border-strong)] bg-[var(--surface)] px-3 py-1 text-[10px] font-semibold text-[var(--ink)]">
+                    @media (hover)
+                  </div>
+                )}
+                {item.id === 'tabular-cls' && (
+                  <span className="font-mono text-sm font-bold tabular-nums text-[var(--ink)]">
+                    $1,248.00
+                  </span>
+                )}
+                {item.id === 'worst-case' && (
+                  <div className="w-28 truncate rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-2.5 py-1.5 text-[10px] font-medium text-[var(--ink)]">
+                    Alexandria-Maximilian
                   </div>
                 )}
               </div>
@@ -598,6 +650,157 @@ export function PatternBrowser() {
                     <div>
                       <p className="font-display text-lg font-bold">Move cursor across</p>
                       <p className="text-xs text-[var(--ink-muted)]">GPU perspective rotation</p>
+                    </div>
+                  </div>
+                )}
+                {active.id === 'concentric-radius' && (
+                  <div className="flex flex-col items-center gap-4">
+                    <div
+                      style={{ padding: `${outerPad}px`, borderRadius: `${10 + outerPad + 1}px` }}
+                      className="border border-[var(--border-strong)] bg-[var(--surface)] transition-[padding,border-radius] duration-200"
+                    >
+                      <div className="flex h-20 w-44 items-center justify-center rounded-[10px] bg-[var(--accent-soft)] font-mono text-xs font-semibold tabular-nums text-[var(--accent)]">
+                        outer {11 + outerPad}px
+                      </div>
+                    </div>
+                    <label className="flex items-center gap-3 text-xs text-[var(--ink-muted)]">
+                      <span>Padding</span>
+                      <input
+                        type="range"
+                        min={4}
+                        max={22}
+                        value={outerPad}
+                        onChange={(e) => setOuterPad(Number(e.target.value))}
+                        className="accent-[var(--accent)]"
+                      />
+                      <span className="font-mono tabular-nums">{outerPad}px</span>
+                    </label>
+                  </div>
+                )}
+                {active.id === 'image-outline' && (
+                  <div className="grid grid-cols-2 gap-4">
+                    <div className="text-center">
+                      <div className="h-20 w-32 rounded-xl border-2 border-[var(--accent)]/40 bg-gradient-to-br from-zinc-200 to-zinc-400 dark:from-zinc-700 dark:to-zinc-900" />
+                      <p className="mt-2 font-mono text-[10px] text-[var(--ink-faint)]">Tinted fringe</p>
+                    </div>
+                    <div className="text-center">
+                      <div className="img-outline h-20 w-32 rounded-xl bg-gradient-to-br from-zinc-200 to-zinc-400 dark:from-zinc-700 dark:to-zinc-900" />
+                      <p className="mt-2 font-mono text-[10px] text-[var(--accent)]">oklch 0/1 @ 0.1</p>
+                    </div>
+                  </div>
+                )}
+                {active.id === 'optical-align' && (
+                  <div className="flex flex-wrap items-center justify-center gap-4">
+                    <div className="text-center">
+                      <button type="button" className="inline-flex items-center gap-2 rounded-full bg-[var(--surface)] px-4 py-2 text-xs font-semibold border border-[var(--border-strong)]">
+                        <Plus size={13} weight="bold" />
+                        Add step
+                      </button>
+                      <p className="mt-1.5 font-mono text-[10px] text-[var(--ink-faint)]">Equal 16 / 16px</p>
+                    </div>
+                    <div className="text-center">
+                      <button type="button" className="inline-flex items-center gap-2 rounded-full bg-[var(--accent)] py-2 pl-3.5 pr-4 text-xs font-semibold text-white">
+                        <Plus size={13} weight="bold" />
+                        Add step
+                      </button>
+                      <p className="mt-1.5 font-mono text-[10px] text-[var(--accent)]">Optical 14 / 16px</p>
+                    </div>
+                  </div>
+                )}
+                {active.id === 'interrupt-toggle' && (
+                  <div className="flex flex-col items-center gap-4">
+                    <div className="h-10 w-64 overflow-hidden rounded-full border border-[var(--border-strong)] bg-[var(--surface)] p-1">
+                      <div
+                        className={`h-full w-24 rounded-full bg-[var(--accent)] transition-transform duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] ${
+                          interruptOn ? 'translate-x-[150px]' : 'translate-x-0'
+                        }`}
+                      />
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setInterruptOn((v) => !v)}
+                      className="cursor-pointer rounded-full border border-[var(--border-strong)] bg-[var(--surface)] px-4 py-1.5 text-xs font-semibold active:scale-[0.96]"
+                    >
+                      Toggle rapidly (retargets mid-flight)
+                    </button>
+                  </div>
+                )}
+                {active.id === 'asymmetric-exit' && (
+                  <div className="flex flex-col items-center gap-3">
+                    <button
+                      type="button"
+                      onClick={() => setAsymOpen((v) => !v)}
+                      className="cursor-pointer rounded-full bg-[var(--accent)] px-4 py-2 text-xs font-semibold text-white active:scale-[0.96]"
+                    >
+                      {asymOpen ? 'Close menu (140ms)' : 'Open menu (250ms)'}
+                    </button>
+                    <div
+                      className={`w-52 rounded-xl border border-[var(--border-strong)] bg-[var(--surface)] p-3 text-xs shadow-lg transition-[opacity,transform] ${
+                        asymOpen
+                          ? 'translate-y-0 scale-100 opacity-100 duration-[250ms]'
+                          : 'pointer-events-none -translate-y-2 scale-95 opacity-0 duration-[140ms]'
+                      }`}
+                    >
+                      Fast exits feel responsive.
+                    </div>
+                  </div>
+                )}
+                {active.id === 'hover-gate' && (
+                  <button
+                    type="button"
+                    className="rounded-full bg-[var(--accent)] px-6 py-2.5 text-xs font-semibold text-white transition-transform duration-150 active:scale-[0.96] [@media(hover:hover)]:hover:-translate-y-0.5"
+                  >
+                    Touch-safe hover button
+                  </button>
+                )}
+                {active.id === 'tabular-cls' && (
+                  <div className="flex flex-col items-center gap-4">
+                    <div className="grid grid-cols-2 gap-6 text-center">
+                      <div>
+                        <p className="font-mono text-xl font-bold text-[var(--ink-muted)]" style={{ fontVariantNumeric: 'proportional-nums' }}>
+                          ${liveCount.toLocaleString()}
+                        </p>
+                        <p className="mt-1 font-mono text-[10px] text-[var(--ink-faint)]">Proportional (jumps)</p>
+                      </div>
+                      <div>
+                        <p className="font-mono text-xl font-bold tabular-nums text-[var(--accent)]">
+                          ${liveCount.toLocaleString()}
+                        </p>
+                        <p className="mt-1 font-mono text-[10px] text-[var(--accent)]">tabular-nums (locked)</p>
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setLiveCount((n) => (n === 1111 ? 8888 : 1111))}
+                      className="cursor-pointer rounded-full border border-[var(--border-strong)] bg-[var(--surface)] px-4 py-1.5 text-xs font-semibold"
+                    >
+                      Toggle 1111 / 8888
+                    </button>
+                  </div>
+                )}
+                {active.id === 'worst-case' && (
+                  <div className="flex w-full max-w-sm flex-col gap-3">
+                    <div className="flex justify-center">
+                      <button
+                        type="button"
+                        onClick={() => setWorstMode((v) => !v)}
+                        className="cursor-pointer rounded-full border border-[var(--border-strong)] bg-[var(--surface)] px-3.5 py-1 text-[11px] font-semibold"
+                      >
+                        {worstMode ? 'Showing: Worst-case data' : 'Showing: Demo data'}
+                      </button>
+                    </div>
+                    <div className="flex items-center justify-between gap-3 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3">
+                      <div className="min-w-0">
+                        <p className="truncate text-xs font-semibold text-[var(--ink)]">
+                          {worstMode ? 'Alexandria-Maximilian Bartholomew III' : 'Alex Rivera'}
+                        </p>
+                        <p className="truncate font-mono text-[10px] text-[var(--ink-faint)]">
+                          {worstMode ? 'very.long.email.address+testing@international-studio.co.uk' : 'alex@studio.com'}
+                        </p>
+                      </div>
+                      <span className="shrink-0 rounded-full bg-[var(--accent-soft)] px-2.5 py-0.5 font-mono text-[10px] font-semibold tabular-nums text-[var(--accent)]">
+                        {worstMode ? '99,482' : '12'}
+                      </span>
                     </div>
                   </div>
                 )}
