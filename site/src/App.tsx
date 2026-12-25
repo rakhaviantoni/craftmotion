@@ -170,7 +170,7 @@ export function App() {
   }
 
   return (
-    <div className="min-h-screen bg-[var(--bg)] text-[var(--ink)]">
+    <div className="min-h-dvh bg-[var(--bg)] text-[var(--ink)]">
       <div
         style={{ transform: `scaleX(${progress})` }}
         className="pointer-events-none fixed inset-x-0 top-0 z-50 h-0.5 origin-left bg-[var(--accent)]"

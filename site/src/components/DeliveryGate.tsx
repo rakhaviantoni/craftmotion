@@ -2,17 +2,18 @@ import { Check, CheckCircle, Copy, WarningCircle } from '@phosphor-icons/react';
 import { useState } from 'react';
 
 const GATES = [
-  { id: 'gpu', label: 'GPU-only motion (no transition: all)', note: 'Animate transform, opacity, and clip-path only.' },
-  { id: 'reduced', label: 'prefers-reduced-motion handled', note: 'Collapse durations when users request reduced motion.' },
-  { id: 'sticky', label: 'Sticky safe & overlays/dropdowns portaled', note: 'Portal menus and modals straight to document.body.' },
-  { id: 'contrast', label: 'Light + dark mode contrast & mobile layout', note: 'Verify readability and mobile drawer navigation.' },
+  { id: 'gpu', label: 'GPU-only & interruptible motion (no transition: all)', note: 'Animate transform, opacity, clip-path; use transitions/springs over @keyframes.' },
+  { id: 'timing', label: 'Frequency timing & asymmetric exits', note: 'High-freq actions <=150ms; exits run faster than enters.' },
+  { id: 'reduced', label: 'prefers-reduced-motion & @media (hover: hover)', note: 'Collapse motion when requested; prevent latched touch hovers.' },
+  { id: 'sticky', label: 'Sticky safe, scroll-padding & portaled overlays', note: 'Portal menus to document.body; pad scroll for sticky headers.' },
+  { id: 'geometry', label: 'Concentric radii & pure B/W image outlines', note: 'outerRadius = innerRadius + padding; oklch 0/1 at 0.1 inset outline.' },
+  { id: 'contrast', label: 'Light + dark contrast, 100dvh & 16px iOS inputs', note: '3:1 focus/input borders; prevent mobile Safari jump & input zoom.' },
+  { id: 'worstcase', label: 'Worst-case data & zero CLS (tabular-nums)', note: 'Test long/short/empty/non-Latin strings with min-width: 0.' },
   { id: 'confirm', label: 'Custom confirm dialogs on destructive actions', note: 'Replace window.confirm with role="alertdialog".' },
   { id: 'descenders', label: 'No clipped descenders or colliding badges', note: 'Add pb-[0.14em] on masked reveals; keep badges in flow.' },
   { id: 'thumbs', label: 'Segmented thumbs outside grid flow', note: 'Position sliding thumbs absolutely behind buttons.' },
   { id: 'honest', label: 'No fake stats, slop gradients, or eyebrow clutter', note: 'Use real capabilities and hairline neutral surfaces.' },
-  { id: 'copy', label: 'Clean copy (no em-dashes, middle-dots, or internal jargon)', note: 'Short plain labels without internal vendor terms or ASCII arrows.' },
-  { id: 'svg', label: 'Pixel-exact SVG connectors (no squished circles)', note: 'Measure DOM rects via ResizeObserver and use 1:1 pixel viewBox.' },
-  { id: 'sync', label: 'Immediate shell state sync on settings save', note: 'Update parent chrome from mutation responses without reload.' },
+  { id: 'copy', label: 'Clean copy (no em-dashes, middle-dots, or internal jargon)', note: 'Short plain labels, direct "you" voice, whole i18n strings.' },
 ];
 
 export function DeliveryGate() {

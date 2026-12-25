@@ -37,11 +37,34 @@
   --btn-primary-ink: #09090b;
 }
 
+html {
+  scroll-padding-top: 76px;
+}
+
 body {
   background: var(--bg);
   color: var(--ink);
   font-family: 'Switzer', -apple-system, BlinkMacSystemFont, sans-serif;
   -webkit-font-smoothing: antialiased;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.img-outline {
+  outline: 1px solid oklch(0 0 0 / 0.1);
+  outline-offset: -1px;
+}
+
+[data-theme='dark'] .img-outline {
+  outline: 1px solid oklch(1 0 0 / 0.1);
 }
 
 @layer components {
@@ -70,12 +93,14 @@ body {
     transform 260ms var(--ease-out),
     color 220ms var(--ease-out);
 }
-.footer-wordmark:hover .footer-wordmark-char {
-  color: rgba(244, 243, 238, 0.28);
-}
-.footer-wordmark .footer-wordmark-char:hover {
-  color: #ff5941;
-  transform: translateY(-0.1em) scale(1.06);
+@media (hover: hover) {
+  .footer-wordmark:hover .footer-wordmark-char {
+    color: rgba(244, 243, 238, 0.28);
+  }
+  .footer-wordmark .footer-wordmark-char:hover {
+    color: #ff5941;
+    transform: translateY(-0.1em) scale(1.06);
+  }
 }
 
 /* Rollover button */
@@ -106,11 +131,13 @@ body {
 .roll-b {
   transform: translateY(115%);
 }
-.btn-roll:hover .roll-a {
-  transform: translateY(-115%);
-}
-.btn-roll:hover .roll-b {
-  transform: translateY(0);
+@media (hover: hover) {
+  .btn-roll:hover .roll-a {
+    transform: translateY(-115%);
+  }
+  .btn-roll:hover .roll-b {
+    transform: translateY(0);
+  }
 }
 
 /* Editorial link underline sweep */
@@ -130,8 +157,10 @@ body {
   transform-origin: left;
   transition: transform 240ms var(--ease-out);
 }
-.editorial-link:hover::after {
-  transform: scaleX(1);
+@media (hover: hover) {
+  .editorial-link:hover::after {
+    transform: scaleX(1);
+  }
 }
 
 /* CSS Grid 0fr -> 1fr accordion */
